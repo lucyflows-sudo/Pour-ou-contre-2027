@@ -401,6 +401,64 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .stars a { display: grid; place-items: center; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font-weight: 700; text-decoration: none; }
 .stars a:hover, .stars a:focus-visible { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); outline: none; }
 .fb-link { color: var(--accent); font-weight: 600; font-size: .92rem; }
+
+/* Accueil plus court sur téléphone */
+.srch-fake { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 780px; margin: 16px 0 0; padding: 12px 16px; min-height: 50px; font: inherit; color: var(--muted); text-align: left; cursor: text; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+.srch-fake svg, .srch-in svg, #srchbtn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; flex: none; }
+.srch-fake:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.srch-fake + .hero { margin-top: 14px; }
+@media (max-width: 640px) {
+  .hero { padding: 18px 16px; gap: 10px; border-radius: 20px; }
+  .hero h2 { font-size: 1.5rem; line-height: 1.15; }
+  .hero p { font-size: .95rem; }
+  .hero .hint { font-size: .85rem; }
+  .hub { margin-top: 22px; }
+  .tiles { gap: 8px; }
+  .tile { padding: 9px 10px; gap: 8px; }
+  .tile .ico { width: 30px; height: 30px; border-radius: 9px; }
+  .tile .ico svg { width: 17px; height: 17px; }
+  .tiles.cands { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin: 6px -16px 0; padding: 4px 16px 10px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .tiles.cands::-webkit-scrollbar { display: none; }
+  .tiles.cands .tile { flex: none; width: 104px; flex-direction: column; align-items: center; text-align: center; padding: 10px 6px; scroll-snap-align: start; }
+  .tiles.cands .tile .av { --s: 52px !important; width: 52px; height: 52px; }
+  .tiles.cands .tx { justify-items: center; }
+  .tiles.cands .tx b { font-size: .84rem; }
+  .tiles.cands .tx small { font-size: .72rem; }
+  .kd { gap: 0; grid-template-columns: 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r, 16px); box-shadow: var(--shadow); overflow: hidden; }
+  .kd li { grid-template-columns: 1fr auto; grid-template-areas: "l b" "n b"; align-items: center; gap: 0 10px; padding: 10px 14px; border: 0; border-left: 4px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 0; box-shadow: none; }
+  .kd li + li { border-top: 1px solid var(--line); }
+  .kd-l { grid-area: l; font-size: .72rem; }
+  .kd b { grid-area: b; font-size: 1.12rem; text-align: right; }
+  .kd-n { grid-area: n; font-size: .8rem; }
+}
+/* Recherche */
+.srch { position: fixed; inset: 0; z-index: 20; background: rgba(15, 23, 42, .42); padding: max(10px, env(safe-area-inset-top, 0px)) 10px 10px; display: flex; justify-content: center; align-items: flex-start; }
+.srch[hidden] { display: none; }
+.srch-box { width: min(680px, 100%); max-height: calc(100dvh - 20px); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -16px rgba(0, 0, 0, .45); overflow: hidden; }
+.srch-in { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.srch-in input { flex: 1; min-width: 0; font: inherit; font-size: 1.05rem; color: var(--ink); background: transparent; border: 0; padding: 10px 0; outline: none; }
+.srch-in input::-webkit-search-cancel-button { display: none; }
+.srch-in button { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--soft); color: var(--ink); font: inherit; font-size: 1.3rem; cursor: pointer; }
+.srch-res { overflow-y: auto; overscroll-behavior: contain; padding: 6px; }
+.srch-res h4 { margin: 10px 10px 4px; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.srch-res button { display: grid; gap: 2px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-radius: 12px; padding: 9px 10px; cursor: pointer; min-width: 0; }
+.srch-res button b { font-weight: 600; font-size: .95rem; overflow-wrap: anywhere; }
+.srch-res button span { font-size: .84rem; color: var(--muted); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.srch-res button.on, .srch-res button:hover { background: var(--soft); }
+.srch-res mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.srch-res .srch-row { display: flex; align-items: center; gap: 10px; }
+.srch-res .srch-row .av { --s: 30px; }
+.srch-empty { margin: 0; padding: 14px 10px; color: var(--muted); font-size: .92rem; }
+.srch-sugg { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 10px 10px; }
+.srch-sugg button { width: auto; display: inline-flex; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: .88rem; }
+.toc .toc-srch { margin: 0 0 6px; min-height: 42px; padding: 8px 12px; box-shadow: none; background: var(--soft); }
+.tile .short { display: none; }
+@media (max-width: 640px) {
+  .tile .long { display: none; }
+  .tile .short { display: inline; }
+  .jeunes > p { display: none; }
+  .tiles.two .tile small { font-size: .76rem; }
+}
 </style>
 
 <div class="wrap">
@@ -408,7 +466,7 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
     <div class="topr">
       <h1><a href="#accueil">Mon baromètre 2027</a></h1>
       <div class="topbtns">
-        <button class="btn" type="button" data-jump="limites">Limites</button>
+        <button class="themebtn" id="srchbtn" type="button" aria-label="Rechercher sur le site" title="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
         <button class="themebtn" id="themebtn" type="button" aria-label="Changer de mode d'affichage"></button>
       </div>
     </div>
@@ -429,6 +487,12 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 
   <button class="toc-tab" id="toc-tab" type="button" aria-controls="toc" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h10"/></svg><span>Sommaire</span></button>
   <div class="toc" id="toc" role="dialog" aria-label="Aller à une section" hidden></div>
+  <div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Rechercher sur le site" hidden>
+    <div class="srch-box">
+      <div class="srch-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="srch-q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Candidat, mesure, thème, mot-clé…" aria-label="Rechercher" aria-controls="srch-res" aria-autocomplete="list"><button type="button" id="srch-close" aria-label="Fermer la recherche">×</button></div>
+      <div class="srch-res" id="srch-res" role="listbox" aria-label="Résultats"></div>
+    </div>
+  </div>
   <div class="fb-wrap" id="fb-wrap" hidden>
     <button class="fb-x" type="button" id="fb-hide" aria-label="Masquer l'étiquette Mon avis">×</button>
     <button class="toc-tab fb-tab" id="fb-tab" type="button" aria-controls="fb" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Mon avis</span></button>
@@ -2754,25 +2818,26 @@ function homeView() {
   const n = answered().length;
   const ex = P.filter((p) => EX[p.id]);
   return `
+    <button class="srch-fake" type="button" data-srch="1" data-key="e-srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Rechercher un candidat, une mesure, un mot…</span></button>
     <section class="hero">
       <h2>Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.</h2>
       <p>Les positions de ${C.length} candidats sur huit thèmes, chacune avec sa source. Pour chaque mesure du baromètre : ce qu'elle veut dire en clair, ce qu'elle changerait concrètement pour moi, puis les chiffres officiels. Aucune recommandation de vote.</p>
       <button class="cta" data-go="p" data-key="e-p">${n ? "Reprendre mon baromètre" : "Faire mon baromètre"}</button>
       <p class="hint">${n ? esc(countText(n)) + "." : P.length + " mesures, pour ou contre. Les candidats ne sont pas nommés pendant les choix."}</p>
     </section>
-    ${datesBlock()}
     <section class="hub jeunes" aria-labelledby="h-jeu">
       <h3 id="h-jeu">18-25 ans, premier vote</h3>
       <p>Les démarches pour voter en 2027 (inscription, procuration, déroulement des deux tours), et une version du baromètre aux questions plus explicites, illustrées d'exemples tirés de la situation des étudiants, apprentis et jeunes actifs. Chaque fiche comporte en outre un encadré « Pour les 18-25 ans ».</p>
       <div class="tiles two"><button class="tile" data-go="vote" data-key="e-vote"><span class="tx"><b>Premier vote</b><small>S'inscrire avant le 12 mars 2027, voter, procuration</small></span></button><button class="tile" data-jeune="1" data-key="e-jeune"><span class="tx"><b>Baromètre 18-25 ans</b><small>Les mêmes ${P.length} mesures, avec un exemple concret</small></span></button></div>
     </section>
+    ${datesBlock()}
     <section class="hub" aria-labelledby="h-th">
       <h3 id="h-th">Huit thèmes</h3>
-      <div class="tiles">${THEMES.map((t) => { const k = P.filter((p) => p.theme === t.id).length; return `<button class="tile" data-go="t-${t.id}" data-key="e-t-${t.id}">${ico(t.id)}<span class="tx"><b>${esc(t.name)}</b><small>${k} mesure${k > 1 ? "s" : ""} au baromètre</small></span></button>`; }).join("")}</div>
+      <div class="tiles">${THEMES.map((t) => { const k = P.filter((p) => p.theme === t.id).length; return `<button class="tile" data-go="t-${t.id}" data-key="e-t-${t.id}">${ico(t.id)}<span class="tx"><b><span class="long">${esc(t.name)}</span><span class="short">${esc(TS[t.id])}</span></b><small>${k} mesure${k > 1 ? "s" : ""} au baromètre</small></span></button>`; }).join("")}</div>
     </section>
     <section class="hub" aria-labelledby="h-ca">
       <h3 id="h-ca">${C.length} candidats <small>par ordre alphabétique</small></h3>
-      <div class="tiles">${C.map((c) => `<button class="tile" data-go="c-${c.id}" data-key="e-c-${c.id}">${av(c, 40)}<span class="tx"><b>${esc(c.name)}</b><small>${esc(pshort(c))}</small></span></button>`).join("")}</div>
+      <div class="tiles cands">${C.map((c) => `<button class="tile" data-go="c-${c.id}" data-key="e-c-${c.id}" aria-label="${esc(c.name)}, ${esc(pshort(c))}">${av(c, 40)}<span class="tx"><b>${esc(c.name)}</b><small>${esc(pshort(c))}</small></span></button>`).join("")}</div>
     </section>
     <section class="hub" aria-labelledby="h-mes">
       <h3 id="h-mes">Comprendre une mesure</h3>
@@ -2835,7 +2900,7 @@ function buildToc() {
   items = items.filter(([id, t]) => t && document.getElementById(id));
   tocItems = [["app", "Retour en haut"], ...items, ["limites", "Limites de ce site"], ["a-propos", "À propos et mentions légales"]].filter(([id]) => document.getElementById(id));
   const toc = document.getElementById("toc");
-  toc.innerHTML = `<header><span>Sur cette page</span><button type="button" id="toc-close" aria-label="Fermer le sommaire">×</button></header><ol>${tocItems.map(([id, t], i) => `${i === tocItems.length - 2 && items.length ? '<li class="sep" aria-hidden="true"></li>' : ""}<li><button type="button" data-toc="${id}">${esc(t)}</button></li>`).join("")}</ol>`;
+  toc.innerHTML = `<header><span>Sur cette page</span><button type="button" id="toc-close" aria-label="Fermer le sommaire">×</button></header><button type="button" class="srch-fake toc-srch" data-srch="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Rechercher</span></button><ol>${tocItems.map(([id, t], i) => `${i === tocItems.length - 2 && items.length ? '<li class="sep" aria-hidden="true"></li>' : ""}<li><button type="button" data-toc="${id}">${esc(t)}</button></li>`).join("")}</ol>`;
   document.getElementById("toc-tab").hidden = items.length < 2;
   closeToc(false);
 }
@@ -2911,7 +2976,145 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") fbClose(true); });
 fbInit();
 
-let firstRoute = true, pendingMeasure = null, holdUntil = 0;
+/* Recherche locale : candidats, thèmes, mesures, positions et pages. Tolère accents, majuscules et petites fautes. */
+const norm = (t) => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe").replace(/[^a-z0-9]+/g, " ").trim();
+const STOP = new Set("le la les de des du un une et a au aux en pour sur par l d est que qui ce se sa son ses ou ne pas plus".split(" "));
+const SYN = { pension: "retraite", pensions: "retraites", impot: "fiscalite", impots: "fiscalite", taxe: "fiscalite", ecole: "education", lycee: "education", universite: "education", etudiant: "etudiants", hopital: "sante", medecin: "sante", migrant: "immigration", migrants: "immigration", etranger: "immigration", etrangers: "immigration", police: "securite", prison: "justice", climat: "ecologie", europe: "ue", union: "ue", salaire: "smic", chomage: "emploi", jeune: "jeunes", vote: "voter", inscription: "inscrire", procuration: "procuration" };
+let SIDX = null;
+function lev(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let low = i;
+    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); low = Math.min(low, cur[j]); }
+    if (low > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function buildIndex() {
+  const L = [];
+  const add = (type, w, label, sub, text, act) => { const n = norm(label + " " + text); L.push({ type, w, label, sub, act, head: norm(label), words: [...new Set(n.split(" ").filter(Boolean))], raw: text }); };
+  C.forEach((c) => add("Candidats", 5, c.name, c.party, c.party + " " + pshort(c) + " " + sn(c), { go: "c-" + c.id, c }));
+  THEMES.forEach((t) => add("Thèmes", 4, t.name, "Toutes les positions sur ce thème", (TS[t.id] || "") + " " + (t.ctx || ""), { go: "t-" + t.id }));
+  const pages = [["Faire mon baromètre", "40 mesures, pour ou contre", "barometre questionnaire quiz test", { go: "p" }],
+    ["Baromètre 18-25 ans", "Questions plus explicites, avec des exemples", "jeunes etudiants apprentis primo votant", { jeune: 1 }],
+    ["Premier vote", "S'inscrire, voter, procuration", "inscription listes electorales voter procuration bureau de vote premier vote jeunes", { go: "vote" }],
+    ["Les dates clés", "Parrainages, premier et second tour", "dates calendrier tour avril mai parrainages", { go: "accueil", jump: "h-dates" }],
+    ["Limites de ce site", "À savoir avant de s'appuyer sur ce site", "limites sources fiabilite", { jump: "limites" }],
+    ["À propos et mentions légales", "Qui a fait ce site, données personnelles", "a propos contact mentions legales editeur hebergeur", { jump: "a-propos" }]];
+  pages.forEach(([l, s2, t, a]) => add("Pages", 4, l, s2, t, a));
+  P.forEach((p) => { const h = EXH[p.id] || {}; const th = THEMES.find((t) => t.id === p.theme); add("Mesures", 3, p.text, (th ? th.name + " · " : "") + (h.bref || ""), [h.bref, h.clair, (QJ[p.id] || [])[0], th && th.name].filter(Boolean).join(" "), { measure: p.id }); });
+  C.forEach((c) => THEMES.forEach((t) => (c.t[t.id] || []).forEach(([x]) => add("Positions des candidats", 2, c.name + " · " + t.name, x, x, { go: "c-" + c.id, jump: "sec-" + t.id, c }))));
+  return L;
+}
+function tokMatch(q, words) {
+  let best = 0;
+  for (const w of words) {
+    if (w === q) return 4;
+    if (w.startsWith(q)) best = Math.max(best, q.length >= 2 ? 3 : 0);
+    else if (q.length >= 4 && w.includes(q)) best = Math.max(best, 2);
+    else if (q.length >= 4 && best < 1 && w.length >= 3) { const mx = q.length >= 7 ? 2 : 1; if (lev(q, w, mx) <= mx || (w.length > q.length && lev(q, w.slice(0, q.length), mx) <= mx)) best = 1; }
+  }
+  return best;
+}
+function searchSite(query) {
+  if (!SIDX) SIDX = buildIndex();
+  let toks = norm(query).split(" ").filter((t) => t && !STOP.has(t));
+  if (!toks.length) return [];
+  toks = toks.map((t) => SYN[t] ? [t, SYN[t]] : [t]);
+  const out = [];
+  for (const e of SIDX) {
+    let sc = 0, ok = true;
+    for (const alts of toks) { const m = Math.max(...alts.map((t) => tokMatch(t, e.words))); if (!m) { ok = false; break; } sc += m; }
+    if (!ok) continue;
+    const headHit = toks.every((alts) => alts.some((t) => tokMatch(t, e.head.split(" ")) >= 3));
+    out.push({ e, sc: sc * e.w + (headHit ? 12 : 0) });
+  }
+  out.sort((a, b) => b.sc - a.sc);
+  const per = {}, res = [];
+  const seen = new Set();
+  for (const r of out) { if (r.e.type === "Positions des candidats") { if (seen.has(r.e.label)) continue; seen.add(r.e.label); } const k = r.e.type; per[k] = (per[k] || 0) + 1; if (per[k] <= (k === "Positions des candidats" ? 6 : 5)) res.push(r); if (res.length >= 18) break; }
+  return { res, toks: toks.flat() };
+}
+function hl(text, toks) {
+  const t = String(text);
+  const n = t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const marks = [];
+  toks.forEach((q) => { if (q.length < 2) return; let i = 0; while ((i = n.indexOf(q, i)) !== -1) { if (i === 0 || /[^a-z0-9]/.test(n[i - 1])) marks.push([i, i + q.length]); i += q.length; } });
+  if (!marks.length) return esc(t);
+  marks.sort((a, b) => a[0] - b[0]);
+  let o = "", at = 0;
+  marks.forEach(([a, b]) => { if (a < at) return; o += esc(t.slice(at, a)) + "<mark>" + esc(t.slice(a, b)) + "</mark>"; at = b; });
+  return o + esc(t.slice(at));
+}
+let srchHits = [], srchOn = -1, srchT = 0;
+const SUGG = ["Retraites", "Le Pen", "SMIC", "Immigration", "Premier vote", "Nucléaire", "Mélenchon", "Impôts"];
+function srchRender() {
+  const q = document.getElementById("srch-q").value;
+  const box = document.getElementById("srch-res");
+  srchOn = -1;
+  if (!q.trim()) { srchHits = []; box.innerHTML = `<h4>Exemples</h4><div class="srch-sugg">${SUGG.map((x) => `<button type="button" data-sugg="${esc(x)}">${esc(x)}</button>`).join("")}</div>`; return; }
+  const { res, toks } = searchSite(q) || { res: [] };
+  srchHits = res || [];
+  if (!srchHits.length) { box.innerHTML = `<p class="srch-empty">Aucun résultat pour « ${esc(q)} ». Essayer un nom de candidat, un thème ou un mot plus court.</p>`; return; }
+  let html = "", last = "";
+  srchHits.forEach(({ e }, i) => {
+    if (e.type !== last) { html += `<h4>${esc(e.type)}</h4>`; last = e.type; }
+    const lead = e.act.c && e.type === "Candidats" ? av(e.act.c, 30) : "";
+    html += `<button type="button" role="option" id="sr-${i}" data-sr="${i}">${lead ? `<span class="srch-row">${lead}<b>${hl(e.label, toks)}</b></span>` : `<b>${hl(e.label, toks)}</b>`}<span>${hl(e.sub, toks)}</span></button>`;
+  });
+  box.innerHTML = html;
+}
+function srchOpen() {
+  closeToc(false);
+  const o = document.getElementById("srch");
+  o.hidden = false;
+  document.documentElement.style.overflow = "hidden";
+  const inp = document.getElementById("srch-q");
+  inp.focus();
+  inp.select();
+  srchRender();
+}
+function srchClose() {
+  const o = document.getElementById("srch");
+  if (o.hidden) return;
+  o.hidden = true;
+  document.documentElement.style.overflow = "";
+}
+function srchPick(i) {
+  const r = srchHits[i]; if (!r) return;
+  const a = r.e.act;
+  srchClose();
+  if (a.measure) { pendingMeasure = a.measure; state.sub = "choix"; go("p"); return; }
+  if (a.jeune) { state.jeune = true; try { localStorage.setItem(JKEY, "1"); } catch (e) {} state.sub = "choix"; go("p"); return; }
+  if (a.go) { if (a.jump) pendingJump = a.jump; go(a.go); return; }
+  if (a.jump) tocGo(document.getElementById(a.jump));
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#srchbtn, [data-srch]")) { srchOpen(); return; }
+  if (e.target.closest("#srch-close")) { srchClose(); return; }
+  const sg = e.target.closest("[data-sugg]");
+  if (sg) { const inp = document.getElementById("srch-q"); inp.value = sg.dataset.sugg; srchRender(); inp.focus(); return; }
+  const sr = e.target.closest("[data-sr]");
+  if (sr) { srchPick(Number(sr.dataset.sr)); return; }
+  if (e.target.id === "srch") srchClose();
+});
+document.getElementById("srch-q").addEventListener("input", () => { clearTimeout(srchT); srchT = setTimeout(srchRender, 90); });
+document.getElementById("srch-q").addEventListener("keydown", (e) => {
+  const n = srchHits.length;
+  if (e.key === "Escape") { srchClose(); document.getElementById("srchbtn").focus({ preventScroll: true }); return; }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault(); if (!n) return;
+    srchOn = (srchOn + (e.key === "ArrowDown" ? 1 : n - 1) + (srchOn < 0 && e.key === "ArrowUp" ? 1 : 0)) % n;
+    document.querySelectorAll("#srch-res [data-sr]").forEach((b) => b.classList.toggle("on", Number(b.dataset.sr) === srchOn));
+    const on = document.getElementById("sr-" + srchOn); if (on) { on.scrollIntoView({ block: "nearest" }); e.target.setAttribute("aria-activedescendant", on.id); }
+    return;
+  }
+  if (e.key === "Enter") { e.preventDefault(); srchPick(srchOn >= 0 ? srchOn : 0); }
+});
+
+let firstRoute = true, pendingMeasure = null, pendingJump = null, holdUntil = 0;
 const bar = () => document.getElementById("bar");
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -2948,6 +3151,10 @@ function route() {
       if (d) d.open = true;
       jumpTo(q, d && d.querySelector("summary"));
     }
+  } else if (pendingJump) {
+    const el = document.getElementById(pendingJump);
+    pendingJump = null;
+    if (el) tocGo(el); else toContent();
   } else if (!firstRoute) {
     toContent();
   }
