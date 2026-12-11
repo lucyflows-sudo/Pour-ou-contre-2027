@@ -384,12 +384,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <p>Dates du scrutin : <a class="src" href="https://www.info.gouv.fr/actualite/presidentielle-2027-date-a-retenir-et-informations-cles" target="_blank" rel="noopener">info.gouv.fr</a> <a class="src" href="https://www.maire-info.com/election-presidentielle/parrainage-candidats-election-presidentielle-amf-demande-anonymat-article-31036" target="_blank" rel="noopener">Maire info</a> · Liste des candidats : <a class="src" href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/" target="_blank" rel="noopener">Toute l'Europe</a></p>
     <section id="a-propos" class="apropos" aria-labelledby="a-propos-titre">
       <h2 id="a-propos-titre">À propos et mentions légales</h2>
-      <p><strong>Qui a fait ce site ?</strong> Un citoyen, à titre personnel, qui cherche à mieux comprendre ce que les mesures de chaque candidat peuvent apporter au rayonnement de la France, et surtout ce qu'elles changeraient pour chacun. Les programmes ne sont pas toujours à la portée de tous : prendre le temps de les comprendre aide à voter en 2027 en sachant un minimum vers quoi on va. Ce site a été construit avec l'aide de l'intelligence artificielle (Claude, d'Anthropic) par un débutant en programmation. Les textes et les sources ont été relus, mais des erreurs restent possibles : chaque information renvoie à sa source pour pouvoir la vérifier.</p>
-      <p><strong>Indépendance.</strong> Ce site n'est lié à aucun parti, candidat, média ou organisation, et n'est pas financé. Il ne donne aucune consigne de vote : le baromètre indique seulement de quelles positions publiques on se sent proche.</p>
-      <p><strong>Données personnelles.</strong> Le site ne demande ni nom ni adresse e-mail, et n'utilise ni publicité ni outil de mesure d'audience. Les réponses au baromètre et le choix du mode clair ou sombre restent dans le navigateur (stockage local) et ne sont envoyés nulle part. Pour les effacer, il suffit de vider les données du site dans le navigateur. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) pour des raisons techniques, et la police de caractères est chargée depuis Google Fonts.</p>
-      <p><strong>Signaler une erreur ou proposer une amélioration.</strong> Par le formulaire en ligne, sans compte ni nom à donner. Merci d'indiquer la mesure ou la fiche concernée et, si possible, une source.</p>
+      <p><strong>Qui a fait ce site ?</strong> Ce site est une initiative citoyenne, indépendante et personnelle. Il part d'un constat : les programmes électoraux sont souvent difficiles d'accès, et leurs conséquences concrètes rarement expliquées. Il cherche à éclairer, mesure par mesure, ce que chaque proposition pourrait apporter au pays et changer dans la vie de chacun, afin d'aborder le scrutin de 2027 en connaissance de cause. Sa conception a bénéficié de l'appui d'outils d'intelligence artificielle. Chaque information renvoie à sa source ; malgré le soin apporté aux vérifications, des erreurs peuvent subsister.</p>
+      <p><strong>Indépendance.</strong> Ce site n'entretient aucun lien avec un parti, un candidat, un média ou une organisation, et ne reçoit aucun financement. Il ne formule aucune consigne de vote : le baromètre se borne à indiquer de quelles positions publiques on se rapproche.</p>
+      <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'utilise ni publicité ni outil de mesure d'audience. Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, et la police de caractères est fournie par Google Fonts.</p>
+      <p><strong>Signaler une erreur ou proposer une amélioration.</strong> Un formulaire en ligne permet de le faire sans créer de compte ni donner son nom. Les propositions accompagnées d'une source sont examinées en priorité.</p>
       <p><a class="cta formbtn" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration</a></p>
-      <p><strong>Mise à jour.</strong> Positions des candidats recoupées au 8 novembre 2026 ; liste des candidats mise à jour le 11 décembre 2026.</p>
+      <p><strong>Mise à jour.</strong> Positions des candidats recoupées au 8 novembre 2026 ; liste des candidats actualisée le 11 décembre 2026.</p>
       <p><strong>Éditeur.</strong> Un particulier, éditeur à titre non professionnel, qui a choisi de ne pas afficher son nom. Conformément à l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, les coordonnées personnelles de l'éditeur ont été communiquées à l'hébergeur.</p>
       <p><strong>Hébergeur.</strong> GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
     </section>
@@ -2321,7 +2321,7 @@ function legendHtml() {
 
 /* Encart « Après l'élection » : institutions. Mêmes règles que les fiches : chaque fait a sa source, le reste va dans « À savoir ». */
 const INST = {
-  clair: "Être élu président ne suffit pas pour appliquer un programme. La plupart des mesures passent par une loi, votée par le Parlement. Sans majorité à l'Assemblée nationale, il faut négocier texte par texte, ou renoncer à certaines mesures.",
+  clair: "L'élection présidentielle ne suffit pas à mettre un programme en œuvre. La plupart des mesures exigent une loi, et donc un vote du Parlement. Faute de majorité à l'Assemblée nationale, le pouvoir doit composer avec les autres groupes, texte par texte, voire renoncer à une partie de ses engagements.",
   parts: [
     ["Qui fait quoi", [
       ["Le président de la République est élu pour cinq ans. Il nomme le Premier ministre puis, sur sa proposition, les ministres.", "const58"],
@@ -2346,7 +2346,7 @@ const INST = {
   ],
   gaps: [
     "Calendrier : les députés sont élus pour cinq ans. Si l'Assemblée élue en 2024 va au bout de son mandat, les prochaines législatives auraient lieu en 2029, sauf dissolution. Les législatives ne suivront donc pas forcément la présidentielle de 2027 (à vérifier selon l'actualité).",
-    "Une mesure promise n'est pas une mesure acquise : selon les cas, elle dépend aussi du Sénat, du Conseil constitutionnel, du budget disponible ou des règles européennes."
+    "Un engagement de campagne n'est pas une mesure acquise : selon les cas, sa mise en œuvre dépend aussi du Sénat, du Conseil constitutionnel, des marges budgétaires ou du droit européen."
   ]
 };
 function instBlock() {

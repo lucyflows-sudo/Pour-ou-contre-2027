@@ -33,7 +33,7 @@ Repères par nom (les numéros de ligne bougent) :
 - Routage par hash ASCII : `#accueil` (défaut), `#t-<theme>`, `#c-<candidat>`, `#p` (baromètre). Fonctions `route()` et `go()`.
 - État : `state = {view, theme, cand, hidden, filterOpen, sub, ans}`. `localStorage` : `prog2027-reponses` et `prog2027-theme` (toujours en try/catch).
 - `INST` et `instBlock()` : encart de l'accueil « Après l'élection : le président ne décide pas seul » (gouvernement, vote des lois, majorité), sourcé comme les fiches.
-- Pied de page : « À savoir » (`#limites`) puis « À propos et mentions légales » (`#a-propos`). Aucun nom affiché (choix de Lara : « un citoyen », éditeur particulier non professionnel), site construit avec l'aide de l'IA par un débutant. Contact : formulaire Tally https://tally.so/r/jeBMNa (bouton « Proposer une amélioration »).
+- Pied de page : « À savoir » (`#limites`) puis « À propos et mentions légales » (`#a-propos`). Aucun nom affiché (choix de Lara : initiative citoyenne, éditeur particulier non professionnel). Texte « Qui a fait ce site ? » version A, registre soutenu ; mentionne l’appui d’outils d’IA sans nommer Claude ni Anthropic. Contact : formulaire Tally https://tally.so/r/jeBMNa (bouton « Proposer une amélioration »).
 - Mode clair/sombre : tokens CSS sur `:root`, blocs sombres via `prefers-color-scheme` et `[data-theme="dark"]`, bouton `#themebtn`.
 
 ## Contraintes techniques (artefact claude.ai)
