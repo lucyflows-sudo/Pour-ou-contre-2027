@@ -376,6 +376,31 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .kd li.vote b { color: var(--accent); }
 .kd-n { font-size: .9rem; color: var(--muted); }
 @media (max-width: 480px) { .kd { gap: 8px; } .kd li { padding: 10px 14px; } .kd b { font-size: 1.3rem; } }
+
+/* Pied de page replié */
+footer .fold { border-top: 1px solid var(--line); padding-top: 12px; }
+footer .fold:first-child { border-top: 0; padding-top: 0; }
+footer .fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+footer .fold > summary::-webkit-details-marker { display: none; }
+footer .fold > summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--muted); flex: none; }
+footer .fold[open] > summary::after { content: "−"; }
+footer .fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer .foldb { display: grid; gap: 10px; margin-top: 12px; }
+footer .apropos { margin-top: 0; padding-top: 12px; }
+/* Étiquette « Mon avis » */
+.toc-tab#toc-tab { top: 38%; }
+.fb-wrap { position: fixed; right: 0; top: calc(38% + 86px); z-index: 6; display: grid; justify-items: end; gap: 4px; }
+.fb-wrap[hidden], .fb[hidden] { display: none; }
+.fb-wrap .fb-tab { position: static; transform: none; background: var(--surface); color: var(--accent); border-color: var(--line); }
+.fb-x { width: 26px; height: 26px; margin-right: 4px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: 1rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow); padding: 0; }
+.fb-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fb { padding: 8px 10px 14px; display: grid; gap: 10px; }
+.fb header { padding: 6px 0 0; }
+.fb-p { margin: 0; font-size: .88rem; color: var(--muted); }
+.stars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.stars a { display: grid; place-items: center; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font-weight: 700; text-decoration: none; }
+.stars a:hover, .stars a:focus-visible { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); outline: none; }
+.fb-link { color: var(--accent); font-weight: 600; font-size: .92rem; }
 </style>
 
 <div class="wrap">
@@ -404,9 +429,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   <button class="toc-tab" id="toc-tab" type="button" aria-controls="toc" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h10"/></svg><span>Sommaire</span></button>
   <div class="toc" id="toc" role="dialog" aria-label="Aller à une section" hidden></div>
+  <div class="fb-wrap" id="fb-wrap" hidden>
+    <button class="fb-x" type="button" id="fb-hide" aria-label="Masquer l'étiquette Mon avis">×</button>
+    <button class="toc-tab fb-tab" id="fb-tab" type="button" aria-controls="fb" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Mon avis</span></button>
+  </div>
+  <div class="toc fb" id="fb" role="dialog" aria-labelledby="fb-t" hidden>
+    <header><span id="fb-t">Ce site est-il utile ?</span><button type="button" id="fb-close" aria-label="Fermer">×</button></header>
+    <p class="fb-p">Une note de 1 à 5, envoyée sans nom ni compte. Le formulaire s'ouvre dans un nouvel onglet, avec la note déjà remplie.</p>
+    <div class="stars" role="group" aria-label="Note de 1 à 5"><a href="https://tally.so/r/jeBMNa?note=1" target="_blank" rel="noopener" aria-label="1 sur 5">1</a><a href="https://tally.so/r/jeBMNa?note=2" target="_blank" rel="noopener" aria-label="2 sur 5">2</a><a href="https://tally.so/r/jeBMNa?note=3" target="_blank" rel="noopener" aria-label="3 sur 5">3</a><a href="https://tally.so/r/jeBMNa?note=4" target="_blank" rel="noopener" aria-label="4 sur 5">4</a><a href="https://tally.so/r/jeBMNa?note=5" target="_blank" rel="noopener" aria-label="5 sur 5">5</a></div>
+    <a class="fb-link" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou signaler une erreur</a>
+  </div>
 
   <footer id="limites" tabindex="-1">
-    <h2>À savoir avant de s'appuyer sur cette page</h2>
+    <details class="fold" id="d-limites"><summary><h2>À savoir avant de s'appuyer sur ce site</h2></summary>
+    <div class="foldb">
     <ul>
       <li>Les programmes sont en construction. Ce sont des engagements de campagne, pas des mesures en vigueur, et beaucoup demanderaient un vote du Parlement ou un référendum.</li>
       <li>Plusieurs informations ne viennent que de comparateurs en ligne (étiquettes en pointillés). Ils peuvent se tromper ou dater, et se contredisent parfois. Vérifiez sur le site du candidat avant de vous fier à une mesure précise. Les sites d'analyse au contenu vague ou contradictoire n'ont pas été retenus.</li>
@@ -416,18 +452,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <li>Candidatures retirées : François Ruffin le 21 novembre 2026, sans soutenir d'autre candidat <a class="src p" href="https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de" target="_blank" rel="noopener">LCP</a> ; Karim Bouamrane le 3 décembre 2026, pour soutenir Raphaël Glucksmann <a class="src p" href="https://www.boursorama.com/actualite-economique/actualites/bouamrane-se-retire-de-la-presidentielle-et-soutient-glucksmann-97d41ef40052fc45174ac22f4b81a2ae" target="_blank" rel="noopener">Boursorama</a>. Leurs positions ne figurent plus dans les fiches ni dans le baromètre.</li>
     </ul>
     <p>Dates du scrutin : <a class="src" href="https://www.info.gouv.fr/actualite/presidentielle-2027-date-a-retenir-et-informations-cles" target="_blank" rel="noopener">info.gouv.fr</a> <a class="src" href="https://www.maire-info.com/election-presidentielle/parrainage-candidats-election-presidentielle-amf-demande-anonymat-article-31036" target="_blank" rel="noopener">Maire info</a> · Liste des candidats : <a class="src" href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/" target="_blank" rel="noopener">Toute l'Europe</a></p>
-    <section id="a-propos" class="apropos" aria-labelledby="a-propos-titre">
-      <h2 id="a-propos-titre">À propos et mentions légales</h2>
+    </div></details>
+    <details class="fold apropos" id="a-propos"><summary><h2 id="a-propos-titre">À propos et mentions légales</h2></summary>
+    <div class="foldb">
       <p><strong>Qui a fait ce site ?</strong> Ce site est une initiative citoyenne, indépendante et personnelle. Il part d'un constat : les programmes électoraux sont souvent difficiles d'accès, et leurs conséquences concrètes rarement expliquées. Il cherche à éclairer, mesure par mesure, ce que chaque proposition pourrait apporter au pays et changer dans la vie de chacun, afin d'aborder le scrutin de 2027 en connaissance de cause. Sa conception a bénéficié de l'appui d'outils d'intelligence artificielle. Chaque information renvoie à sa source ; malgré le soin apporté aux vérifications, des erreurs peuvent subsister.</p>
       <p><strong>Indépendance.</strong> Ce site n'entretient aucun lien avec un parti, un candidat, un média ou une organisation, et ne reçoit aucun financement. Il ne formule aucune consigne de vote : le baromètre se borne à indiquer de quelles positions publiques on se rapproche.</p>
       <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'utilise ni publicité ni outil de mesure d'audience. Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, et la police de caractères est fournie par Google Fonts.</p>
       <p><strong>Signaler une erreur ou proposer une amélioration.</strong> Un formulaire en ligne permet de le faire sans créer de compte ni donner son nom. Les propositions accompagnées d'une source sont examinées en priorité.</p>
-      <p><a class="cta formbtn" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration</a></p>
+      <p><a href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Ouvrir le formulaire de suggestions</a> · <button class="btn" type="button" id="fb-reopen">Afficher l'étiquette « Mon avis »</button></p>
       <p><strong>Mise à jour.</strong> Positions des candidats recoupées au 8 novembre 2026 ; liste des candidats actualisée le 11 décembre 2026.</p>
       <p><strong>Éditeur.</strong> Un particulier, éditeur à titre non professionnel, qui a choisi de ne pas afficher son nom. Conformément à l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, les coordonnées personnelles de l'éditeur ont été communiquées à l'hébergeur.</p>
       <p id="credits-photo"><strong>Crédits photo.</strong> Gabriel Attal : info.gouv.fr ; Delphine Batho : Wikimedia Commons ; Olivier Becht : info.gouv.fr ; Raphaël Glucksmann : Wikimedia Commons ; Marine Le Pen : Wikimedia Commons ; David Lisnard : Revue Politique ; Jean-Luc Mélenchon : Hans Lucas ; Édouard Philippe : Wikimedia Commons ; Natacha Polony : Le Parisien ; Bruno Retailleau : Sénat ; Teddy Riner : RTL ; Fabien Roussel : La Croix ; Marine Tondelier : franceinfo ; Dominique de Villepin : Wikimedia Commons ; Éric Zemmour : Wikimedia Commons. Photos recadrées et réduites pour ce site.</p>
       <p><strong>Hébergeur.</strong> GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
-    </section>
+    </div></details>
   </footer>
 </div>
 
@@ -2818,8 +2855,15 @@ function closeToc(back) {
   if (back) tab.focus({ preventScroll: true });
 }
 /* Saut direct : la barre reste affichée et la section arrive juste en dessous, sans être masquée. */
+function openFold(el) {
+  if (!el) return;
+  if (el.id === "limites") el = document.getElementById("d-limites");
+  if (el.tagName === "DETAILS") el.open = true;
+  const d = el.closest("details.fold"); if (d) d.open = true;
+}
 function tocGo(el) {
   if (!el) return;
+  openFold(el);
   const box = el.closest("section, footer, .card, .q") || el;
   const t = el.matches("h3, h2") && box.contains(el) && box !== document.getElementById("app") ? box : el;
   holdUntil = performance.now() + 600;
@@ -2851,6 +2895,22 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("toc").hidden) closeToc(true); });
 
+/* Étiquette « Mon avis » : note de 1 à 5 et suggestions via le formulaire Tally ; peut être masquée. */
+const FB_KEY = "prog2027-avis-masque";
+function fbInit() { let off = false; try { off = localStorage.getItem(FB_KEY) === "1"; } catch (e) {} document.getElementById("fb-wrap").hidden = off; }
+function fbClose(back) { const f = document.getElementById("fb"); if (f.hidden) return; f.hidden = true; document.getElementById("fb-tab").setAttribute("aria-expanded", "false"); if (back) document.getElementById("fb-tab").focus({ preventScroll: true }); }
+document.addEventListener("click", (e) => {
+  const f = document.getElementById("fb");
+  if (e.target.closest("#fb-tab")) { if (f.hidden) { closeToc(false); f.hidden = false; document.getElementById("fb-tab").setAttribute("aria-expanded", "true"); f.querySelector(".stars a").focus({ preventScroll: true }); } else fbClose(true); return; }
+  if (e.target.closest("#fb-close")) { fbClose(true); return; }
+  if (e.target.closest("#fb-hide")) { fbClose(false); document.getElementById("fb-wrap").hidden = true; try { localStorage.setItem(FB_KEY, "1"); } catch (er) {} return; }
+  if (e.target.closest("#fb-reopen")) { try { localStorage.removeItem(FB_KEY); } catch (er) {} fbInit(); return; }
+  if (e.target.closest("#fb a")) { setTimeout(() => fbClose(false), 0); return; }
+  if (!e.target.closest("#fb")) fbClose(false);
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") fbClose(true); });
+fbInit();
+
 let firstRoute = true, pendingMeasure = null, holdUntil = 0;
 const bar = () => document.getElementById("bar");
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2865,6 +2925,7 @@ function toContent() {
 
 function jumpTo(el, focusEl) {
   if (!el) return;
+  if (typeof openFold === "function") openFold(el);
   holdUntil = performance.now() + 1100;
   bar().classList.remove("away");
   el.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
