@@ -14,3 +14,5 @@ Données arrêtées au 8 novembre 2026. Les lacunes connues sont listées dans `
 cd tests && node check.js
 ```
 (Playwright et Chromium requis.)
+
+En ligne : https://lucyflows-sudo.github.io/Pour-ou-contre-2027/
