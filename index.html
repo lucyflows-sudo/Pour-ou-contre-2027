@@ -360,6 +360,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .toc ol button:hover { background: var(--soft); }
 .toc ol button[aria-current="true"] { background: var(--tint, var(--soft)); color: var(--accent); font-weight: 600; }
 .toc ol li.sep { border-top: 1px solid var(--line); margin: 4px 0; }
+
+/* Dates clés de l'accueil */
+.kd { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.kd li { display: grid; gap: 2px; padding: 14px 16px; border-radius: var(--r, 16px); background: var(--surface); border: 1px solid var(--line); border-left: 5px solid color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow); min-width: 0; }
+.kd li.vote { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+.kd-l { font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.kd b { font-size: 1.5rem; line-height: 1.2; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.kd li.vote b { color: var(--accent); }
+.kd-n { font-size: .9rem; color: var(--muted); }
+@media (max-width: 480px) { .kd { gap: 8px; } .kd li { padding: 10px 14px; } .kd b { font-size: 1.3rem; } }
 </style>
 
 <div class="wrap">
@@ -2397,6 +2407,16 @@ function instBlock() {
     </section>`;
 }
 
+/* Dates clés : bien visibles juste sous l'accueil, avec le nombre de jours restants. */
+const KEYDATES = [["Parrainages, au plus tard", "12 mars 2027", "2027-03-12"], ["Premier tour", "18 avril 2027", "2027-04-18"], ["Second tour", "2 mai 2027", "2027-05-02"]];
+function datesBlock() {
+  const t = new Date(); const today = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
+  const left = (iso) => { const [y, m, d] = iso.split("-").map(Number); const k = Math.round((Date.UTC(y, m - 1, d) - today) / 864e5); return k > 1 ? `dans ${k} jours` : k === 1 ? "demain" : k === 0 ? "aujourd'hui" : "passé"; };
+  return `<section class="hub keydates" aria-labelledby="h-dates">
+      <h3 id="h-dates" class="hh"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Les dates clés</h3>
+      <ol class="kd">${KEYDATES.map(([lab, txt, iso], i) => `<li class="${i ? "vote" : ""}"><span class="kd-l">${esc(lab)}</span><b>${esc(txt)}</b><span class="kd-n">${left(iso)}</span></li>`).join("")}</ol>
+    </section>`;
+}
 function homeView() {
   const n = answered().length;
   const ex = P.filter((p) => EX[p.id]);
@@ -2407,6 +2427,7 @@ function homeView() {
       <button class="cta" data-go="p" data-key="e-p">${n ? "Reprendre mon baromètre" : "Faire mon baromètre"}</button>
       <p class="hint">${n ? esc(countText(n)) + "." : P.length + " mesures, pour ou contre. Les candidats ne sont pas nommés pendant les choix."}</p>
     </section>
+    ${datesBlock()}
     <section class="hub" aria-labelledby="h-th">
       <h3 id="h-th">Huit thèmes</h3>
       <div class="tiles">${THEMES.map((t) => { const k = P.filter((p) => p.theme === t.id).length; return `<button class="tile" data-go="t-${t.id}" data-key="e-t-${t.id}">${ico(t.id)}<span class="tx"><b>${esc(t.name)}</b><small>${k} mesure${k > 1 ? "s" : ""} au baromètre</small></span></button>`; }).join("")}</div>
@@ -2424,12 +2445,7 @@ function homeView() {
     </section>
     ${instBlock()}
     <section class="hub" aria-labelledby="h-rep">
-      <h3 id="h-rep">Repères</h3>
-      <dl class="dates">
-        <div><dt>Parrainages, au plus tard</dt><dd>12 mars 2027</dd></div>
-        <div><dt>Premier tour</dt><dd>18 avril 2027</dd></div>
-        <div><dt>Second tour</dt><dd>2 mai 2027</dd></div>
-      </dl>
+      <h3 id="h-rep">Légende des sources</h3>
       <p class="legend">${legendHtml()}</p>
     </section>`;
 }
@@ -2475,7 +2491,7 @@ let tocItems = [];
 function buildToc() {
   const app = document.getElementById("app");
   const row = app.querySelector(".jump");
-  const NAMES = { "h-th": "Découvrir les thèmes", "h-ca": "Découvrir les candidats", "h-mes": "Comprendre une mesure", "h-inst": "Le rôle du président après l'élection", "h-rep": "Dates clés et légende" };
+  const NAMES = { "h-th": "Découvrir les thèmes", "h-ca": "Découvrir les candidats", "h-mes": "Comprendre une mesure", "h-inst": "Le rôle du président après l'élection", "h-dates": "Les dates clés", "h-rep": "Légende des sources" };
   let items = row ? [...row.querySelectorAll("[data-jump]")].map((b) => [b.dataset.jump, b.getAttribute("aria-label") || b.textContent.trim()])
     : [...app.querySelectorAll("h2[id], h3[id]")].map((h) => [h.id, NAMES[h.id] || (h.childNodes[0] && h.childNodes[0].textContent || h.textContent).trim()]);
   items = items.filter(([id, t]) => t && document.getElementById(id));
