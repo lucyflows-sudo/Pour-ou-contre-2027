@@ -151,6 +151,12 @@ footer { margin: 44px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line);
 footer h2 { font-size: 1.05rem; color: var(--ink); }
 footer p { margin: 0; }
 footer ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+footer .apropos { display: grid; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+footer .apropos a { color: inherit; }
+footer .apropos a.formbtn { display: inline-flex; align-items: center; text-decoration: none; color: var(--accent-fg); }
+.inst h4 { margin: 18px 0 6px; font-size: 1rem; }
+.inst ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.inst li { overflow-wrap: anywhere; min-width: 0; }
 
 /* Baromètre */
 .qsec { margin: 28px 0 0; display: grid; gap: 10px; max-width: 780px; }
@@ -376,6 +382,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <li>Candidatures retirées : François Ruffin le 21 novembre 2026, sans soutenir d'autre candidat <a class="src p" href="https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de" target="_blank" rel="noopener">LCP</a> ; Karim Bouamrane le 3 décembre 2026, pour soutenir Raphaël Glucksmann <a class="src p" href="https://www.boursorama.com/actualite-economique/actualites/bouamrane-se-retire-de-la-presidentielle-et-soutient-glucksmann-97d41ef40052fc45174ac22f4b81a2ae" target="_blank" rel="noopener">Boursorama</a>. Leurs positions ne figurent plus dans les fiches ni dans le baromètre.</li>
     </ul>
     <p>Dates du scrutin : <a class="src" href="https://www.info.gouv.fr/actualite/presidentielle-2027-date-a-retenir-et-informations-cles" target="_blank" rel="noopener">info.gouv.fr</a> <a class="src" href="https://www.maire-info.com/election-presidentielle/parrainage-candidats-election-presidentielle-amf-demande-anonymat-article-31036" target="_blank" rel="noopener">Maire info</a> · Liste des candidats : <a class="src" href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/" target="_blank" rel="noopener">Toute l'Europe</a></p>
+    <section id="a-propos" class="apropos" aria-labelledby="a-propos-titre">
+      <h2 id="a-propos-titre">À propos et mentions légales</h2>
+      <p><strong>Qui a fait ce site ?</strong> Un citoyen, à titre personnel, qui cherche à mieux comprendre ce que les mesures de chaque candidat peuvent apporter au rayonnement de la France, et surtout ce qu'elles changeraient pour chacun. Les programmes ne sont pas toujours à la portée de tous : prendre le temps de les comprendre aide à voter en 2027 en sachant un minimum vers quoi on va. Ce site a été construit avec l'aide de l'intelligence artificielle (Claude, d'Anthropic) par un débutant en programmation. Les textes et les sources ont été relus, mais des erreurs restent possibles : chaque information renvoie à sa source pour pouvoir la vérifier.</p>
+      <p><strong>Indépendance.</strong> Ce site n'est lié à aucun parti, candidat, média ou organisation, et n'est pas financé. Il ne donne aucune consigne de vote : le baromètre indique seulement de quelles positions publiques on se sent proche.</p>
+      <p><strong>Données personnelles.</strong> Le site ne demande ni nom ni adresse e-mail, et n'utilise ni publicité ni outil de mesure d'audience. Les réponses au baromètre et le choix du mode clair ou sombre restent dans le navigateur (stockage local) et ne sont envoyés nulle part. Pour les effacer, il suffit de vider les données du site dans le navigateur. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) pour des raisons techniques, et la police de caractères est chargée depuis Google Fonts.</p>
+      <p><strong>Signaler une erreur ou proposer une amélioration.</strong> Par le formulaire en ligne, sans compte ni nom à donner. Merci d'indiquer la mesure ou la fiche concernée et, si possible, une source.</p>
+      <p><a class="cta formbtn" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration</a></p>
+      <p><strong>Mise à jour.</strong> Positions des candidats recoupées au 8 novembre 2026 ; liste des candidats mise à jour le 11 décembre 2026.</p>
+      <p><strong>Éditeur.</strong> Un particulier, éditeur à titre non professionnel, qui a choisi de ne pas afficher son nom. Conformément à l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, les coordonnées personnelles de l'éditeur ont été communiquées à l'hébergeur.</p>
+      <p><strong>Hébergeur.</strong> GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
+    </section>
   </footer>
 </div>
 
@@ -1633,6 +1650,14 @@ const EXH = {
 /* ---- Explications des 30 autres mesures ---- */
 Object.assign(S, {
   lcprs: ["LCP, loi réseaux sociaux (21 juil. 2026)", "https://lcp.fr/actualites/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-ce-que-contient-la-loi-qui-vient-d", "p"],
+  const58: ["Constitution du 4 octobre 1958 (Conseil constitutionnel)", "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur", "p"],
+  vploi: ["vie-publique.fr (étapes du vote d'une loi)", "https://www.vie-publique.fr/fiches/19521-quelles-sont-les-etapes-du-vote-dune-loi", "p"],
+  vpcens: ["vie-publique.fr (motion de censure)", "https://www.vie-publique.fr/fiches/19523-quest-ce-quune-motion-de-censure-lassemblee-nationale", "p"],
+  vp493: ["vie-publique.fr (article 49.3)", "https://www.vie-publique.fr/fiches/19494-le-recours-larticle-493-de-la-constitution", "p"],
+  vpcoh: ["vie-publique.fr (cohabitation)", "https://www.vie-publique.fr/eclairage/38007-la-cohabitation-quelle-situation-institutionnelle", "p"],
+  vpdiss: ["vie-publique.fr (dissolution)", "https://www.vie-publique.fr/node/19442", "p"],
+  vpl24: ["vie-publique.fr (législatives 2024)", "https://www.vie-publique.fr/en-bref/294600-elections-legislatives-2024-que-se-passe-t-il-apres-le-7-juillet", "p"],
+  lcp22: ["LCP (législatives 2022)", "https://lcp.fr/actualites/legislatives-2022-ensemble-loin-de-la-majorite-absolue-le-rn-cree-la-surprise-la-nupes", "p"],
   ccrs: ["Conseil constitutionnel, décision 2026-911 DC", "https://www.conseil-constitutionnel.fr/actualites/communique/decision-n-2026-911-dc-du-14-aout-2026-communique-de-presse", "p"],
   cns: ["DREES, comptes de la santé 2025", "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-09/CNS25_Infographie.pdf", "p"],
   es24: ["DREES, établissements de santé en 2024", "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Vue%20d%27ensemble.pdf", "p"],
@@ -2294,6 +2319,48 @@ function legendHtml() {
     `<span><a class="src c" href="#" onclick="return false" tabindex="-1">Comparateur</a> comparateur en ligne, à recouper</span>`;
 }
 
+/* Encart « Après l'élection » : institutions. Mêmes règles que les fiches : chaque fait a sa source, le reste va dans « À savoir ». */
+const INST = {
+  clair: "Être élu président ne suffit pas pour appliquer un programme. La plupart des mesures passent par une loi, votée par le Parlement. Sans majorité à l'Assemblée nationale, il faut négocier texte par texte, ou renoncer à certaines mesures.",
+  parts: [
+    ["Qui fait quoi", [
+      ["Le président de la République est élu pour cinq ans. Il nomme le Premier ministre puis, sur sa proposition, les ministres.", "const58"],
+      ["Le Gouvernement (le Premier ministre et les ministres) « détermine et conduit la politique de la Nation ». Il est responsable devant l'Assemblée nationale.", "const58"],
+      ["Le Parlement vote les lois et contrôle le Gouvernement. Il compte deux chambres : l'Assemblée nationale (577 députés élus directement) et le Sénat (348 sénateurs élus par des élus locaux).", "const58"]
+    ]],
+    ["Comment une loi est votée", [
+      ["Un texte est proposé par le Gouvernement (projet de loi) ou par des députés ou sénateurs (proposition de loi).", "const58,vploi"],
+      ["Il doit être adopté dans les mêmes termes par l'Assemblée et par le Sénat. Il fait des allers-retours entre les deux : c'est la « navette ».", "vploi"],
+      ["En cas de désaccord, 7 députés et 7 sénateurs cherchent un compromis. Si cela échoue, le Gouvernement peut demander à l'Assemblée nationale de trancher : elle a le dernier mot.", "const58,vploi"],
+      ["Avant son entrée en vigueur, une loi peut être soumise au Conseil constitutionnel, qui peut en censurer tout ou partie. Exemple sur ce site : l'interdiction des réseaux sociaux avant 15 ans, censurée en août 2026.", "const58,ccrs"],
+      ["Certains projets de loi peuvent être soumis au référendum par le président, sur proposition du Gouvernement ou des deux chambres.", "const58"],
+      ["Changer la Constitution est plus difficile : il faut l'accord des deux chambres, puis un référendum ou un vote des trois cinquièmes des parlementaires réunis en Congrès.", "const58,vpr"]
+    ]],
+    ["Quand le président n'a pas la majorité", [
+      ["La majorité absolue à l'Assemblée nationale est de 289 députés sur 577. En 2022, le camp du président réélu n'en a obtenu que 245 : une majorité relative, qui oblige à chercher des voix dans d'autres groupes.", "lcp22"],
+      ["L'Assemblée peut renverser le Gouvernement en votant une motion de censure à la majorité absolue de ses membres.", "const58,vpcens"],
+      ["Le Gouvernement peut faire adopter un texte sans vote (article 49.3), mais les députés peuvent répondre par une motion de censure. En dehors du budget et de la Sécurité sociale, il ne peut l'utiliser que pour un texte par session.", "const58,vp493"],
+      ["Si l'Assemblée a une majorité opposée au président, celui-ci nomme en pratique un Premier ministre issu de cette majorité : c'est la « cohabitation » (1986-1988, 1993-1995, 1997-2002). Le Gouvernement mène alors sa propre politique.", "vpcoh"],
+      ["Le président peut dissoudre l'Assemblée pour provoquer des élections législatives, mais pas de nouveau dans l'année qui suit. La dissolution de juin 2024 a donné une Assemblée où aucun bloc n'a la majorité absolue.", "const58,vpdiss,vpl24"]
+    ]]
+  ],
+  gaps: [
+    "Calendrier : les députés sont élus pour cinq ans. Si l'Assemblée élue en 2024 va au bout de son mandat, les prochaines législatives auraient lieu en 2029, sauf dissolution. Les législatives ne suivront donc pas forcément la présidentielle de 2027 (à vérifier selon l'actualité).",
+    "Une mesure promise n'est pas une mesure acquise : selon les cas, elle dépend aussi du Sénat, du Conseil constitutionnel, du budget disponible ou des règles européennes."
+  ]
+};
+function instBlock() {
+  return `
+    <section class="hub inst" aria-labelledby="h-inst">
+      <h3 id="h-inst">Après l'élection : le président ne décide pas seul</h3>
+      <p>${esc(INST.clair)}</p>
+      <details class="how"><summary>Comprendre le rôle du Gouvernement et le vote des lois</summary>
+        ${INST.parts.map(([t, items]) => `<h4>${esc(t)}</h4><ul>${items.map(([x, src]) => `<li>${esc(x)} ${srcChips(src)}</li>`).join("")}</ul>`).join("")}
+        <div class="exs gap"><h4>À savoir</h4><ul>${INST.gaps.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
+      </details>
+    </section>`;
+}
+
 function homeView() {
   const n = answered().length;
   const ex = P.filter((p) => EX[p.id]);
@@ -2319,6 +2386,7 @@ function homeView() {
         ${THEMES.map((th) => { const ps = ex.filter((p) => p.theme === th.id); return ps.length ? `<h4 class="tag mh">${esc(th.name)}</h4><ul class="mlist">${ps.map((p) => `<li><button class="rowb" data-measure="${p.id}" data-key="m-${p.id}"><span>${esc(p.text)}</span></button></li>`).join("")}</ul>` : ""; }).join("")}
       </details>
     </section>
+    ${instBlock()}
     <section class="hub" aria-labelledby="h-rep">
       <h3 id="h-rep">Repères</h3>
       <dl class="dates">
