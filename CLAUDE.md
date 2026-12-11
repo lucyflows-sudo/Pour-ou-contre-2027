@@ -15,14 +15,14 @@ Application web d'une seule page (un seul fichier `index.html`, ~190 Ko, sans bu
 - Deux types de source : `"p"` = presse ou officiel (pastille pleine), `"c"` = comparateur ou think-tank (pastille en pointillés).
 - **Dire les lacunes** : « non chiffré ici », « dépend du projet », données anciennes signalées (ARS 2011, centres de santé 2021, règles de vote UE non sourcées).
 - Un « calcul indicatif » est une opération simple sur des chiffres cités, et doit être étiqueté ainsi.
-- Pas de photo de personnalité publique téléchargée sur le web : `PH` reste vide, l'utilisateur fournit les photos officielles (data URI, redimensionnées).
+- Pas de photo de personnalité publique téléchargée sur le web : seule l'éditrice fournit les photos. `PH` contient depuis le 11 décembre 2026 les 15 photos qu'elle a fournies (data URI JPEG 136 px, recadrage carré identique centré sur le visage). Chaque photo est créditée dans « Crédits photo » (`#credits-photo`, rubrique À propos). Si un candidat n'a pas de photo, revenir aux initiales pour tous.
 - Texte en français, phrases courtes, pas de jargon sans définition. Pas de « tu » ni « vous » dans les fiches ; formulation impersonnelle.
 
 ## Structure de `index.html`
 Repères par nom (les numéros de ligne bougent) :
 - `THEMES`, `TS` : 8 thèmes et leurs noms courts.
 - `S` : sources `S[id] = [libellé, url, "p"|"c"]`. `srcChips("id1,id2")` affiche les pastilles.
-- `C` : 15 candidats (attal, batho, becht, glucksmann, lepen, lisnard, melenchon, philippe, polony, retailleau, riner, roussel, tondelier, villepin, zemmour), ordre alphabétique par nom (de Villepin rangé à V). Champ optionnel `maj` : date de recoupement affichée dans la fiche (défaut « 8 novembre 2026 »). `PC` : couleur et nom court du parti. `PH` : photos (vide).
+- `C` : 15 candidats (attal, batho, becht, glucksmann, lepen, lisnard, melenchon, philippe, polony, retailleau, riner, roussel, tondelier, villepin, zemmour), ordre alphabétique par nom (de Villepin rangé à V). Champ optionnel `maj` : date de recoupement affichée dans la fiche (défaut « 8 novembre 2026 »). `PC` : couleur et nom court du parti. `PH` : photos (data URI, voir règles éditoriales).
 - Les textes qui comptent les candidats utilisent `C.length` (accueil, baromètre).
 - `P` : 40 mesures, ajoutées par `prop(id, theme, texte, positions)`.
 - `EX[id] = {now, change, how}` : listes de `[texte, "src1,src2"]`. `EXH[id] = {bref, key:[[valeur, libellé],…], table?, clair, moi:[…]}`.
@@ -74,6 +74,5 @@ Si la page est republiée comme artefact : un seul fichier HTML, polices Google 
 ## Pistes non réalisées
 - Pour chaque mesure : arguments des partisans et des opposants, sourcés et équilibrés.
 - Baromètre : pondération par importance, résultats par thème, oppositions explicites.
-- Photos officielles des candidats, avec mention de crédit.
 - Programmes officiels en PDF comme sources primaires.
 - Plus de candidats.
