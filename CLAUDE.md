@@ -35,7 +35,7 @@ Repères par nom (les numéros de ligne bougent) :
 - Mode clair/sombre : tokens CSS sur `:root`, blocs sombres via `prefers-color-scheme` et `[data-theme="dark"]`, bouton `#themebtn`.
 
 ## Contraintes techniques (artefact claude.ai)
-Si la page est republiée comme artefact : un seul fichier HTML, polices Google Fonts uniquement (Bricolage Grotesque, Hanken Grotesk, IBM Plex Mono), scripts uniquement depuis les CDN autorisés (aucun utilisé), barre collante avec `top: env(safe-area-inset-top)`, aucun débordement horizontal à 400 px. Titre : « Mon baromètre 2027 » (même titre dans `<title>`, le `<h1>` de la barre et l'artefact ; le sous-titre est le `<h2>` de l'accueil et la meta description). Hors artefact, ces contraintes ne s'imposent pas.
+Si la page est republiée comme artefact : un seul fichier HTML, polices Google Fonts uniquement (Inter pour tout le site depuis le 11 décembre 2026, choix de Lara ; avant : Bricolage Grotesque, Hanken Grotesk, IBM Plex Mono), scripts uniquement depuis les CDN autorisés (aucun utilisé), barre collante avec `top: env(safe-area-inset-top)`, aucun débordement horizontal à 400 px. Titre : « Mon baromètre 2027 » (même titre dans `<title>`, le `<h1>` de la barre et l'artefact ; le sous-titre est le `<h2>` de l'accueil et la meta description). Hors artefact, ces contraintes ne s'imposent pas.
 
 ## Ajouter ou modifier
 - **Une source** : ajouter `S.monid = ["Libellé", "https://…", "p"]`.
