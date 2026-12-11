@@ -36,6 +36,13 @@ Repères par nom (les numéros de ligne bougent) :
 - Pied de page : « À savoir » (`#limites`) puis « À propos et mentions légales » (`#a-propos`). Aucun nom affiché (choix de Lara : initiative citoyenne, éditeur particulier non professionnel). Texte « Qui a fait ce site ? » version A, registre soutenu ; mentionne l’appui d’outils d’IA sans nommer Claude ni Anthropic. Contact : formulaire Tally https://tally.so/r/jeBMNa (bouton « Proposer une amélioration »).
 - Mode clair/sombre : tokens CSS sur `:root`, blocs sombres via `prefers-color-scheme` et `[data-theme="dark"]`, bouton `#themebtn`.
 
+## Version 18-25 ans et premier vote (11 décembre 2026)
+- Demande de Lara : rendre le site utile aux 18-25 ans et aux primo-votants, dans un registre soutenu (jamais enfantin).
+- `EXJ[id]` : encadré « Pour les 18-25 ans » de chaque fiche (après « Pour moi, concrètement »), liste de `[texte, "sources"]`. Source vide `""` seulement pour une phrase sans fait (lacune, « non chiffré ici », absence d'effet propre).
+- `QJ[id] = [question, exemple, "sources"]` : baromètre version 18-25 ans, activé par le bouton « Version 18-25 ans » (`state.jeune`, `localStorage` `prog2027-jeune`). Mêmes mesures, positions et calcul ; réponses partagées ; la formulation d'origine reste affichée.
+- `VOTE` et `voteView()` : page « Premier vote » (`#vote`), six étapes sourcées (service-public.fr, info.gouv.fr). Décret de convocation non publié au 11 décembre 2026 : dates à revérifier.
+- Encart d'accueil `#h-jeu` vers la page et le baromètre 18-25 ans.
+
 ## Contraintes techniques (artefact claude.ai)
 Si la page est republiée comme artefact : un seul fichier HTML, polices Google Fonts uniquement (Inter pour tout le site depuis le 11 décembre 2026, choix de Lara ; avant : Bricolage Grotesque, Hanken Grotesk, IBM Plex Mono), scripts uniquement depuis les CDN autorisés (aucun utilisé), barre collante avec `top: env(safe-area-inset-top)`, aucun débordement horizontal à 400 px. Titre : « Mon baromètre 2027 » (même titre dans `<title>`, le `<h1>` de la barre et l'artefact ; le sous-titre est le `<h2>` de l'accueil et la meta description). Hors artefact, ces contraintes ne s'imposent pas.
 

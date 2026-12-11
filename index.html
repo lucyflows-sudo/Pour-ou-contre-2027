@@ -216,6 +216,12 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .moi ul { gap: 10px; }
 .moi li { position: relative; padding-left: 16px; }
 .moi li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.jeu { border-left: 3px solid var(--accent); padding-left: 12px; }
+.qx { margin: 6px 0 0; color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
+.qo { margin: 6px 0 0; font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.jnote { font-size: .95rem; }
+.vote-hero .dates { width: 100%; }
 .tech { margin: 16px 0 0; border-top: 1px dashed var(--line); padding-top: 10px; }
 .tech > summary { cursor: pointer; font-size: .9rem; color: var(--muted); width: fit-content; }
 .tech > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -1117,7 +1123,7 @@ const C = [
     } }
 ];
 
-const state = { view: "home", theme: "retraites", cand: "attal", hidden: new Set(), filterOpen: false, sub: "choix", ans: {} };
+const state = { jeune: false, view: "home", theme: "retraites", cand: "attal", hidden: new Set(), filterOpen: false, sub: "choix", ans: {} };
 let lastFocus = null;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
@@ -1483,6 +1489,8 @@ prop("ins-voile", "institutions", "Interdire le port du voile (pour les mineures
 });
 
 const KEY = "prog2027-reponses";
+const JKEY = "prog2027-jeune";
+try { state.jeune = localStorage.getItem(JKEY) === "1"; } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state.ans)); } catch (e) {} }
 function load() {
   try {
@@ -2246,6 +2254,291 @@ const CM = {
 };
 Object.keys(CM).forEach((k) => { EXH[k] = Object.assign(EXH[k] || {}, CM[k]); });
 
+/* Public 18-25 ans (ajouté le 11 décembre 2026).
+   EXJ[id] : encadré « Pour les 18-25 ans » de chaque fiche, liste de [texte, "sources"].
+   Une source vide ("") est réservée aux phrases qui ne contiennent aucun fait (lacune, « non chiffré ici », absence d'effet propre).
+   QJ[id] : version 18-25 ans du baromètre, [question reformulée, exemple concret, "sources de l'exemple"].
+   Mêmes mesures, mêmes positions, même calcul : seules la formulation et l'exemple changent. */
+Object.assign(S, {
+  cnav26: ["Cnav, circulaire 2025-33 (trimestres validés en 2026)", "https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2025_33_23122025.pdf", "p"],
+  spappr: ["service-public.gouv.fr (salaire de l'apprenti)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2918", "p"],
+  impetu: ["impots.gouv.fr (revenus des étudiants)", "https://www.impots.gouv.fr/particulier/questions/mon-enfant-est-etudiant-les-revenus-quil-percus-sont-ils-imposables", "p"],
+  insch: ["Insee, chômage au 3e trimestre 2026", "https://insee.fr/fr/statistiques/9118603", "p"],
+  spdpe: ["service-public.gouv.fr (logements classés G)", "https://www.service-public.gouv.fr/particuliers/actualites/A17975", "p"],
+  spnat: ["service-public.gouv.fr (nationalité à 18 ans)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F34708/0_0", "p"],
+  spbcs: ["service-public.gouv.fr (bourses étudiantes 2026-2027)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F12214", "p"],
+  ueera: ["Conseil de l'UE, programme Erasmus+", "https://www.consilium.europa.eu/fr/policies/erasmus-plus-programme/", "p"],
+  igpres: ["info.gouv.fr, présidentielle 2027 : comment voter", "https://www.info.gouv.fr/grand-dossier/chacun-pour-tous/election-presidentielle-2027-comment-participer-au-vote", "p"],
+  spj26: ["service-public.gouv.fr (moins de 26 ans : s'inscrire pour voter)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F35789", "p"],
+  spins: ["service-public.gouv.fr (première inscription)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F1367", "p"],
+  spver: ["service-public.gouv.fr (vérifier son inscription)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F34852/1?idFicheParent=N47", "p"],
+  spproc: ["service-public.gouv.fr (vote par procuration)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F1604", "p"],
+  spscr: ["service-public.gouv.fr (déroulement du scrutin)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F16828", "p"]
+});
+
+const EXJ = {
+  "ret-62": [
+    ["Pour toute personne de 18 à 25 ans, l'âge légal prévu par la loi actuelle est de 64 ans. La mesure le ramènerait à 62 ans ou moins, sous réserve des réformes qui interviendront d'ici là.", "sps"],
+    ["Les emplois étudiants et l'apprentissage comptent déjà pour la retraite : en 2026, 1 803 € bruts de salaire dans l'année valident un trimestre, et 7 212 € les quatre trimestres.", "cnav26"],
+    ["Pour un départ prévu dans plus de quarante ans, l'effet réel de la mesure dépend des réformes futures : il ne peut pas être chiffré ici.", ""]
+  ],
+  "ret-capi": [
+    ["Si la mesure s'applique dès l'entrée dans la vie active, les 18-25 ans seraient la génération la plus longtemps concernée : ils épargneraient pendant toute leur carrière et en percevraient le produit à la retraite.", ""],
+    ["La part de la pension concernée, le caractère obligatoire ou facultatif et le montant prélevé sur la paie ne sont pas précisés dans les sources consultées : non chiffré ici.", ""],
+    ["Repère : les régimes de retraite disposent déjà de 213,8 Md€ de réserves (2024), soit 7,3 % du PIB.", "cor25"]
+  ],
+  "san-100": [
+    ["Le reste à charge moyen est aujourd'hui de 292 € par personne et par an, tous âges confondus. Pour les soins prescrits, il tomberait à zéro, ce qui pèse dans un budget étudiant ou un premier salaire.", "cns"],
+    ["Les dépenses de santé propres aux 18-25 ans et leur taux de couverture par une complémentaire ne figurent pas dans les sources consultées : non chiffré ici.", ""]
+  ],
+  "san-hop": [
+    ["Pour un étudiant qui se destine à un métier de santé, des recrutements massifs signifieraient davantage de postes. Repère : l'hôpital emploie aujourd'hui 357 800 infirmiers salariés.", "es24"],
+    ["Comme patients, les 18-25 ans ne sont pas visés en particulier ; l'effet sur les délais d'attente n'est pas chiffré ici.", ""]
+  ],
+  "san-cs": [
+    ["Pour un jeune sans médecin traitant, notamment après un déménagement lié aux études ou à un emploi, un centre de santé offre un accès regroupé à plusieurs professionnels. Repère ancien : 455 centres de santé et 1 740 maisons de santé en avril 2021.", "btsan"],
+    ["L'effet de la mesure sur l'accès aux soins des 18-25 ans n'est pas chiffré ici.", ""]
+  ],
+  "san-ars": [
+    ["Mesure d'organisation administrative : les sources consultées n'en décrivent pas d'effet particulier pour les 18-25 ans.", ""]
+  ],
+  "edu-sal": [
+    ["Pour un étudiant qui envisage d'enseigner : un enseignant débutant perçoit aujourd'hui en moyenne 2 280 € nets par mois. Une revalorisation augmenterait ce montant ; son ampleur dépend du projet.", "depp"],
+    ["Pour les autres, la mesure concerne surtout les frères et sœurs encore scolarisés, et les générations suivantes.", ""]
+  ],
+  "edu-rec": [
+    ["Pour un étudiant qui vise l'enseignement : le budget 2026 prévoit 4 018 postes d'enseignants en moins, en raison de la baisse du nombre d'élèves. La mesure irait en sens inverse et élargirait les recrutements.", "sen26"],
+    ["Les projets ne précisent pas si l'enseignement supérieur serait concerné.", ""]
+  ],
+  "edu-rs": [
+    ["La mesure vise les moins de 15 ans : elle ne concerne pas directement les 18-25 ans, mais leurs frères et sœurs plus jeunes.", ""],
+    ["L'article principal de la loi votée en juillet 2026 a été censuré par le Conseil constitutionnel le 14 août 2026.", "ccrs"]
+  ],
+  "jeu-civ": [
+    ["Les 18-25 ans sont directement visés. Le Service civique est aujourd'hui volontaire et ouvert aux 16-25 ans : une mission de 6 à 12 mois, indemnisée 620 € par mois.", "sc"],
+    ["Une obligation s'imposerait à toute une classe d'âge. Sa durée, sa rémunération, son calendrier (pendant ou après les études) et son articulation avec un contrat de travail ou d'apprentissage ne sont pas précisés dans les sources consultées.", ""]
+  ],
+  "sec-pp": [
+    ["Les peines planchers s'appliquent aux majeurs, donc aux 18-25 ans comme aux autres adultes. Elles ont existé de 2007 à 2014, principalement en cas de récidive.", "pp262"],
+    ["La part des jeunes adultes parmi les personnes concernées n'est pas connue ici.", ""]
+  ],
+  "sec-min": [
+    ["Ne concerne pas les faits commis à partir de 18 ans : l'excuse de minorité ne vaut que pour les mineurs. Aujourd'hui, un mineur de 13 à 17 ans encourt au plus la moitié de la peine prévue pour un adulte.", "psm"]
+  ],
+  "sec-prox": [
+    ["La mesure porte sur la présence policière dans les quartiers, pour l'ensemble des habitants : les sources consultées n'en décrivent pas d'effet propre aux 18-25 ans.", ""]
+  ],
+  "sec-mo": [
+    ["Les contrôles d'identité, encadrés par l'article 78-2 du code de procédure pénale, concernent aussi les jeunes adultes. Un contrôle ne peut déjà pas reposer sur l'apparence physique ; le Défenseur des droits propose de l'inscrire dans la loi et d'assurer la traçabilité de chaque contrôle.", "ddd"],
+    ["La part des 18-25 ans parmi les personnes contrôlées ne figure pas dans les sources consultées : non chiffré ici.", ""]
+  ],
+  "imm-pn": [
+    ["Pour un jeune étranger qui vit, étudie ou travaille en France, l'accès à certains emplois, logements ou aides pourrait être réservé aux Français ou leur revenir en priorité. La portée exacte dépend du texte inscrit dans la Constitution.", "lcprn"],
+    ["Pour un jeune de nationalité française, la mesure n'a pas d'effet direct selon les sources consultées.", ""]
+  ],
+  "imm-ds": [
+    ["Les 18-25 ans nés en France de parents étrangers sont directement concernés. Aujourd'hui, un tel jeune devient français automatiquement à 18 ans s'il réside en France et y a vécu au moins cinq ans depuis l'âge de 11 ans.", "spnat"],
+    ["Avec la mesure, cette acquisition ne serait plus automatique.", "lcprn"],
+    ["Le sort des jeunes déjà nés au moment de la réforme (règles de transition) n'est pas précisé dans les sources consultées.", ""]
+  ],
+  "imm-rf": [
+    ["Concerne un jeune étranger qui souhaite faire venir sa famille. Il faut aujourd'hui 18 mois de séjour régulier, des ressources stables et un logement adapté.", "psrf"],
+    ["Pour la plupart des 18-25 ans, la mesure n'a pas d'effet direct.", ""]
+  ],
+  "imm-ref": [
+    ["Un référendum se vote comme une élection : tout électeur inscrit, dès 18 ans, pourrait y participer. L'immigration ne figure pas expressément dans le champ du référendum prévu à l'article 11 de la Constitution.", "con"]
+  ],
+  "imm-quota": [
+    ["Les études sont le premier motif de délivrance des titres de séjour : 118 000 titres étudiants sur 384 230 premiers titres en 2025. Un plafond toucherait les étudiants étrangers s'ils y sont inclus, ce que les projets ne précisent pas.", "psi"],
+    ["L'effet sur les formations et les échanges internationaux n'est pas chiffré ici.", ""]
+  ],
+  "imm-ame": [
+    ["L'AME concerne les étrangers en situation irrégulière, quel que soit leur âge : les sources consultées n'en décrivent pas d'effet propre aux 18-25 ans.", ""]
+  ],
+  "imm-reg": [
+    ["Concerne les travailleurs sans titre de séjour, jeunes compris. En 2025, 28 610 régularisations ont été accordées, tous âges confondus ; la part des moins de 26 ans n'est pas connue ici.", "psi"]
+  ],
+  "imm-exp": [
+    ["Les sources consultées ne décrivent pas d'effet propre aux 18-25 ans. Repère : en 2024, 21 601 éloignements ont été exécutés pour 129 833 obligations de quitter le territoire prononcées.", "qoq"]
+  ],
+  "imm-remi": [
+    ["Le contenu d'une « remigration » n'est pas défini dans les sources consultées : il est impossible d'indiquer ici quels jeunes étrangers vivant en France seraient concernés.", ""]
+  ],
+  "eco-smic": [
+    ["Pour un jeune payé au SMIC, en emploi étudiant ou en premier poste : 1 443 € nets par mois à temps plein en 2026. Une hausse s'appliquerait directement à ce salaire.", "dre"],
+    ["Le salaire minimum d'un apprenti est fixé en pourcentage du SMIC : de 43 % (18-20 ans, première année) à 78 % (21-25 ans, troisième année). Une hausse du SMIC le relèverait dans la même proportion.", "spappr"],
+    ["Pour un jeune en recherche d'emploi, les estimations divergent : selon l'Institut Montaigne, 230 000 à 380 000 emplois pourraient disparaître ; la Fondation Jean-Jaurès retient un coût public bien plus faible. Ces études portent sur un scénario de 2024.", "imt,jj"]
+  ],
+  "eco-fort": [
+    ["Pas d'effet direct pour la très grande majorité des 18-25 ans : la taxe Zucman viserait environ 1 800 foyers dont le patrimoine dépasse 100 M€.", "nzu"],
+    ["Le rendement attendu, de 5 à 20 Md€ selon les estimations, pourrait financer d'autres dépenses ; leur affectation dépend du projet.", "nzu"]
+  ],
+  "eco-dep": [
+    ["Plusieurs aides aux jeunes relèvent de la dépense publique. Exemple : les bourses sur critères sociaux vont de 1 454 € à 6 335 € par an en 2026-2027, versées en dix mensualités.", "spbcs"],
+    ["Les projets ne précisent pas quelles dépenses diminueraient : l'effet sur les bourses, les aides au logement ou l'apprentissage n'est pas chiffré ici.", ""]
+  ],
+  "eco-chom": [
+    ["Pour un jeune en recherche d'emploi : il faut aujourd'hui avoir travaillé 130 jours (environ six mois) au cours des 24 derniers mois pour ouvrir un droit. Un premier emploi bref ou une suite de contrats courts peut ne pas suffire.", "unedic"],
+    ["Le chômage touche davantage les jeunes : 21,0 % des actifs de 15 à 24 ans au troisième trimestre 2026, contre 8,2 % pour l'ensemble de la population active.", "insch"],
+    ["Durcir ces règles retarderait ou réduirait l'accès à l'allocation ; l'effet sur l'emploi des jeunes n'est pas chiffré ici.", ""]
+  ],
+  "eco-imp": [
+    ["Un étudiant âgé de 25 ans au plus peut, sur option, exclure ses salaires de l'impôt sur le revenu, dans la limite de trois SMIC mensuels (5 405 € pour les revenus 2025). Une baisse de cet impôt le concernerait donc peu pendant ses études.", "impetu"],
+    ["Pour un jeune actif imposable, le gain dépend de la tranche et du dispositif retenu : non chiffré ici.", ""]
+  ],
+  "eco-32": [
+    ["Pour un jeune salarié ou un apprenti : moins d'heures par semaine, avec ou sans maintien du salaire selon le projet. La durée légale est aujourd'hui de 35 heures.", "idur"],
+    ["L'effet sur l'embauche des jeunes n'est pas chiffré ici.", ""]
+  ],
+  "eco-prix": [
+    ["Pour un budget modeste (étudiant, apprenti, jeune actif), un blocage limiterait la hausse des prix des produits visés. Le droit actuel ne permet qu'un blocage temporaire, de six mois au plus.", "cjpx"],
+    ["La liste des produits et la durée du dispositif dépendent du projet : non chiffré ici.", ""]
+  ],
+  "eg-nuc": [
+    ["Les choix énergétiques engagent plusieurs décennies : les 18-25 ans d'aujourd'hui en vivront les conséquences. Le nucléaire fournit actuellement plus des deux tiers de l'électricité produite en France.", "rte"],
+    ["L'effet sur la facture d'un premier logement et sur les emplois de la filière n'est pas chiffré ici.", ""]
+  ],
+  "eg-enr": [
+    ["Pour un jeune qui choisit une formation ou un métier, les renouvelables sont une filière appelée à croître : la PPE3 vise 15 GW d'éolien en mer en 2035, contre moins de 1 GW aujourd'hui.", "ppe"],
+    ["L'effet sur la facture d'électricité n'est pas chiffré ici.", ""]
+  ],
+  "eg-plan": [
+    ["Pour un locataire, étudiant ou jeune actif : depuis le 1er janvier 2025, un logement classé G au diagnostic de performance énergétique ne peut plus faire l'objet d'un nouveau bail en métropole ; les logements classés F suivront en 2028. Un plan de rénovation accélérerait les travaux sur ces logements.", "spdpe"],
+    ["Ces aides seraient financées par l'impôt ou l'emprunt : selon France Stratégie, il faudrait environ 66 Md€ d'investissements supplémentaires par an d'ici 2030.", "ps23"]
+  ],
+  "ins-6r": [
+    ["Une VIe République supposerait une nouvelle Constitution, donc de nouvelles règles d'exercice du pouvoir : rôle du président, du Parlement, mode de scrutin. Son contenu dépend du projet.", "vpr,con"],
+    ["Aucun effet propre aux 18-25 ans, sinon qu'ils voteraient sous ces nouvelles règles pendant des décennies.", ""]
+  ],
+  "ins-prop": [
+    ["Pour un électeur, la proportionnelle modifie le poids de son vote : une partie des sièges serait répartie selon le pourcentage de voix obtenu par chaque parti. Aujourd'hui, les députés sont élus au scrutin majoritaire à deux tours ; la proportionnelle n'a été utilisée qu'en 1986.", "cjp,con"]
+  ],
+  "ins-ric": [
+    ["Un RIC permettrait aux électeurs, dès 18 ans, de provoquer eux-mêmes un référendum. Le référendum d'initiative partagée exige aujourd'hui le soutien d'un cinquième des parlementaires et d'un dixième des électeurs inscrits.", "con"]
+  ],
+  "ins-49": [
+    ["Les sources consultées ne décrivent pas d'effet propre aux 18-25 ans.", ""],
+    ["Le 49.3 permet au Gouvernement de faire adopter un texte sans vote des députés, sauf si une motion de censure est adoptée. Sa suppression imposerait un vote sur chaque loi.", "con"]
+  ],
+  "ins-ue": [
+    ["Plusieurs programmes utilisés par les jeunes relèvent de l'Union européenne, notamment Erasmus+ (études, apprentissage, échanges), doté d'environ 26,2 Md€ pour 2021-2027.", "ueera"],
+    ["Les projets ne précisent pas quelles règles seraient écartées : l'effet sur ces programmes n'est pas documenté ici.", ""]
+  ],
+  "ins-int": [
+    ["Plusieurs programmes utilisés par les jeunes relèvent de l'Union européenne, notamment Erasmus+, doté d'environ 26,2 Md€ pour 2021-2027. Les projets ne précisent pas s'ils seraient renforcés.", "ueera"],
+    ["Un emprunt commun se rembourse sur longue période : celui du plan de relance de 2020 court de 2028 à 2058, années de vie active des 18-25 ans d'aujourd'hui.", "ngeu"]
+  ],
+  "ins-voile": [
+    ["Une étudiante qui porte le voile serait directement concernée si l'interdiction s'étendait à l'université. La loi de 2004 vise les écoles, collèges et lycées publics, et non l'enseignement supérieur.", "pspv"],
+    ["Une interdiction dans l'ensemble de l'espace public concernerait toutes les femmes qui le portent, quel que soit leur âge.", ""]
+  ]
+};
+
+const QJ = {
+  "ret-62": ["Revenir à un âge légal de départ à la retraite de 62 ans ou moins, au lieu des 64 ans prévus par la loi actuelle", "Pour les 18-25 ans, la loi actuelle fixe l'âge légal à 64 ans. Le montant de la pension dépend aussi du nombre de trimestres cotisés.", "sps"],
+  "ret-capi": ["Financer une partie des retraites par une épargne individuelle placée sur les marchés financiers (capitalisation)", "Aujourd'hui, les cotisations prélevées sur les salaires financent directement les pensions des retraités actuels (répartition). Avec la mesure, une partie de ce qui est prélevé sur une paie serait placée, et sa valeur suivrait celle des marchés.", ""],
+  "san-100": ["Faire rembourser intégralement par la Sécurité sociale les soins prescrits par un médecin", "Une consultation ou des médicaments sur ordonnance ne laisseraient plus rien à payer. Le reste à charge moyen est aujourd'hui de 292 € par personne et par an.", "cns"],
+  "san-hop": ["Recruter massivement des soignants et des personnels dans les hôpitaux publics", "Concerne toute personne soignée à l'hôpital, et les étudiants qui se destinent aux métiers de la santé.", ""],
+  "san-cs": ["Multiplier les centres de santé, où plusieurs médecins et soignants exercent ensemble", "Utile notamment en l'absence de médecin traitant, par exemple après un déménagement pour les études ou un emploi.", ""],
+  "san-ars": ["Supprimer les agences régionales de santé (ARS), qui organisent l'offre de soins dans chaque région", "Il s'agit d'une réforme de l'administration de la santé, sans effet direct décrit sur le quotidien des patients.", ""],
+  "edu-sal": ["Augmenter nettement la rémunération des enseignants", "Un enseignant débutant perçoit aujourd'hui en moyenne 2 280 € nets par mois.", "depp"],
+  "edu-rec": ["Recruter davantage d'enseignants et de personnels dans les écoles, collèges et lycées", "Le budget 2026 prévoit au contraire 4 018 postes d'enseignants en moins, en raison de la baisse du nombre d'élèves.", "sen26"],
+  "edu-rs": ["Interdire l'accès aux réseaux sociaux avant 15 ans", "La mesure ne vise pas les 18-25 ans eux-mêmes. Une loi en ce sens, votée en juillet 2026, a été censurée sur son point principal par le Conseil constitutionnel.", "ccrs"],
+  "jeu-civ": ["Rendre obligatoire, pour toute une classe d'âge, un service civique ou une conscription citoyenne", "Le Service civique est aujourd'hui volontaire : une mission de 6 à 12 mois, ouverte aux 16-25 ans et indemnisée 620 € par mois.", "sc"],
+  "sec-pp": ["Rétablir des peines minimales obligatoires (« peines planchers »), notamment en cas de récidive", "Le juge ne pourrait plus prononcer une peine inférieure à un seuil fixé par la loi, sauf décision motivée. Ce dispositif a existé de 2007 à 2014.", "pp262"],
+  "sec-min": ["Supprimer, pour les mineurs récidivistes, l'atténuation de peine liée à leur âge (« excuse de minorité »)", "Aujourd'hui, un mineur de 13 à 17 ans encourt au plus la moitié de la peine prévue pour un adulte. La mesure ne concerne pas les faits commis après 18 ans.", "psm"],
+  "sec-prox": ["Rétablir une police de proximité, présente durablement dans les quartiers et au contact des habitants", "L'objectif affiché est une présence policière plus visible et mieux connue des habitants, au-delà des seules interventions.", ""],
+  "sec-mo": ["Réformer les méthodes de maintien de l'ordre lors des manifestations et mieux encadrer les contrôles d'identité", "Exemple : assurer la traçabilité de chaque contrôle d'identité, comme le propose le Défenseur des droits.", "ddd"],
+  "imm-pn": ["Inscrire dans la Constitution une priorité accordée aux Français sur les étrangers (« préférence nationale ») pour l'emploi, le logement social ou les aides", "À situation égale, un logement social ou certaines prestations pourraient revenir d'abord à un Français. La portée exacte dépend du texte.", "lcprn"],
+  "imm-ds": ["Supprimer le droit du sol, ou mettre fin à son caractère automatique", "Aujourd'hui, un jeune né en France de parents étrangers devient français à 18 ans s'il a résidé au moins cinq ans en France depuis l'âge de 11 ans.", "spnat"],
+  "imm-rf": ["Supprimer ou restreindre fortement la possibilité, pour un étranger installé en France, de faire venir sa famille (« regroupement familial »)", "Il faut aujourd'hui 18 mois de séjour régulier, des ressources stables et un logement adapté pour faire venir son conjoint et ses enfants mineurs.", "psrf"],
+  "imm-ref": ["Soumettre la politique d'immigration à un référendum", "Tout électeur inscrit, dès 18 ans, pourrait voter. L'immigration ne figure pas expressément parmi les sujets ouverts au référendum par la Constitution.", "con"],
+  "imm-quota": ["Fixer un plafond annuel, ou réduire, le nombre d'étrangers autorisés à s'installer légalement en France", "Repère : 384 230 premiers titres de séjour ont été délivrés en 2025, dont 118 000 à des étudiants.", "psi"],
+  "imm-ame": ["Supprimer l'aide médicale d'État (AME), qui prend en charge les soins des étrangers en situation irrégulière, ou la limiter aux urgences", "Une personne sans titre de séjour ne verrait plus ses soins pris en charge, sauf en cas d'urgence.", ""],
+  "imm-reg": ["Accorder un titre de séjour à des travailleurs étrangers sans papiers", "Exemple : un salarié sans titre de séjour, employé depuis plusieurs années, pourrait être régularisé. En 2025, 28 610 régularisations ont été accordées.", "psi"],
+  "imm-exp": ["Expulser systématiquement les étrangers condamnés pour un délit ou visés par une obligation de quitter le territoire (OQTF)", "Repère : en 2024, 21 601 éloignements ont été exécutés pour 129 833 OQTF prononcées.", "qoq"],
+  "imm-remi": ["Organiser le départ d'étrangers déjà installés en France, sous l'autorité d'un ministère dédié (« remigration »)", "Les sources consultées ne précisent ni les personnes visées ni les moyens envisagés.", ""],
+  "eco-smic": ["Augmenter fortement le salaire minimum (SMIC)", "Un emploi étudiant ou un premier poste payé au SMIC rapporte aujourd'hui 1 443 € nets par mois à temps plein. Le salaire minimum des apprentis est calculé en pourcentage du SMIC.", "dre,spappr"],
+  "eco-fort": ["Imposer davantage le patrimoine des personnes les plus fortunées (biens, entreprises, placements)", "Exemple : la « taxe Zucman » viserait environ 1 800 foyers dont le patrimoine dépasse 100 millions d'euros.", "nzu"],
+  "eco-dep": ["Réduire fortement les dépenses de l'État, de la Sécurité sociale et des collectivités", "Les bourses étudiantes, les aides au logement ou les hôpitaux relèvent de la dépense publique ; les projets ne précisent pas toujours lesquelles diminueraient.", "spbcs"],
+  "eco-chom": ["Durcir les conditions d'accès à l'allocation chômage ou en réduire la durée", "Il faut aujourd'hui avoir travaillé environ six mois au cours des deux dernières années pour y avoir droit. Le taux de chômage des 15-24 ans atteint 21,0 %.", "unedic,insch"],
+  "eco-imp": ["Baisser les impôts (impôt sur le revenu, fiscalité des familles ou des entreprises)", "Un étudiant de 25 ans au plus peut déjà exclure ses salaires de l'impôt, dans la limite de trois SMIC mensuels par an ; une baisse le concernerait surtout une fois entré dans la vie active.", "impetu"],
+  "eco-32": ["Réduire la durée légale du travail à 32 heures par semaine, contre 35 heures aujourd'hui", "Par exemple quatre journées de huit heures au lieu de cinq journées de sept heures. Le maintien du salaire dépend du projet.", "idur"],
+  "eco-prix": ["Bloquer ou encadrer le prix de produits de première nécessité (alimentation, énergie)", "Le prix des produits visés ne pourrait dépasser un plafond fixé par l'État. Le droit actuel ne permet qu'un blocage temporaire, de six mois au plus.", "cjpx"],
+  "eg-nuc": ["Réduire progressivement la production d'électricité nucléaire, jusqu'à la fermeture des centrales", "Le nucléaire fournit aujourd'hui plus des deux tiers de l'électricité produite en France ; ce choix engage plusieurs décennies.", "rte"],
+  "eg-enr": ["Développer massivement les énergies renouvelables (éolien, solaire, etc.)", "Exemple : la programmation énergétique actuelle vise 15 GW d'éolien en mer en 2035, contre moins de 1 GW aujourd'hui.", "ppe"],
+  "eg-plan": ["Consacrer chaque année plusieurs dizaines de milliards d'euros publics à la transition écologique : rénovation des logements, transports moins polluants", "Exemple : des aides pour isoler un logement mal chauffé. Depuis 2025, un logement classé G ne peut plus faire l'objet d'un nouveau bail.", "spdpe"],
+  "ins-6r": ["Adopter une nouvelle Constitution (« VIe République ») qui redéfinirait les pouvoirs du président, du Parlement et des citoyens", "Le contenu varie selon les projets ; changer de Constitution suppose une procédure de révision ou un référendum.", "vpr"],
+  "ins-prop": ["Élire une partie des députés à la proportionnelle, c'est-à-dire selon le pourcentage de voix obtenu par chaque parti", "Aujourd'hui, chaque circonscription élit un seul député au scrutin majoritaire à deux tours. La proportionnelle n'a été utilisée qu'en 1986.", "cjp"],
+  "ins-ric": ["Permettre aux citoyens de déclencher eux-mêmes un référendum (« référendum d'initiative citoyenne »)", "Le dispositif existant, le référendum d'initiative partagée, exige le soutien d'un cinquième des parlementaires et d'un dixième des électeurs inscrits.", "con"],
+  "ins-49": ["Supprimer l'article 49.3 de la Constitution, qui permet au Gouvernement de faire adopter un texte sans vote des députés", "Avec la mesure, chaque loi devrait être votée par l'Assemblée nationale. Aujourd'hui, seule une motion de censure adoptée peut faire échec au 49.3.", "con"],
+  "ins-ue": ["Ne pas appliquer en France certaines règles ou certains traités européens", "Le droit de l'Union prime aujourd'hui sur le droit national. Les projets ne précisent pas toujours quelles règles seraient écartées.", "sen168"],
+  "ins-int": ["Approfondir l'intégration européenne : emprunts communs et fin du droit de veto de chaque État", "Exemple : en 2020, les pays de l'Union ont emprunté ensemble pour financer le plan de relance, remboursé de 2028 à 2058. Sans veto, un État ne pourrait plus bloquer seul une décision.", "ngeu"],
+  "ins-voile": ["Interdire le port du voile, selon les projets pour les mineures, à l'université ou dans l'ensemble de l'espace public", "Le voile est interdit depuis 2004 dans les écoles, collèges et lycées publics, mais pas à l'université.", "pspv"]
+};
+
+/* Page « Premier vote » (#vote) : mêmes règles que les fiches, chaque fait a sa source. */
+const VOTE = {
+  intro: "Voter à l'élection présidentielle suppose d'être inscrit sur les listes électorales. Les étapes ci-dessous reprennent les règles officielles, chacune avec sa source.",
+  dates: [["Inscription, au plus tard", "12 mars 2027"], ["Premier tour", "18 avril 2027"], ["Second tour", "2 mai 2027"]],
+  datesSrc: "igpres",
+  steps: [
+    ["v-verif", "1. Vérifier son inscription", [
+      ["Un jeune qui a effectué son recensement citoyen à 16 ans est inscrit d'office sur les listes électorales à 18 ans, sans démarche.", "spj26"],
+      ["Il faut en revanche se réinscrire après un déménagement, y compris lorsque ce sont les parents chez qui l'on vit qui ont déménagé.", "spj26"],
+      ["L'inscription et le bureau de vote se vérifient en ligne avec le service « Ma situation électorale », accessible depuis service-public.gouv.fr.", "spver"]
+    ]],
+    ["v-inscr", "2. S'inscrire, si nécessaire", [
+      ["Il faut avoir au moins 18 ans la veille du scrutin.", "igpres"],
+      ["Trois possibilités : en ligne sur service-public.gouv.fr, avec une pièce d'identité et un justificatif de domicile de moins de trois mois, numérisés ; en mairie ; ou par courrier, avec le formulaire cerfa n° 12669.", "spins"],
+      ["Date limite pour la présidentielle : vendredi 12 mars 2027, soit le sixième vendredi avant le premier tour.", "igpres,spins"],
+      ["Une inscription reste possible jusqu'au 8 avril 2027 dans certains cas, notamment pour un jeune qui atteint 18 ans après le 12 mars.", "igpres"],
+      ["Un jeune qui atteint 18 ans entre les deux tours peut voter au second tour, s'il remplit les conditions d'inscription.", "igpres"]
+    ]],
+    ["v-ou", "3. Étudiant ou jeune actif : où s'inscrire ?", [
+      ["Un jeune hébergé chez ses parents peut être inscrit sur la liste électorale de leur domicile.", "spj26"],
+      ["Il peut aussi s'inscrire dans la commune où il réside, par exemple sa ville d'études, avec un justificatif de domicile.", "spins"],
+      ["En cas d'éloignement le jour du scrutin, la procuration permet de faire voter un autre électeur à sa place (étape 5).", "spproc"]
+    ]],
+    ["v-jour", "4. Le jour du scrutin", [
+      ["Pour la présidentielle, les bureaux sont ouverts de 8 h à 19 h ; la fermeture peut être repoussée, jusqu'à 20 h au plus, dans certaines communes.", "spscr"],
+      ["Dans une commune de 1 000 habitants ou plus, une pièce d'identité originale est obligatoire. La carte électorale, elle, n'est pas exigée.", "igpres,spscr"],
+      ["Déroulement : prendre une enveloppe et au moins deux bulletins, passer par l'isoloir, glisser soi-même l'enveloppe dans l'urne, puis signer la liste d'émargement.", "spscr"],
+      ["Un vote blanc (enveloppe vide ou bulletin sans nom) ou nul est compté parmi les votants, mais pas parmi les suffrages exprimés : il n'intervient pas dans le calcul de la majorité.", "spscr"]
+    ]],
+    ["v-proc", "5. Voter par procuration", [
+      ["Un électeur absent peut confier son vote à un autre électeur de son choix (le mandataire), même inscrit dans une autre commune. Le mandataire vote dans le bureau de l'électeur absent.", "spproc"],
+      ["Démarche : en ligne sur Maprocuration, puis vérification d'identité en personne au commissariat ou à la gendarmerie ; entièrement en ligne avec une identité numérique France Identité certifiée ; ou par formulaire papier déposé au commissariat ou à la gendarmerie.", "spproc,igpres"],
+      ["La procuration peut valoir pour un tour, pour les deux, ou pour une durée d'un an au plus. Un mandataire ne peut détenir qu'une seule procuration établie en France.", "spproc,igpres"],
+      ["Mieux vaut l'établir le plus tôt possible : si la mairie ne la reçoit pas à temps, le vote peut être impossible.", "spproc"]
+    ]],
+    ["v-tours", "6. Deux tours : comment le président est élu", [
+      ["Au premier tour, est élu le candidat qui obtient la majorité absolue des suffrages exprimés, c'est-à-dire plus de la moitié.", "const58"],
+      ["À défaut, un second tour a lieu deux semaines plus tard. Seuls peuvent s'y présenter les deux candidats arrivés en tête, après d'éventuels retraits de candidats mieux placés.", "const58"],
+      ["Le président est élu pour cinq ans.", "const58"]
+    ]]
+  ],
+  gaps: [
+    "Le décret de convocation des électeurs, qui fixera officiellement le calendrier, n'était pas encore publié au 11 décembre 2026 : les dates indiquées sont celles annoncées par le Gouvernement.",
+    "Les Français établis à l'étranger (listes consulaires) relèvent de règles particulières, non détaillées ici."
+  ]
+};
+function voteView() {
+  return `
+    <section class="hero vote-hero">
+      <h2 id="v-top">Premier vote&nbsp;: s'inscrire et voter en 2027</h2>
+      <p>${esc(VOTE.intro)}</p>
+      <dl class="dates">${VOTE.dates.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+      <p class="hint">Dates annoncées par le Gouvernement ${srcChips(VOTE.datesSrc)}</p>
+    </section>
+    ${VOTE.steps.map(([id, t, items]) => `<section class="hub inst" aria-labelledby="${id}"><h3 id="${id}">${esc(t)}</h3><ul>${items.map(([x, s]) => `<li>${esc(x)} ${srcChips(s)}</li>`).join("")}</ul></section>`).join("")}
+    <section class="hub inst" aria-labelledby="v-gap"><h3 id="v-gap">À savoir</h3><div class="exs gap"><ul>${VOTE.gaps.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></section>
+    <section class="hub" aria-labelledby="v-next"><h3 id="v-next">Et ensuite ?</h3>
+      <p>Le baromètre existe en version 18-25 ans : les mêmes ${P.length} mesures, formulées de façon plus explicite, avec un exemple lié à la situation d'un étudiant, d'un apprenti ou d'un jeune actif. Aucune recommandation de vote.</p>
+      <button class="cta" data-jeune="1" data-key="v-baro">Faire le baromètre 18-25 ans</button>
+    </section>`;
+}
+
 function explainBlock(id) {
   const e = EX[id];
   if (!e) return "";
@@ -2264,14 +2557,15 @@ function explainBlock(id) {
   const gp = gaps.length ? `<div class="exs gap"><h4>À savoir</h4><ul>${gaps.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
   const cl = h.clair ? `<div class="exs clair"><h4>En clair</h4><p>${esc(h.clair)}</p></div>` : "";
   const mo = h.moi && h.moi.length ? `<div class="exs moi"><h4>Pour moi, concrètement</h4><ul>${h.moi.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
+  const jx = EXJ[id] && EXJ[id].length ? `<div class="exs moi jeu"><h4>Pour les 18-25 ans</h4><ul>${EXJ[id].map(([t, s]) => `<li>${esc(t)} ${srcChips(s)}</li>`).join("")}</ul></div>` : "";
   const tech = `<details class="tech"><summary>Chiffres officiels, situation actuelle et sources</summary>${h.bref ? `<p class="bref">${esc(h.bref)}</p>` : ""}${kf}${sec("Aujourd'hui", now, tb)}${sec("Ce que changerait la mesure", change)}${sec("Comment ça se décide", how)}${gp}<p class="exn">Point de départ officiel, pas une prévision. Chiffres vérifiés le 8 novembre 2026. « Calcul indicatif » : simple opération sur les chiffres cités.</p></details>`;
-  return `<details class="ex"><summary>Comprendre cette mesure</summary>${cl}${mo}${tech}</details>`;
+  return `<details class="ex"><summary>Comprendre cette mesure</summary>${cl}${mo}${jx}${tech}</details>`;
 }
 
 function propCard(p) {
   const a = state.ans[p.id] || 0;
   return `<div class="q" id="m-${p.id}">
-    <p class="qt" id="qt-${p.id}">${esc(p.text)}</p>
+    ${state.jeune && QJ[p.id] ? `<p class="qt" id="qt-${p.id}">${esc(QJ[p.id][0])}</p><p class="qx">${esc(QJ[p.id][1])} ${srcChips(QJ[p.id][2])}</p><p class="qo">Formulation d'origine : ${esc(p.text)}</p>` : `<p class="qt" id="qt-${p.id}">${esc(p.text)}</p>`}
     <div class="qa" role="group" aria-labelledby="qt-${p.id}">
       <button class="opt" data-ans="${p.id}" data-v="1" data-key="a-${p.id}-pour" aria-pressed="${a === 1}">Pour</button>
       <button class="opt" data-ans="${p.id}" data-v="-1" data-key="a-${p.id}-contre" aria-pressed="${a === -1}">Contre</button>
@@ -2285,6 +2579,8 @@ function choixView() {
   return `
     <div class="head">
       <h2>Mes priorités</h2>
+      <div class="seg" role="group" aria-label="Version du baromètre"><button class="chip" data-jeune="0" data-key="j-0" aria-pressed="${!state.jeune}">Version standard</button><button class="chip" data-jeune="1" data-key="j-1" aria-pressed="${!!state.jeune}">Version 18-25 ans</button></div>
+      ${state.jeune ? `<p class="jnote">Version 18-25 ans : les mêmes ${P.length} mesures, formulées de façon plus explicite, chacune avec un exemple concret et sourcé. Les réponses, les positions des candidats et le calcul du résultat sont identiques à ceux de la version standard ; le passage d'une version à l'autre conserve les réponses. Pour un premier vote, les démarches sont rassemblées dans <a href="#vote">Premier vote</a>.</p>` : ""}
       <p>${P.length} mesures tirées des programmes. Pour chacune, indique si tu es pour ou contre ; touche à nouveau pour retirer ta réponse. Celles que tu passes ne comptent pas. Sous chaque mesure, « Comprendre cette mesure » explique en clair ce qu'elle veut dire et ce qu'elle changerait concrètement ; les chiffres officiels et les sources sont en dessous, pour vérifier.</p>
       <p>Les candidats ne sont volontairement pas nommés à cette étape, pour que tu juges la mesure et non la personne. Ils apparaissent dans le résultat, avec leurs sources.</p>
     </div>
@@ -2428,6 +2724,11 @@ function homeView() {
       <p class="hint">${n ? esc(countText(n)) + "." : P.length + " mesures, pour ou contre. Les candidats ne sont pas nommés pendant les choix."}</p>
     </section>
     ${datesBlock()}
+    <section class="hub jeunes" aria-labelledby="h-jeu">
+      <h3 id="h-jeu">18-25 ans, premier vote</h3>
+      <p>Les démarches pour voter en 2027 (inscription, procuration, déroulement des deux tours), et une version du baromètre aux questions plus explicites, illustrées d'exemples tirés de la situation des étudiants, apprentis et jeunes actifs. Chaque fiche comporte en outre un encadré « Pour les 18-25 ans ».</p>
+      <div class="tiles two"><button class="tile" data-go="vote" data-key="e-vote"><span class="tx"><b>Premier vote</b><small>S'inscrire avant le 12 mars 2027, voter, procuration</small></span></button><button class="tile" data-jeune="1" data-key="e-jeune"><span class="tx"><b>Baromètre 18-25 ans</b><small>Les mêmes ${P.length} mesures, avec un exemple concret</small></span></button></div>
+    </section>
     <section class="hub" aria-labelledby="h-th">
       <h3 id="h-th">Huit thèmes</h3>
       <div class="tiles">${THEMES.map((t) => { const k = P.filter((p) => p.theme === t.id).length; return `<button class="tile" data-go="t-${t.id}" data-key="e-t-${t.id}">${ico(t.id)}<span class="tx"><b>${esc(t.name)}</b><small>${k} mesure${k > 1 ? "s" : ""} au baromètre</small></span></button>`; }).join("")}</div>
@@ -2477,7 +2778,7 @@ function renderBar() {
 
 function render() {
   renderBar();
-  document.getElementById("app").innerHTML = state.view === "home" ? homeView() : state.view === "theme" ? themeView() : state.view === "cand" ? candView() : (state.sub === "res" ? resView() : choixView());
+  document.getElementById("app").innerHTML = state.view === "home" ? homeView() : state.view === "vote" ? voteView() : state.view === "theme" ? themeView() : state.view === "cand" ? candView() : (state.sub === "res" ? resView() : choixView());
   if (lastFocus) {
     const el = document.querySelector(`[data-key="${lastFocus}"]`);
     if (el) el.focus({ preventScroll: true });
@@ -2573,6 +2874,7 @@ function jumpTo(el, focusEl) {
 function route() {
   const h = location.hash.slice(1);
   if (h === "p") { state.view = "baro"; }
+  else if (h === "vote") { state.view = "vote"; }
   else if (h.startsWith("t-") && THEMES.some((t) => "t-" + t.id === h)) { state.view = "theme"; state.theme = h.slice(2); }
   else if (h.startsWith("c-") && C.some((c) => "c-" + c.id === h)) { state.view = "cand"; state.cand = h.slice(2); }
   else { state.view = "home"; }
@@ -2609,6 +2911,15 @@ document.addEventListener("click", (e) => {
     if (pg) pg.style.width = (answered().length / P.length * 100).toFixed(1) + "%";
     const rc = document.querySelector('#strip [data-sub="res"]');
     if (rc) rc.textContent = resLabel();
+    return;
+  }
+  const jm = e.target.closest("[data-jeune]");
+  if (jm) {
+    state.jeune = jm.dataset.jeune === "1";
+    try { localStorage.setItem(JKEY, state.jeune ? "1" : "0"); } catch (e) {}
+    lastFocus = state.view === "baro" ? jm.dataset.key : null;
+    state.sub = "choix";
+    if (state.view === "baro") render(); else go("p");
     return;
   }
   const jb = e.target.closest("[data-jump]");
