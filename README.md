@@ -6,7 +6,7 @@ Application web d'une seule page pour comprendre les programmes des candidats à
 
 Le baromètre indique quel candidat est le plus proche des réponses données. Ce n'est jamais une recommandation de vote.
 
-Données arrêtées au 8 novembre 2026. Les lacunes connues sont listées dans `CLAUDE.md`.
+Positions recoupées au 8 novembre 2026, liste des candidats mise à jour le 11 décembre 2026. Les lacunes connues sont listées dans `CLAUDE.md`.
 
 ## Contrôle automatique
 

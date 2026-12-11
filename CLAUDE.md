@@ -2,10 +2,10 @@
 
 Sous-titre (aussi meta description) : « Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche. » Ancien nom : « Qui propose quoi ».
 
-Application web d'une seule page (un seul fichier `index.html`, ~190 Ko, sans build ni dépendance). Elle aide les citoyens à comprendre les programmes des candidats et ce que chaque mesure changerait, avec des sources. Projet personnel, en français. Données arrêtées au 8 novembre 2026.
+Application web d'une seule page (un seul fichier `index.html`, ~190 Ko, sans build ni dépendance). Elle aide les citoyens à comprendre les programmes des candidats et ce que chaque mesure changerait, avec des sources. Projet personnel, en français. Positions recoupées au 8 novembre 2026 ; liste des candidats mise à jour le 11 décembre 2026.
 
 ## Objectif
-1. Naviguer par thème (8) ou par candidat (11), chaque position avec sa source.
+1. Naviguer par thème (8) ou par candidat (15), chaque position avec sa source.
 2. Baromètre pour/contre aveugle (40 mesures, candidats non nommés pendant les choix) qui indique quel candidat est le plus proche des convictions de la personne. **Jamais une recommandation de vote.**
 3. Objectif principal : expliquer chaque mesure en langage simple, avec des sources officielles, et dire ce qu'elle changerait par rapport à la situation actuelle. Public visé : des adultes dès 18 ans, sans culture technique.
 
@@ -22,7 +22,8 @@ Application web d'une seule page (un seul fichier `index.html`, ~190 Ko, sans bu
 Repères par nom (les numéros de ligne bougent) :
 - `THEMES`, `TS` : 8 thèmes et leurs noms courts.
 - `S` : sources `S[id] = [libellé, url, "p"|"c"]`. `srcChips("id1,id2")` affiche les pastilles.
-- `C` : 11 candidats (attal, glucksmann, lepen, lisnard, melenchon, philippe, retailleau, roussel, ruffin, tondelier, zemmour), ordre alphabétique par nom. `PC` : couleur et nom court du parti. `PH` : photos (vide).
+- `C` : 15 candidats (attal, batho, becht, glucksmann, lepen, lisnard, melenchon, philippe, polony, retailleau, riner, roussel, tondelier, villepin, zemmour), ordre alphabétique par nom (de Villepin rangé à V). Champ optionnel `maj` : date de recoupement affichée dans la fiche (défaut « 8 novembre 2026 »). `PC` : couleur et nom court du parti. `PH` : photos (vide).
+- Les textes qui comptent les candidats utilisent `C.length` (accueil, baromètre).
 - `P` : 40 mesures, ajoutées par `prop(id, theme, texte, positions)`.
 - `EX[id] = {now, change, how}` : listes de `[texte, "src1,src2"]`. `EXH[id] = {bref, key:[[valeur, libellé],…], table?, clair, moi:[…]}`.
   - `clair` : explication en langage simple (2-3 phrases).
@@ -54,13 +55,19 @@ Si la page est republiée comme artefact : un seul fichier HTML, polices Google 
 - 40 mesures, toutes avec fiche (« En clair », « Pour moi, concrètement », détail sourcé).
 - Réseaux sociaux avant 15 ans : loi votée le 21 juillet 2026, article 1er censuré par le Conseil constitutionnel le 14 août 2026 (décision 2026-911 DC). Le sort du reste de la loi est à vérifier sur la décision complète.
 
+## Mise à jour du 11 décembre 2026 (candidats)
+- François Ruffin retiré le 21 novembre 2026 (LCP) : supprimé des fiches et du baromètre, mentionné dans « À savoir ». Karim Bouamrane retiré le 3 décembre 2026.
+- Ajoutés : Delphine Batho, Olivier Becht, Natacha Polony, Teddy Riner, Dominique de Villepin. Becht et Riner n'ont aucune position comparable au baromètre (pas de programme publié).
+- Non ajoutés : Xavier Bertrand (« Je serai candidat » le 27 août 2026, pas encore classé officiel par Toute l'Europe) ; Bernard Cazeneuve (retrait le 2 décembre signalé par Votons 2027 seulement, non confirmé par la presse).
+- Marine Tondelier : vote des adhérents écologistes du 10 au 13 décembre 2026 sur l'accord avec LFI, qui prévoit son retrait au profit de Mélenchon. À revérifier.
+
 ## Lacunes connues
 - ARS : pas d'effectifs actuels (dernier bilan trouvé : 2011). Centres et maisons de santé : chiffres 2021. Police de proximité : repères 2010-2011.
 - SNU : sort non vérifié ; seul le Service civique est documenté.
 - Règles de vote de l'UE (majorité qualifiée, unanimité) : écrites de mémoire, sans source cliquable (le site officiel n'était pas accessible).
 - Plusieurs sources sont des think-tanks ou des juristes (taxe Zucman, blocage des prix, proportionnelle) : pastilles en pointillés.
 - Positions de certains candidats datent du programme de 2022 : c'est indiqué dans le détail.
-- Seuls 11 candidats sont couverts.
+- Seuls 15 candidats sont couverts. Les fiches Villepin et Batho reposent surtout sur des comparateurs (Votons 2027, Poligraph, Parlons Politique).
 
 ## Pistes non réalisées
 - Pour chaque mesure : arguments des partisans et des opposants, sourcés et équilibrés.
