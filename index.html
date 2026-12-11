@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programmes présidentielle 2027</title>
+<meta name="claude:search" content="Application en français pour comprendre les programmes des candidats à la présidentielle 2027. On navigue par thème ou par candidat, chaque position avec sa source, et un baromètre pour/contre sur 40 mesures indique le candidat le plus proche de ses convictions. Chaque mesure est expliquée en langage simple, avec son impact concret et les sources officielles. Comparateur de programmes électoraux, sans recommandation de vote.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: une colonne calme. Les cartes sont identiques pour chaque candidat (même structure, même ordre alphabétique). Chaque parti a une couleur d'identification, appliquée de la même façon à tous ; pas de photos ni de logos. */
+:root {
+  --bg: #F2F4F6;
+  --surface: #FFFFFF;
+  --ink: #16212C;
+  --muted: #56626E;
+  --line: #D3DAE1;
+  --soft: #E7EBEF;
+  --accent: #5A3E9B;
+  --accent-fg: #FFFFFF;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161C; --surface: #19202A; --ink: #E8ECF0; --muted: #9BA7B3;
+    --line: #2B3540; --soft: #212A34; --accent: #B9A6F2; --accent-fg: #11161C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161C; --surface: #19202A; --ink: #E8ECF0; --muted: #9BA7B3;
+  --line: #2B3540; --soft: #212A34; --accent: #B9A6F2; --accent-fg: #11161C;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px 48px;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+.lede { max-width: 62ch; color: var(--muted); margin: 12px 0 0; }
+
+.dates {
+  display: flex; flex-wrap: wrap; gap: 8px 28px;
+  margin: 22px 0 0; padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+}
+.dates div { min-width: 0; }
+.dates dt { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.dates dd { margin: 2px 0 0; font-family: var(--display); font-weight: 700; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+
+.legend {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+  margin: 22px 0 0; font-size: .875rem; color: var(--muted);
+}
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+
+.src {
+  display: inline-block;
+  font-family: var(--mono); font-size: .68rem; line-height: 1.5;
+  padding: 0 6px; border: 1px solid var(--line); border-radius: 4px;
+  color: var(--muted); text-decoration: none; white-space: normal; max-width: 100%; overflow-wrap: anywhere; vertical-align: 1px;
+}
+.src.c { border-style: dashed; }
+a.src:hover { color: var(--accent); border-color: var(--accent); }
+
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 4px; background: var(--soft); border-radius: 10px; }
+.tab, .chip {
+  font: inherit; color: inherit; cursor: pointer;
+  border: 1px solid transparent; background: transparent;
+}
+.tab { padding: 9px 2px; min-height: 40px; border-radius: 7px; font-weight: 600; font-size: .92rem; text-align: center; }
+.tab[aria-current="page"] { background: var(--surface); border-color: var(--line); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.chip {
+  padding: 6px 14px; border-radius: 8px; border-color: var(--line);
+  background: var(--surface); font-size: .95rem;
+}
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+.tab:focus-visible, .chip:focus-visible, summary:focus-visible, input:focus-visible, a:focus-visible, .btn:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+.head { margin: 28px 0 0; display: grid; gap: 12px; max-width: 70ch; }
+.head p { margin: 0; color: var(--muted); }
+.ask { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; margin: 4px 0 0; color: var(--ink); }
+.ask b { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; display: block; color: var(--muted); font-weight: 500; }
+
+details.filter { margin: 22px 0 0; }
+details.filter summary { cursor: pointer; font-weight: 600; width: fit-content; }
+.filter-grid { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; }
+.filter-grid label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.btn {
+  font: inherit; font-size: .875rem; cursor: pointer; color: var(--accent);
+  background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px;
+}
+
+.grid {
+  display: grid; gap: 16px; margin: 22px 0 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+}
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px; min-width: 0; display: flex; flex-direction: column; gap: 12px;
+}
+.card header { display: flex; flex-direction: column; gap: 2px; }
+.party { font-family: var(--mono); font-size: .75rem; color: var(--muted); letter-spacing: .02em; }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.facts li { position: relative; padding-left: 16px; min-width: 0; overflow-wrap: anywhere; }
+.facts li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; background: var(--accent); }
+.empty { margin: 0; padding: 10px 12px; background: var(--soft); border-radius: 8px; color: var(--muted); font-size: .9rem; }
+.note { margin: 0; font-size: .875rem; color: var(--muted); }
+.card .more { margin-top: auto; }
+
+.profile { margin: 24px 0 0; display: grid; gap: 8px; max-width: 70ch; }
+.profile p { margin: 0; color: var(--muted); }
+.sections { display: grid; gap: 16px; margin: 22px 0 0; max-width: 780px; }
+.sections .card h3 { font-size: 1.1rem; }
+
+footer { margin: 44px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); display: grid; gap: 14px; max-width: 74ch; font-size: .9rem; color: var(--muted); }
+footer h2 { font-size: 1.05rem; color: var(--ink); }
+footer p { margin: 0; }
+footer ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
+/* Baromètre */
+.qsec { margin: 28px 0 0; display: grid; gap: 10px; max-width: 780px; }
+.qsec h3 { font-size: 1.15rem; }
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
+.qt { margin: 0; overflow-wrap: anywhere; }
+.qa { display: flex; gap: 8px; }
+.opt {
+  flex: 1; min-height: 44px; font: inherit; font-weight: 600; cursor: pointer;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px;
+}
+.opt[aria-pressed="true"][data-v="1"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.opt[aria-pressed="true"][data-v="-1"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.opt:focus-visible, .go-res:focus-visible, .bar-row summary:focus-visible, .how summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stick {
+  position: sticky; bottom: 0; margin-top: 24px; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 12px 14px; padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, .08);
+}
+.go-res { font: inherit; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 8px; padding: 10px 16px; min-height: 44px; }
+.warn { padding: 10px 12px; border: 1px dashed var(--line); border-radius: 8px; background: var(--soft); color: var(--ink) !important; }
+.baro { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; max-width: 780px; }
+.bar-row { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+.bar-row summary { display: grid; gap: 8px; cursor: pointer; list-style: none; }
+.bar-row summary::-webkit-details-marker { display: none; }
+.bn { display: flex; flex-direction: column; }
+.bn b { font-family: var(--display); font-size: 1.1rem; }
+.meter { display: flex; height: 12px; border-radius: 6px; background: var(--soft); overflow: hidden; }
+.ma { display: block; height: 100%; background: var(--accent); }
+.md { display: block; height: 100%; background: repeating-linear-gradient(45deg, var(--muted) 0 3px, transparent 3px 7px); }
+.bt { font-size: .875rem; color: var(--muted); }
+.bt::after { content: " · détail ▾"; }
+.bar-row details[open] .bt::after { content: " · masquer ▴"; }
+.why { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.why li { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.k-a .tag { color: var(--accent); }
+.k-d .tag { color: var(--ink); }
+.why small { display: block; color: var(--muted); }
+.how { margin: 24px 0 0; max-width: 780px; }
+.how summary { cursor: pointer; font-weight: 600; width: fit-content; }
+.howb { display: grid; gap: 10px; margin: 12px 0 0; color: var(--muted); }
+.howb p { margin: 0; }
+.reset { margin: 18px 0 0; }
+.ex { border-top: 1px solid var(--line); padding-top: 10px; min-width: 0; }
+.ex summary { cursor: pointer; font-weight: 600; width: fit-content; color: var(--accent); }
+.ex summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.exs { margin: 14px 0 0; }
+.exs h4 { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 0 0 6px; }
+.exs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.exs li { overflow-wrap: anywhere; min-width: 0; }
+.exn { margin: 14px 0 0; font-size: .85rem; color: var(--muted); }
+.bref { margin: 12px 0 0; font-weight: 600; }
+.clair p { margin: 0; font-size: 1.02rem; line-height: 1.5; }
+.moi ul { gap: 10px; }
+.moi li { position: relative; padding-left: 16px; }
+.moi li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.tech { margin: 16px 0 0; border-top: 1px dashed var(--line); padding-top: 10px; }
+.tech > summary { cursor: pointer; font-size: .9rem; color: var(--muted); width: fit-content; }
+.tech > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.kf { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 12px 0 0; }
+.kf div { background: var(--soft); border-radius: 8px; padding: 10px; min-width: 0; }
+.kf b { display: block; font-family: var(--display); font-size: 1.2rem; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kf span { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; }
+.tb { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 10px 0 0; }
+.tb td { padding: 6px 0; border-top: 1px solid var(--line); }
+.tb td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.exs.gap { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+
+/* Navigation globale */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
+.top { display: grid; gap: 2px; }
+.topr { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.top h1 { font-size: 1.45rem; }
+.top h1 a { color: inherit; text-decoration: none; }
+.top .eyebrow { margin: 0; }
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; margin-top: 12px;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar.away { transform: translateY(-110%); }
+.strip { display: flex; gap: 6px; overflow-x: auto; margin: 8px -3px 0; padding: 3px 3px 5px; position: relative; scrollbar-width: none; overscroll-behavior-x: contain; }
+.strip::-webkit-scrollbar { display: none; }
+.strip .chip, .jump .chip { flex: none; white-space: nowrap; }
+.jump { display: flex; align-items: center; gap: 6px; overflow-x: auto; margin: 18px -3px 0; padding: 3px; scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump > span { flex: none; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-right: 4px; }
+.chip.sm { padding: 4px 10px; font-size: .85rem; }
+.card[id], .q[id], .qsec[id], footer[id] { scroll-margin-top: calc(var(--barh, 104px) + 10px); }
+[tabindex="-1"]:focus { outline: none; }
+.entry { display: grid; gap: 10px; margin: 20px 0 0; max-width: 780px; }
+.ecard { text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; display: grid; gap: 2px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.ecard b { font-family: var(--display); font-size: 1.15rem; }
+.ecard span { color: var(--muted); font-size: .92rem; }
+.ecard.main { border-color: var(--accent); border-width: 2px; }
+.ecard:focus-visible, .rowb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hub { margin: 30px 0 0; display: grid; gap: 8px; max-width: 780px; }
+.hub p { margin: 0; color: var(--muted); }
+.mh { margin: 16px 0 6px; }
+.mlist { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+.rowb { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; display: grid; gap: 2px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.rowb .tag { display: block; }
+.pn { display: flex; justify-content: space-between; gap: 12px; margin: 28px 0 0; max-width: 780px; }
+.pn .chip { max-width: 48%; white-space: normal; text-align: left; }
+.pn .chip:last-child { text-align: right; margin-left: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .bar { transition: transform .2s ease; }
+}
+
+@media (max-width: 480px) {
+  .card { padding: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chip, .tab, .src { transition: background-color .12s, border-color .12s, color .12s; }
+}
+
+/* Identité visuelle et style moderne */
+:root { --r: 16px; --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 12px 28px -16px rgba(15, 23, 42, .22); --tint: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 12px 28px -16px rgba(0, 0, 0, .7); }
+}
+:root[data-theme="dark"] { --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 12px 28px -16px rgba(0, 0, 0, .7); }
+.card, .q, .bar-row, .ecard, .rowb, .tile, .stick { border-radius: var(--r); box-shadow: var(--shadow); }
+.chip { border-radius: 999px; }
+.tabs { border-radius: 16px; background: var(--soft); }
+.tab { border-radius: 12px; }
+.tab[aria-current="page"] { box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.top .eyebrow { font-size: .7rem; letter-spacing: .04em; }
+.opt { border-radius: 12px; min-height: 48px; }
+.head h2, .profile h2 { letter-spacing: -.01em; }
+.hh { display: flex; align-items: center; gap: 10px; }
+.ico { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--tint); color: var(--accent); }
+.ico svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hh .ico { width: 32px; height: 32px; }
+
+.av { display: inline-grid; place-items: center; flex: none; width: var(--s, 40px); height: var(--s, 40px); border-radius: 50%; background: var(--pc, var(--accent)); color: #fff; font-family: var(--display); font-weight: 700; font-size: calc(var(--s, 40px) * .38); letter-spacing: .02em; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.av.dot { --s: 12px; margin-right: 7px; font-size: 0; }
+.av { overflow: hidden; }
+.topbtns { display: flex; align-items: center; gap: 14px; }
+.themebtn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: var(--ink); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 0; }
+.themebtn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.themebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.themebtn:active { transform: scale(.94); }
+.av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pp { display: inline-flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; padding: 2px 10px 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 600; line-height: 1.5; background: var(--soft); border: 1px solid var(--line); background: color-mix(in srgb, var(--pc) 13%, var(--surface)); border-color: color-mix(in srgb, var(--pc) 38%, var(--line)); }
+.pp i { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); flex: none; }
+.strip .chip, .jump .chip { display: inline-flex; align-items: center; }
+.card .chead { flex-direction: row; align-items: center; gap: 12px; }
+.who { display: grid; gap: 4px; min-width: 0; justify-items: start; }
+.who h2, .who h3 { overflow-wrap: anywhere; }
+
+.cand-hero { max-width: 780px; margin: 22px 0 0; padding: 20px; gap: 14px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(135deg, color-mix(in srgb, var(--pc) 20%, var(--surface)), var(--surface) 72%); box-shadow: var(--shadow); }
+.cand-hero .row { display: flex; align-items: center; gap: 16px; }
+.cand-hero p { color: var(--ink); }
+.cand-hero .note { color: var(--muted); }
+
+.hero { margin: 22px 0 0; padding: 24px 20px; border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 17%, var(--surface)), var(--surface) 78%); box-shadow: var(--shadow); max-width: 780px; display: grid; gap: 12px; justify-items: start; }
+.hero h2 { font-size: clamp(1.85rem, 7.4vw, 2.7rem); line-height: 1.08; letter-spacing: -.02em; }
+.hero p { margin: 0; color: var(--muted); max-width: 56ch; }
+.cta { font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 999px; padding: 13px 22px; min-height: 48px; background: var(--accent); color: var(--accent-fg); box-shadow: 0 8px 20px -10px var(--accent); }
+.cta:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hero .hint { font-size: .9rem; }
+.hub h3 small { font-family: var(--body); font-weight: 400; font-size: .85rem; color: var(--muted); margin-left: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 6px 0 0; }
+@media (min-width: 640px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tile { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 12px; font: inherit; color: inherit; text-align: left; cursor: pointer; background: var(--surface); border: 1px solid var(--line); }
+.tile .tx { display: grid; gap: 1px; min-width: 0; }
+.tile b { font-size: .95rem; line-height: 1.2; overflow-wrap: anywhere; }
+.tile small { color: var(--muted); font-size: .78rem; line-height: 1.3; }
+
+.bn2 { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.bn { gap: 4px; min-width: 0; align-items: flex-start; }
+.meter { height: 14px; border-radius: 7px; }
+.ma { background: var(--pc, var(--accent)); }
+.prog { flex-basis: 100%; height: 6px; border-radius: 3px; background: var(--soft); overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+
+@media (hover: hover) {
+  .card, .tile, .ecard, .rowb { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+  .tile:hover, .rowb:hover, .ecard:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+}
+.tile:active, .cta:active, .opt:active, .chip:active, .rowb:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) { .tile:hover, .rowb:hover, .ecard:hover { transform: none; } .prog i { transition: none; } }
+@media (prefers-reduced-motion: no-preference) { .prog i { transition: width .25s ease; } }
+</style>
+
+<div class="wrap">
+  <header class="top" id="top">
+    <div class="topr">
+      <h1><a href="#accueil">Qui propose quoi</a></h1>
+      <div class="topbtns">
+        <button class="btn" type="button" data-jump="limites">Limites</button>
+        <button class="themebtn" id="themebtn" type="button" aria-label="Changer de mode d'affichage"></button>
+      </div>
+    </div>
+    <p class="eyebrow">Présidentielle 2027 · données au 8 nov. 2026</p>
+  </header>
+
+  <nav class="bar" id="bar" aria-label="Navigation du site">
+    <div class="tabs">
+      <button class="tab" id="tab-home" data-view="home" data-key="tab-home">Accueil</button>
+      <button class="tab" id="tab-theme" data-view="theme" data-key="tab-theme">Thèmes</button>
+      <button class="tab" id="tab-cand" data-view="cand" data-key="tab-cand">Candidats</button>
+      <button class="tab" id="tab-baro" data-view="baro" data-key="tab-baro">Baromètre</button>
+    </div>
+    <div class="strip" id="strip" role="group" hidden></div>
+  </nav>
+
+  <main id="app"></main>
+
+  <footer id="limites" tabindex="-1">
+    <h2>À savoir avant de s'appuyer sur cette page</h2>
+    <ul>
+      <li>Les programmes sont en construction. Ce sont des engagements de campagne, pas des mesures en vigueur, et beaucoup demanderaient un vote du Parlement ou un référendum.</li>
+      <li>Plusieurs informations ne viennent que de comparateurs en ligne (étiquettes en pointillés). Ils peuvent se tromper ou dater, et se contredisent parfois. Vérifiez sur le site du candidat avant de vous fier à une mesure précise. Les sites d'analyse au contenu vague ou contradictoire n'ont pas été retenus.</li>
+      <li>Candidats couverts : ceux pour lesquels des positions publiques sourcées ont été trouvées. Dans les fiches, l'ordre est alphabétique. Seul le baromètre classe les candidats, d'après tes propres réponses.</li>
+      <li>Baromètre : « pas de position comparable documentée » ne veut pas dire désaccord, car une position peut exister sans avoir été trouvée. Le résultat ne mesure ni la faisabilité, ni le chiffrage, ni l'importance que chaque sujet a pour toi, et il dépend du choix des mesures proposées.</li>
+      <li>Candidats déclarés non couverts ici : Xavier Bertrand, Dominique de Villepin, Bernard Cazeneuve, Delphine Batho, Karim Bouamrane, Olivier Becht, Natacha Polony, Nathalie Arthaud, Nicolas Dupont-Aignan, Florian Philippot, François Asselineau, et d'autres. La liste officielle sera arrêtée par le Conseil constitutionnel après validation des 500 parrainages.</li>
+    </ul>
+    <p>Dates du scrutin : <a class="src" href="https://www.info.gouv.fr/actualite/presidentielle-2027-date-a-retenir-et-informations-cles" target="_blank" rel="noopener">info.gouv.fr</a> <a class="src" href="https://www.maire-info.com/election-presidentielle/parrainage-candidats-election-presidentielle-amf-demande-anonymat-article-31036" target="_blank" rel="noopener">Maire info</a> · Liste des candidats : <a class="src" href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/" target="_blank" rel="noopener">Toute l'Europe</a></p>
+  </footer>
+</div>
+
+<script>
+const THEMES = [
+  { id: "retraites", name: "Retraites",
+    ctx: "La réforme de 2023 a porté l'âge légal à 64 ans. Les propositions vont du retour à 60 ans jusqu'à 65 ans.",
+    ask: "Quel âge, quelle durée de cotisation, qui est exempté, et le coût est-il chiffré ?" },
+  { id: "sante", name: "Santé",
+    ctx: "Accès aux soins, déserts médicaux, financement de l'hôpital et de l'assurance maladie.",
+    ask: "Combien de soignants en plus, financés comment, et que devient le reste à charge ?" },
+  { id: "education", name: "Éducation & jeunesse",
+    ctx: "École, enseignants, rythmes scolaires, aides aux jeunes.",
+    ask: "Salaires, effectifs, organisation : qui paie, et en combien de temps ?" },
+  { id: "securite", name: "Sécurité & justice",
+    ctx: "Police, justice des mineurs, prisons, exécution des peines.",
+    ask: "Combien de postes ou de places, et quelle loi faudrait-il voter ?" },
+  { id: "immigration", name: "Immigration",
+    ctx: "Titres de séjour, asile, regroupement familial, nationalité.",
+    ask: "La mesure demande-t-elle une loi, un référendum ou une révision de la Constitution ?" },
+  { id: "economie", name: "Économie & pouvoir d'achat",
+    ctx: "Salaires, impôts, dépenses publiques, aides sociales.",
+    ask: "Quelles économies ou quelles recettes financent les promesses ?" },
+  { id: "ecologie", name: "Écologie & énergie",
+    ctx: "Nucléaire, énergies renouvelables, climat, logement.",
+    ask: "Quel calendrier, quel investissement annuel, et quelle place pour le nucléaire ?" },
+  { id: "institutions", name: "Institutions, Europe & société",
+    ctx: "Constitution, référendums, laïcité, place de la France dans l'Union européenne et dans le monde.",
+    ask: "Quelles règles seraient changées, et avec quels partenaires ou quel vote ?" }
+];
+
+/* Sources: [libellé, url, type]  p = presse ou officiel, c = comparateur en ligne */
+const S = {
+  eu:   ["Euronews", "https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ", "p"],
+  rt:   ["Reuters", "https://www.boursorama.com/actualite-economique/actualites-amp/france-edouard-philippe-propose-un-depart-a-la-retraite-a-65-ans-8c3be335cb7c845db3a915df005b22f4", "p"],
+  jdn:  ["Journal du Net", "https://www.journaldunet.com/business/action-publique/1555605-edouard-philippe-devoile-son-projet-de-reforme-des-retraites-pour-la-presidentielle-2027-prevoyant-un-depart-a-65-ans-et-45-annuites/", "p"],
+  lcpg: ["LCP", "https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme", "p"],
+  lcpm: ["LCP", "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841", "p"],
+  ala:  ["Aladom", "https://www.aladom.fr/actualites/podcast/11346/presidentielle-2027-que-proposent-les-candidats-sur-les-retraites-la-sante-lecole-et-lautonomie/", "p"],
+  ora:  ["L'Express via Orange", "https://actu.orange.fr/politique/presidentielle-2027-bruno-retailleau-promet-d-organiser-un-referendum-sur-l-immigration-en-cas-de-victoire-l-express-via-6medias-CNT000002txUGH.html", "p"],
+  e1:   ["Europe 1", "https://www.europe1.fr/node/877862", "p"],
+  ps:   ["Public Sénat", "https://www.publicsenat.fr/actualites/politique/eric-zemmour-officialise-sa-candidature-a-la-presidentielle-2027", "p"],
+  ent:  ["Entrevue", "https://entrevue.fr/elections/marine-tondelier-presente-le-programme-des-ecologistes-pour-2027/", "p"],
+  mon:  ["Le Moniteur", "https://www.lemoniteur.fr/immobilier/crise-du-logement/presidentielle-francois-ruffin-mise-sur-le-hors-site-pour-relancer-le-logement-neuf-et-garantir-des-livraisons-rapides.3DFTR5EAKZEIJL7OEMOQ7TZD4E.html", "p"],
+  tle:  ["Toute l'Europe", "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/", "p"],
+
+  rep:  ["Repère 2027", "https://repere2027.fr/programmes/marine-le-pen/", "c"],
+  voLP: ["Votons 2027", "https://votons-2027.fr/candidats/le-pen/programme", "c"],
+  voLPi:["Votons 2027", "https://votons-2027.fr/candidats/le-pen/programme/immigration", "c"],
+  frLP: ["France-Vote", "https://www.france-vote.fr/candidats/marine-le-pen", "c"],
+  mvLP: ["MonVote2027", "https://monvote2027.fr/candidat/le-pen", "c"],
+  sp:   ["Sondages-présidentielle2027", "https://www.sondages-presidentielle2027.fr/candidats/marine-le-pen.html", "c"],
+  frAT: ["France-Vote", "https://www.france-vote.fr/candidats/gabriel-attal", "c"],
+  h27:  ["2027.help", "https://2027.help/candidates/gabriel-attal/programme", "c"],
+  obj:  ["Objectif 2027", "https://objectif2027.fr/candidats/gabriel-attal/", "c"],
+  pol:  ["Politograph", "https://politograph.fr/programmes/glucksmann", "c"],
+  wgl:  ["WikiGlucksmann", "https://www.wikiglucksmann.fr/programme.html", "c"],
+  car:  ["Carriva", "https://carriva.fr/blog/programme-retraite-bruno-retailleau-2027", "c"],
+  mvRE: ["MonVote2027", "https://monvote2027.fr/candidat/retailleau", "c"],
+  cpRE: ["Candidats-présidentielle-2027", "https://candidats-presidentielle-2027.fr/candidat/bruno-retailleau", "c"],
+  pc:   ["Programme-candidat", "https://programme-candidat.fr/personnalites/bruno-retailleau", "c"],
+  bp:   ["Boussole politique", "https://boussolepolitique.fr/candidats-presidentielle-2027/bruno-retailleau", "c"],
+  vtRE: ["Votons 2027", "https://votons-2027.fr/candidats/retailleau/programme/retraite", "c"],
+  adg:  ["Adag01", "https://www.adag01.fr/news/programme-lfi-melenchon-retraites-pension-smic-minimum-vieillesse-simulateur/", "c"],
+  em:   ["Économie Matin", "https://www.economiematin.fr/melenchon-programme-2027-smic-1700-prix-bloques-7-novembre", "c"],
+  stRO: ["Swipe ton vote", "https://swipetonvote.fr/partis/parti-communiste", "c"],
+  frRO: ["France-Vote", "https://www.france-vote.fr/candidats/fabien-roussel", "c"],
+  frRO2:["France-Vote", "https://www.france-vote.fr/actualites/programme-fabien-roussel-2027", "c"],
+  qvRO: ["Qui voter 2027", "https://quivoter2027.com/candidats/roussel", "c"],
+  poRO: ["Poligraph", "https://poligraph.fr/elections/presidentielle-2027/candidats/fabien-roussel", "c"],
+  cp2RU:["Candidats présidentielles 2027", "https://www.candidatspresidentielles2027.fr/candidats/francois-ruffin", "c"],
+  qpRU: ["Qui propose quoi 2027", "https://quiproposequoi2027.fr/candidat-ruffin.html", "c"],
+  mvRU: ["MonVote2027", "https://monvote2027.fr/candidat/ruffin", "c"],
+  prRU: ["Prési2027", "https://presi2027.fr/candidat/ruffin", "c"],
+  fvTO: ["France-Vote", "https://www.france-vote.fr/actualites/programme-marine-tondelier-2027", "c"],
+  voTO: ["Votons 2027", "https://votons-2027.fr/candidats/tondelier/programme", "c"],
+  plTO: ["Parlons politique", "https://www.parlons-politique.fr/elections/ce-que-le-programme-ecologiste-de-marine-tondelier-changerait-pour-les-retraites-le-nucleaire-et-les-impots_23570/", "c"],
+  cpTO: ["Candidats-présidentielle-2027", "https://candidats-presidentielle-2027.fr/candidat/marine-tondelier", "c"],
+  mvZE: ["MonVote2027", "https://monvote2027.fr/candidat/zemmour", "c"],
+  isZE: ["Isoloir 2027", "https://isoloir2027.fr/candidats-presidentielle-2027/eric-zemmour", "c"],
+  pkZE: ["Pour qui voter 2027", "https://www.pourkivoter2027.fr/candidats/zemmour/", "c"],
+  frZE: ["France-Vote", "https://www.france-vote.fr/candidats/eric-zemmour", "c"],
+  stZE: ["Swipe ton vote", "https://swipetonvote.fr/partis/reconquete", "c"],
+
+  rr:   ["Riviera Radio", "https://www.rivieraradio.mc/article/cannes-mayor-david-lisnard-launches-independent-presidential-bid-5HjdXCB_2/", "p"],
+  ei:   ["Eurointegration", "https://www.eurointegration.com.ua/eng/news/2026/11/2/7249110/", "p"],
+  voLI: ["Votons 2027", "https://votons-2027.fr/candidats/lisnard/programme", "c"],
+  voLIe:["Votons 2027", "https://votons-2027.fr/candidats/lisnard/programme/economie", "c"],
+  voLIi:["Votons 2027", "https://votons-2027.fr/candidats/lisnard/programme/immigration", "c"],
+  voLIs:["Votons 2027", "https://votons-2027.fr/candidats/lisnard/programme/securite", "c"],
+  voLIn:["Votons 2027", "https://votons-2027.fr/candidats/lisnard/programme/institutions", "c"],
+  voLIh:["Votons 2027", "https://votons-2027.fr/candidats/lisnard/programme/sante", "c"],
+  voLId:["Votons 2027", "https://votons-2027.fr/candidats/lisnard/programme/education", "c"],
+
+  cap:  ["Capital (via Yahoo Finance)", "https://fr.finance.yahoo.com/actualites/presidentielle-2027-proposent-candidats-retraite-120000835.html", "p"],
+  sa:   ["Senioractu", "https://www.senioractu.com/Gabriel-Attal-supprimerait-l-age-legal-de-votre-retraite-et-gelerait-un-an-les-pensions-hors-petites-retraites-ce-que_a28256.html", "p"],
+  lcpr: ["LCP", "https://lcp.fr/actualites/retraites-bruno-retailleau-veut-un-age-minimal-de-depart-a-63-ans-et-un-taux-plein-a-65", "p"],
+  orl:  ["Orange (campagne Ruffin)", "https://actu.orange.fr/france/presidentielle-2027-francois-ruffin-lance-sa-campagne-en-se-posant-en-defenseur-des-travailleurs-essentiels-magic-CNT000002oTqjw.html", "p"],
+  slr:  ["Stéphane Larue (relais BFMTV)", "https://stephanelarue.com/fabien-roussel-reclame-un-smic-a-2-200-euros-brut-et-lindexation-des-salaires/", "c"],
+  ech:  ["Echos Plus", "https://echosplus.com/2026/10/26/presidentielle-2027-marine-le-pen-devoile-ses-priorites-au-congres-du-rn/", "c"],
+  ref:  ["Référence Entreprise (relais BFMTV)", "https://www.reference-entreprise.com/nucleaire-augmentation-du-smic-conflit-a-gaza-taxe-zucman-que-revele-le-programme-presidentiel-de-marine-tondelier/", "c"],
+
+  sps:  ["service-public.gouv.fr (âge de départ)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F14043", "p"],
+  rin:  ["retraite-info.fr (suspension de la réforme)", "https://www.retraite-info.fr/reforme-des-retraites-2026-les-mesures-a-connaitre/", "c"],
+  dre:  ["DREETS (SMIC 2026)", "https://bourgogne-franche-comte.dreets.gouv.fr/sites/bourgogne-franche-comte.dreets.gouv.fr/IMG/pdf/no_61_-_janvier_2026_1_.pdf", "p"],
+  sen:  ["Sénat, note sur l'AME (PLF 2026)", "https://www.senat.fr/fileadmin/cru-1762483659/Commissions/Finances/2025-2026/PLF_2026/NP/Sante_PLF_2026_NP.pdf", "p"],
+  psa:  ["Public Sénat (rapport sur l'AME, 2023)", "https://www.publicsenat.fr/actualites/sante/budget-un-rapport-du-senat-epingle-la-progression-du-cout-de-laide-medicale-detat", "p"],
+  psi:  ["Public Sénat (chiffres Intérieur 2025)", "https://www.publicsenat.fr/actualites/societe/immigration-titres-de-sejour-en-nette-hausse-et-regularisations-en-baisse-sur-lannee-2025", "p"],
+  psm:  ["Public Sénat (excuse de minorité)", "https://www.publicsenat.fr/actualites/societe/meurtre-de-matisse-a-chateauroux-quest-ce-que-lexcuse-de-minorite-que-le-gouvernement-souhaite-reformer", "p"],
+  rte:  ["RTE, bilan électrique 2025", "https://assets.rte-france.com/prod/public/2026-03/Bilan-electrique-2025-rapport-complet_0.pdf", "p"],
+  vpn:  ["vie-publique.fr (relance du nucléaire)", "https://www.vie-publique.fr/files/medias/L_essentiel_Numero_9_La_relance_du_nucleaire.pdf", "p"],
+  vpr:  ["vie-publique.fr (révisions de la Constitution)", "https://www.vie-publique.fr/files/medias/L_essentiel_Numero_11_Les_revisions_de_la_Constitution.pdf", "p"],
+  con:  ["Constitution du 4 octobre 1958", "https://oos.cloudgouv-eu-west-1.outscale.com/ccqpc-drupal-prd/file/2023-04/Constitution-du-4-octobre-1958_0.pdf", "p"],
+  ins:  ["Insee, finances publiques 2025", "https://www.insee.fr/fr/statistiques/8988841", "p"],
+  gex25: ["Experts du SMIC, rapport déc. 2025 (France Stratégie)", "https://www.strategie-plan.gouv.fr/files/files/Publications/2025/2025-12-12%20-%20Rapport%20SMIC/SMIC-RAPPORT-2025-11decembre13h30-complet-2.pdf", "p"],
+  gex24: ["Experts du SMIC, rapport nov. 2024", "https://www.vie-publique.fr/files/rapport/pdf/296720.pdf", "p"],
+  imt:  ["Institut Montaigne (scénario 2024)", "https://www.institutmontaigne.org/legislatives-2024/nouveau-front-populaire/augmenter-le-smic-a-1600-e-net/", "c"],
+  jj:   ["Fondation Jean-Jaurès (SMIC)", "https://www.jean-jaures.org/publication/pour-une-hausse-progressive-du-smic-jusqua-1600-euros-accompagnee-dune-reduction-des-exonerations-sociales/", "c"]
+};
+
+/* Candidats par ordre alphabétique. Chaque thème : liste de [texte, sources]. */
+const C = [
+  { id: "attal", name: "Gabriel Attal", party: "Renaissance",
+    status: "Candidature officialisée le 22 mai 2026.",
+    t: {
+      retraites: [
+        ["Reprendre le calendrier de la réforme de 2023 après sa suspension, puis supprimer l'âge légal : la durée de cotisation devient le critère, avec décote en cas de départ précoce et surcote pour ceux qui travaillent plus longtemps.", "cap,sa,ala"],
+        ["Ajouter un pilier de capitalisation à la répartition ; compte d'épargne retraite de 1 000 € ouvert à la naissance de chaque enfant.", "cap,sa"]
+      ],
+      sante: [
+        ["Couverture santé obligatoire pour les salariés de particuliers employeurs, dont les assistantes maternelles et les aides à domicile.", "ala"],
+        ["Investissement ciblé dans l'hôpital sans embauches massives ; refus de la « Grande Sécu » ; soutien à l'aide à mourir.", "frAT"]
+      ],
+      education: [
+        ["Apprentissage de l'intelligence artificielle à l'école, meilleure articulation des formations avec les besoins économiques, mesures sur l'autorité scolaire.", "ala"],
+        ["Maintien du « choc des savoirs » et des groupes de niveau, tenue unique, interdiction des réseaux sociaux avant 15 ans.", "h27,frAT"]
+      ],
+      securite: [
+        ["Suppression de l'excuse de minorité pour les mineurs récidivistes, comparution immédiate élargie.", "frAT"],
+        ["Interconnexion des fichiers de la police, de la gendarmerie, de la justice et de l'Éducation nationale.", "obj"]
+      ],
+      immigration: [
+        ["Immigration de travail privilégiée, quotas par secteur votés au Parlement, regroupement familial restreint, permis à points sur le modèle canadien.", "h27"],
+        ["Refus de la préférence nationale ; régularisations professionnelles ciblées.", "frAT"]
+      ],
+      economie: [
+        ["Baisse des impôts des classes moyennes ; durcissement de l'assurance chômage.", "h27"],
+        ["Année blanche sur les prestations sociales au budget 2028, hors petites retraites ; 150 Md€ d'économies sur le mandat, dont deux tiers sur la dépense sociale ; pas de hausse d'impôts.", "sa"],
+        ["RSA conditionné à quinze heures d'activité ; pas de hausse du SMIC.", "frAT"]
+      ],
+      ecologie: [
+        ["L'écologie figure parmi trois priorités annoncées avec l'éducation et la défense ; pas de mesure détaillée dans les sources consultées.", "obj"]
+      ],
+      institutions: [
+        ["Ve République modernisée plutôt que changement de régime, dose de proportionnelle, recours régulier au référendum.", "frAT"],
+        ["Interdiction du voile avant 15 ans et délit de contrainte au port du voile.", "h27"]
+      ]
+    } },
+
+  { id: "glucksmann", name: "Raphaël Glucksmann", party: "Place publique, soutenu par le PS",
+    status: "Vainqueur de la primaire de la gauche sociale-démocrate (PS, Place publique, GRS) le 11 octobre 2026, avec 66,13 % des voix.",
+    sources: ["tle"],
+    t: {
+      retraites: [
+        ["Abroger la réforme de 2023 et s'appuyer davantage sur la durée de cotisation, la pénibilité et les carrières.", "ala,cap"],
+        ["Intégrer l'espérance de vie en bonne santé : départ plus tôt pour les carrières hachées et les métiers difficiles, plus tard pour les cadres.", "lcpg"],
+        ["Retour à 62 ans, sans capitalisation, selon le débat de primaire du 4 octobre (un comparateur) ; la presse indique qu'il n'a pas annoncé de nouvel âge légal unique.", "wgl,cap"]
+      ],
+      sante: [
+        ["Renforcer la rémunération des soignants, les structures de soins regroupées et la prévention territoriale.", "ala"],
+        ["Transférer les missions des MDPH à la Sécurité sociale ; créer une indemnité pour les aidants familiaux.", "ala"],
+        ["Remplacer la tarification à l'acte à l'hôpital par un financement global et pluriannuel.", "pol"]
+      ],
+      education: [
+        ["Revaloriser nettement le salaire des enseignants, augmenter les personnels face aux élèves, réduire les postes administratifs.", "lcpg"],
+        ["Appliquer un principe de mixité sociale à l'enseignement privé.", "lcpg"],
+        ["Garantir à chaque enfant un séjour collectif, via un « passeport pour l'émancipation ».", "lcpg"]
+      ],
+      securite: [
+        ["Faire de la sécurité un axe majeur de la campagne de la gauche républicaine.", "lcpg"],
+        ["Recréer une police de proximité ; réformer le maintien de l'ordre et garantir la liberté de manifester.", "pol,wgl"]
+      ],
+      immigration: [
+        ["Convention citoyenne sur l'immigration, dont les propositions donneraient lieu à des lois votées au Parlement.", "lcpg"],
+        ["Refuse l'immigration zéro, comme l'idée que s'installer en France serait un droit universel.", "lcpg"],
+        ["Soutient la régularisation des travailleurs sans-papiers (29 octobre).", "wgl"]
+      ],
+      economie: [
+        ["Rééquilibrer la taxation entre travail, capital, retraite et héritage ; le chemin n'est pas précisé à ce stade.", "lcpg"]
+      ],
+      ecologie: [
+        ["Conforter le nucléaire et construire de nouveaux réacteurs à temps.", "pol"]
+      ],
+      institutions: [
+        ["Plan de souveraineté européenne, grand emprunt européen, suppression du droit de veto au sein de l'Union.", "lcpg"],
+        ["Service civique obligatoire de dix mois pour les jeunes, la dimension militaire restant volontaire.", "lcpg"],
+        ["Étendre la dissuasion nucléaire française aux autres pays de l'Union, la France gardant la décision d'emploi.", "pol"]
+      ]
+    } },
+
+  { id: "lepen", name: "Marine Le Pen", party: "Rassemblement national",
+    status: "Candidature annoncée le 7 juillet 2026, le jour de sa condamnation en appel dans l'affaire des assistants parlementaires. Elle reste éligible à ce stade et a formé un pourvoi en cassation.",
+    t: {
+      retraites: [
+        ["60 ans avec 40 annuités pour ceux qui ont commencé à travailler avant 20 ans ; pour les autres, âge légal de 62 ans et hausse progressive à 42 annuités.", "cap,ala,rep"],
+        ["Part de capitalisation volontaire.", "cap,mvLP"],
+        ["Rejette un âge de départ à 65, 67 ou 70 ans.", "ech"]
+      ],
+      sante: [
+        ["Supprimer les agences régionales de santé (ARS) et augmenter les capacités de formation des infirmiers et des aides-soignants.", "ala"],
+        ["Réduire les déserts médicaux, supprimer l'AME, délivrer les médicaments à l'unité (volet santé présenté pour les législatives).", "mvLP"]
+      ],
+      education: [],
+      securite: [
+        ["Expulsion automatique et définitive des étrangers délinquants ; règle du « casseur-payeur » pour les émeutiers.", "ech,voLP"],
+        ["Fermeté accrue et exécution systématique des peines.", "sp"]
+      ],
+      immigration: [
+        ["Inscrire la préférence nationale dans la Constitution et réduire l'immigration légale ; référendum sur la question migratoire prévu en 2027.", "rep"],
+        ["Supprimer le droit du sol, mettre fin au regroupement familial, traiter les demandes d'asile uniquement à l'étranger.", "voLPi"],
+        ["Ligne « zéro tolérance » et « double frontière », française et européenne.", "ech"]
+      ],
+      economie: [
+        ["140 Md€ d'économies, baisses d'impôts, règle d'or soumise à référendum.", "rep"],
+        ["Baisse de TVA sur l'énergie et les produits de première nécessité ; minimum vieillesse porté à 1 000 €.", "frLP,voLP"]
+      ],
+      ecologie: [
+        ["Moratoire sur les énergies renouvelables, plus de nucléaire ; programme complet à venir.", "rep"],
+        ["Baisser les taxes sur l'énergie et abroger la loi Hulot sur les hydrocarbures.", "ech"]
+      ],
+      institutions: [
+        ["Référendum d'initiative citoyenne renforcé, préférence nationale dans certains domaines.", "sp"],
+        ["Europe des nations, sans sortie de l'Union ; renégociation de certains traités.", "sp"],
+        ["Ajouter la notion de « communauté nationale » à la Constitution ; dissuasion nucléaire exclusivement française.", "ech"]
+      ]
+    },
+    n: {
+      sante: "Un comparateur indique que le volet santé du programme 2027 n'est pas encore publié.",
+      education: "Un comparateur indique que le programme 2027 sur l'école n'est pas encore publié."
+    },
+    nsrc: { sante: "rep", education: "rep" } },
+
+  { id: "lisnard", name: "David Lisnard", party: "Nouvelle Énergie (ex-LR)",
+    status: "Maire de Cannes. A quitté Les Républicains en mars 2026 pour mener sa campagne seul, avec son mouvement Nouvelle Énergie ; candidature confirmée début avril 2026 selon la presse. Il revendique plus de 81 000 adhérents. Ses mesures détaillées viennent d'un comparateur qui cite le programme officiel de Nouvelle Énergie, non consulté directement.",
+    sources: ["rr", "ei"],
+    t: {
+      retraites: [
+        ["Âge légal de départ porté à 65 ans, avec une pension minimale par répartition versée dès 65 ans et un minimum-vieillesse de 1 000 € par mois.", "ei,voLIe"],
+        ["Passage vers la capitalisation : composante obligatoire à côté de la répartition, financée par les cotisations ; agence publique unique de retraite.", "ei,voLIe"]
+      ],
+      sante: [
+        ["Doubler le nombre d'étudiants en médecine d'ici 2030.", "voLIh"],
+        ["Supprimer les agences régionales de santé (ARS) et confier la répartition des moyens aux préfets, avec les collectivités et les soignants.", "voLIh"],
+        ["Garder la liberté d'installation des médecins, avec un conventionnement différencié selon les besoins locaux ; maisons de santé pluridisciplinaires à l'échelle du canton.", "voLIh"],
+        ["Confier la présidence des conseils d'administration des hôpitaux aux maires ; revaloriser les salaires des soignants selon les responsabilités.", "voLIh"]
+      ],
+      education: [
+        ["Hausse de 20 % des rémunérations des enseignants en cinq ans, sous conditions (autonomie, présence dans l'établissement, formation continue, évaluation).", "voLId"],
+        ["Abroger la carte scolaire, chèque-éducation utilisable dans le public ou le privé, corps unique d'enseignants contractuels recrutés sur concours national.", "voLId"],
+        ["Certificat de fin de primaire conditionnant l'entrée au collège ; tronc commun obligatoire de 6 à 16 ans.", "voLId"]
+      ],
+      securite: [
+        ["Abaisser la majorité pénale à 16 ans et inverser le principe de l'excuse de minorité dès 13 ans.", "voLIs"],
+        ["Restaurer les peines planchers pour les récidivistes, supprimer les réductions de peine automatiques.", "voLIs"],
+        ["Permettre aux communes volontaires d'armer leur police municipale ; cellules anti-stups sous l'autorité du préfet.", "voLIs"],
+        ["Interdire les Frères musulmans, contrôler les écoles hors contrat, interdire le voile à l'université.", "voLIs"]
+      ],
+      immigration: [
+        ["Diviser par huit la délivrance de titres de séjour ; quotas pour les travailleurs qualifiés.", "voLIi,ei"],
+        ["Mettre fin à l'automaticité du droit du sol ; conditionner le regroupement familial aux ressources et à des tests d'intégration.", "voLIi"],
+        ["Remplacer l'AME par une aide d'urgence (700 M€ d'économies annoncés) ; prestations non contributives après cinq ans de résidence régulière.", "voLIi"],
+        ["Rétention administrative portée à 24 mois ; expulsion systématique des étrangers condamnés pour faits graves et des fichés S ; plus aucune régularisation après une entrée illégale.", "voLIi"],
+        ["Inscrire la primauté du droit national en matière migratoire dans la Constitution ; quitter la CEDH en dernier recours.", "voLIi"]
+      ],
+      economie: [
+        ["Réduire la dépense publique de 80 Md€ la première année, d'au moins 200 Md€ d'ici la fin du mandat.", "ei"],
+        ["Supprimer la C3S et, si besoin, la CVAE (environ 11,5 Md€) pour réduire de moitié les impôts de production.", "voLIe"],
+        ["Contrat de travail unique pour les nouveaux emplois ; charges patronales négatives pour l'embauche de bénéficiaires du RSA depuis plus de deux ans.", "voLIe"],
+        ["Règle d'or limitant les dépenses de fonctionnement ; baisse des effectifs administratifs, suppression ou fusion d'agences publiques.", "voLIe,ei"]
+      ],
+      ecologie: [
+        ["Prolonger les réacteurs nucléaires jusqu'à 60 ans, construire des EPR de nouvelle génération et des mini-réacteurs.", "voLI"],
+        ["Fiscalité environnementale à taxation totale constante.", "voLI"]
+      ],
+      institutions: [
+        ["Droit d'initiative réservé au Parlement sur un domaine législatif ; transfert aux collectivités de l'essentiel des compétences de l'État.", "voLIn"],
+        ["Rejette la sortie de l'Union européenne et toute centralisation politique supplémentaire ; traité de démocratisation de l'Europe, référendum en cas de blocage sur la souveraineté.", "ei,voLI"],
+        ["Soutien à l'Ukraine et renforcement de la production de défense européenne.", "ei"]
+      ]
+    } },
+
+  { id: "melenchon", name: "Jean-Luc Mélenchon", party: "La France insoumise",
+    status: "Candidature annoncée le 3 mai 2026 (quatrième tentative). Programme « L'Avenir en commun » présenté le 7 novembre 2026 : 1 069 mesures, dont 238 nouvelles selon LFI.",
+    t: {
+      retraites: [
+        ["Abroger la réforme de 2023, revenir à 62 ans puis à 60 ans à taux plein pour 40 annuités, sur la durée du mandat.", "lcpm,cap,adg"],
+        ["Supprimer les avantages fiscaux de la retraite par capitalisation.", "lcpm"],
+        ["Le budget 2027 de LFI ne chiffre que le retour à 62 ans (9 Md€) ; le chiffrage complet est attendu début 2027.", "adg"]
+      ],
+      sante: [
+        ["« 100 % Sécu » : remboursement intégral des soins prescrits et intégration des complémentaires à la Sécurité sociale.", "ala"],
+        ["Remboursement des séances de psychothérapie pour les moins de 26 ans.", "lcpm"]
+      ],
+      education: [
+        ["Garantie d'autonomie au niveau du seuil de pauvreté (1 337 €) pour les jeunes détachés du foyer fiscal parental.", "lcpm"],
+        ["Repas à 1 € mieux financés, logements sociaux pour étudiants et jeunes travailleurs.", "lcpm"]
+      ],
+      securite: [
+        ["Brevet obligatoire de formation à la lutte contre les discriminations pour les policiers.", "lcpm"]
+      ],
+      immigration: [],
+      economie: [
+        ["SMIC porté immédiatement à 1 700 € nets ; point d'indice des fonctionnaires et APL revalorisés de 10 %.", "lcpm"],
+        ["ISF avec volet climatique, impôt sur le revenu à 14 tranches, suppression de la flat tax, taxe Zucman conservée.", "lcpm"],
+        ["Héritage maximal de 12 M€ ; écart de salaires limité de 1 à 20 dans les entreprises.", "lcpm"],
+        ["Gel de la part de la dette publique détenue par la BCE.", "lcpm"],
+        ["Blocage du prix de certains produits essentiels.", "em"]
+      ],
+      ecologie: [
+        ["Écologie en tête du programme : sortie progressive du nucléaire, baisse de 65 % des émissions d'ici 2033, 100 % d'énergies renouvelables au plus tard en 2060.", "lcpm"],
+        ["Conscription citoyenne écologique obligatoire pour les moins de 25 ans, rémunérée au SMIC ; interdiction des vols de nuit entre 23 h et 6 h.", "lcpm"]
+      ],
+      institutions: [
+        ["Sixième République par référendum, scrutin proportionnel, fin du 49.3, débat obligatoire sur les pétitions de plus de 500 000 signatures.", "lcpm"],
+        ["Désobéir à certaines règles de l'Union : moratoire sur la libre circulation des marchandises et des capitaux, sur la concurrence dans les services publics et sur les accords de libre-échange.", "lcpm"],
+        ["Retrait du commandement intégré de l'Otan, puis de l'organisation elle-même.", "lcpm"],
+        ["Indépendance de la Nouvelle-Calédonie au 1er janvier 2028, par référendum national.", "lcpm"]
+      ]
+    },
+    n: {
+      securite: "Peu de mesures de sécurité dans les extraits consultés.",
+      immigration: "Les sources consultées ne détaillent pas de mesure migratoire."
+    } },
+
+  { id: "philippe", name: "Édouard Philippe", party: "Horizons",
+    status: "Candidat annoncé dès septembre 2024. Il écarte l'idée d'une primaire à droite et au centre.",
+    t: {
+      retraites: [
+        ["Porter progressivement l'âge légal à 65 ans et la durée de cotisation à 45 ans, en moins de dix ans.", "rt,eu"],
+        ["Un tiers des salariés exemptés : départs entre 60 et 64 ans pour les carrières précoces et les métiers pénibles ; âges actuels maintenus pour handicap (55 ans), incapacité (60 ans) et invalidité (62 ans).", "eu,jdn"],
+        ["Introduire une part de capitalisation.", "ala,jdn"]
+      ],
+      sante: [
+        ["Concentrer la moitié de l'effort budgétaire sur les dépenses sociales.", "eu"]
+      ],
+      education: [
+        ["Revaloriser le métier d'enseignant, revoir recrutement et formation, journées plus courtes, plus de sport et de culture, vacances d'été raccourcies.", "ala"],
+        ["Juge fondées certaines critiques de Parcoursup, qu'il décrit comme stressant.", "eu"]
+      ],
+      securite: [],
+      immigration: [
+        ["Diviser par deux l'immigration légale, sous 200 000 titres de séjour par an.", "eu"],
+        ["Liste européenne commune de pays sûrs dont les ressortissants ne pourraient plus demander l'asile dans l'Union.", "eu"]
+      ],
+      economie: [
+        ["Réduire les dépenses publiques : un fonctionnaire sur trois partant à la retraite non remplacé (environ 250 000 postes sur cinq ans).", "eu"],
+        ["Durée maximale d'indemnisation du chômage ramenée de 18 à 12 mois pour les moins de 50 ans.", "eu"],
+        ["Exonération de cotisations pour deux heures supplémentaires par semaine (environ 1 000 € par an au niveau du SMIC).", "eu"],
+        ["Allocation familiale unique de 350 € par mois dès le premier enfant, dégressive selon l'impôt sur le revenu ; réduction d'impôt d'environ 3 000 € pour les familles qui travaillent.", "eu"],
+        ["Une vingtaine d'ordonnances lors d'une session extraordinaire du Parlement en juillet 2027.", "eu"]
+      ],
+      ecologie: [
+        ["Fonds unique d'adaptation au changement climatique doté de 2 Md€ par an.", "eu"]
+      ],
+      institutions: [
+        ["Vise un rassemblement de la droite et du centre.", "eu"],
+        ["Soutien à l'Ukraine ; désaccord majeur avec la politique du gouvernement israélien.", "eu"]
+      ]
+    },
+    n: {
+      sante: "Pas de volet santé détaillé dans les sources consultées.",
+      securite: "Pas de mesure précise sur la sécurité ou la justice dans les sources consultées."
+    } },
+
+  { id: "retailleau", name: "Bruno Retailleau", party: "Les Républicains",
+    status: "Désigné candidat par les adhérents LR le 19 avril 2026 (73,8 %). Xavier Bertrand, également LR, s'est déclaré en août et refuse une primaire.",
+    t: {
+      retraites: [
+        ["Âge minimal de départ à 63 ans (décote de 7 % par an), taux plein à 65 ans au lieu de 67 ; taux plein dès 63 ans pour les carrières longues.", "lcpr,ala"],
+        ["Capitalisation « pour les jeunes » : environ 25 à 30 % de la retraite des nouveaux entrants sur le marché du travail, financée par une cotisation de 1 % du salaire brut.", "lcpr,car"]
+      ],
+      sante: [
+        ["Réformer la gouvernance hospitalière en redonnant du pouvoir aux soignants.", "mvRE"],
+        ["Incitations à l'installation dans les déserts médicaux ; lutte contre la fraude sociale.", "cpRE"]
+      ],
+      education: [],
+      securite: [
+        ["Rétablir les peines planchers, construire des places de prison supplémentaires, exécuter systématiquement les obligations de quitter le territoire.", "cpRE"]
+      ],
+      immigration: [
+        ["Référendum sur l'immigration, ce qui demanderait d'étendre le champ de l'article 11 de la Constitution.", "ora,pc"],
+        ["Supprimer l'AME ou la limiter aux urgences ; délai de carence de cinq ans avant les prestations sociales pour un étranger.", "ora"],
+        ["Quotas migratoires et baisse des visas étudiants.", "ora"]
+      ],
+      economie: [
+        ["Réduire la dépense publique et rompre avec le modèle social-étatiste, en s'inspirant du projet de François Fillon de 2016.", "e1"],
+        ["Exonérer de cotisations retraite et chômage les salariés ayant validé tous leurs trimestres avant l'âge légal (environ 300 € nets par mois au salaire médian).", "vtRE"]
+      ],
+      ecologie: [],
+      institutions: [
+        ["Modifier l'article 55 de la Constitution pour que le Parlement puisse déroger à certaines normes supranationales (immigration, justice pénale, sécurité).", "pc"],
+        ["Une Union européenne fondée sur la souveraineté des États et la subsidiarité.", "bp"]
+      ]
+    },
+    n: {
+      education: "Pas de position précise sur l'école dans les sources consultées.",
+      ecologie: "Pas de position précise sur l'écologie ou l'énergie dans les sources consultées."
+    } },
+
+  { id: "roussel", name: "Fabien Roussel", party: "Parti communiste français",
+    status: "Candidature validée par les adhérents du PCF le 6 septembre 2026.",
+    t: {
+      retraites: [
+        ["Pas de projet détaillé pour 2027. Son programme de 2022 prévoyait la retraite à 60 ans à taux plein, une pension à 75 % du revenu net et un minimum de 1 200 € net.", "cap,stRO,frRO"]
+      ],
+      sante: [
+        ["Recruter 100 000 agents dans les hôpitaux publics et rembourser à 100 % les soins prescrits (programme de 2022).", "qvRO"]
+      ],
+      education: [
+        ["90 000 recrutements dans l'Éducation nationale (programme de 2022).", "qvRO"]
+      ],
+      securite: [
+        ["Police nationale de proximité avec 30 000 recrutements ; application ferme de la laïcité.", "stRO"]
+      ],
+      immigration: [],
+      economie: [
+        ["SMIC porté à 2 200 € bruts, avec indexation des salaires (BFMTV, 7 novembre 2026, relayé par un blog) ; des comparateurs indiquent 1 700 € nets et une hausse de 5 % de tous les salaires. Le programme de 2022 prévoyait 1 500 € nets.", "slr,qvRO,frRO"],
+        ["Revalorisation de 30 % du point d'indice de la fonction publique.", "poRO"],
+        ["Fonds public de 500 Md€ sur cinq ans, ISF renforcé, taxation des superprofits, semaine de 32 heures.", "stRO,frRO"]
+      ],
+      ecologie: [
+        ["Relance du nucléaire public et prix de l'énergie encadrés.", "stRO"]
+      ],
+      institutions: [
+        ["Rompre avec les traités européens actuels pour refonder l'Union sur de nouvelles bases ; Sixième République.", "stRO,frRO2"]
+      ]
+    },
+    n: {
+      sante: "Mesures reprises du programme de 2022 ; le programme 2027 n'est pas arrêté.",
+      education: "Mesure reprise du programme de 2022 ; le programme 2027 n'est pas arrêté.",
+      immigration: "Pas de position précise sur l'immigration dans les sources consultées."
+    } },
+
+  { id: "ruffin", name: "François Ruffin", party: "Debout !",
+    status: "Campagne lancée le 25 avril 2026 à Lyon, indépendamment de La France insoumise.",
+    sources: ["orl"],
+    t: {
+      retraites: [
+        ["Départ anticipé à la retraite pour les métiers pénibles (statut de « travailleurs essentiels »).", "orl"],
+        ["Abroger la réforme des 64 ans.", "cp2RU"]
+      ],
+      sante: [],
+      education: [],
+      securite: [],
+      immigration: [],
+      economie: [
+        ["SMIC porté à 1 700 € nets, salaires bas indexés sur l'inflation, prime obligatoire de 1 000 € pour les salariés modestes.", "orl,qpRU"],
+        ["Taxation accrue des groupes les plus fortunés et états généraux de la fiscalité et de la protection sociale.", "orl"],
+        ["Droits de douane et quotas sur 100 produits jugés stratégiques ; désobéir aux traités européens qui l'empêcheraient.", "qpRU"],
+        ["Taxe de 2 % sur les milliardaires et tranche haute d'impôt à 94 %.", "qpRU"],
+        ["Logement : 200 000 logements à loyer réglementé par an, 400 000 logements abordables au total.", "mon"]
+      ],
+      ecologie: [
+        ["Sortie progressive du nucléaire et énergies renouvelables citoyennes.", "mvRU"],
+        ["Isolation gratuite des 8 millions de passoires thermiques, 10 à 20 Md€ par an.", "prRU"]
+      ],
+      institutions: [
+        ["Référendum d'initiative citoyenne, Sixième République, proportionnelle, fin du 49.3.", "prRU"],
+        ["Fin de l'immunité pénale du président ; interdiction du lobbying pendant dix ans après un passage au gouvernement.", "qpRU"]
+      ]
+    },
+    n: {
+      sante: "Pas de position précise sur la santé dans les sources consultées.",
+      education: "Les comparateurs ne recensent que deux mesures générales sur l'école.",
+      securite: "Pas de position précise sur la sécurité dans les sources consultées.",
+      immigration: "Pas de position précise sur l'immigration dans les sources consultées."
+    } },
+
+  { id: "tondelier", name: "Marine Tondelier", party: "Les Écologistes",
+    status: "Désignée candidate en décembre 2025 (86 %). Programme présenté le 13 juillet 2026 après dix mois de consultations et près de 50 000 contributions. Les Écologistes n'étaient pas dans la primaire de la gauche sociale-démocrate.",
+    t: {
+      retraites: [
+        ["Abroger la réforme de 2023, revenir à 62 ans avec un objectif de 60 ans à terme.", "cap,fvTO"]
+      ],
+      sante: [
+        ["Créer 2 000 centres de santé d'ici 2030, notamment dans les zones rurales et les quartiers prioritaires.", "voTO"],
+        ["Interdire les PFAS et les perturbateurs endocriniens.", "voTO"]
+      ],
+      education: [],
+      securite: [
+        ["Limiter les contrôles d'identité aux situations d'enquête ou d'ordre public pour mettre fin au contrôle au faciès.", "voTO"],
+        ["Supprimer les LBD et démanteler la Brav-M.", "plTO"]
+      ],
+      immigration: [],
+      economie: [
+        ["« ISF climatique », TVA verte, fiscalité des transports renchérissant l'avion et favorisant le train.", "ent"],
+        ["Taxe Zucman de 2 % sur les patrimoines supérieurs à 100 M€.", "fvTO"],
+        ["SMIC porté à 1 690 €, relèvement des minima sociaux, semaine de 32 heures pour les métiers pénibles.", "ref,fvTO"]
+      ],
+      ecologie: [
+        ["Sortie totale du nucléaire, avec fermeture progressive des réacteurs sur une vingtaine d'années, et cap sur 100 % de renouvelables ; neutralité carbone visée pour 2040.", "ref,fvTO,plTO"],
+        ["Plan d'investissement de l'ordre de 100 Md€ par an pour la transition.", "cpTO"]
+      ],
+      institutions: [
+        ["Créer une « Première République écologique et citoyenne » : État de droit défendu, démocratie plus participative.", "ent"],
+        ["Préserver le Pacte vert européen et taxer le carbone importé aux frontières.", "cpTO"],
+        ["Reconnaître un État palestinien et boycotter les produits israéliens ; coopération européenne renforcée sur la fiscalité et la sécurité.", "ref"]
+      ]
+    },
+    n: {
+      education: "Le programme compte des mesures sur l'éducation, mais aucune n'apparaît en détail dans les sources consultées.",
+      immigration: "Le programme compte un volet immigration, mais il n'apparaît pas en détail dans les sources consultées."
+    } },
+
+  { id: "zemmour", name: "Éric Zemmour", party: "Reconquête",
+    status: "Candidature confirmée sur BFMTV le 17 septembre 2026 ; la déclaration formelle est attendue à l'automne.",
+    t: {
+      retraites: [
+        ["Pas de projet détaillé pour 2027. Son programme de 2022 prévoyait un report progressif de l'âge légal à 64 ans d'ici 2030, une annuité de plus, le maintien des départs anticipés et un bonus-malus sur l'emploi des seniors.", "cap,mvZE,isZE"]
+      ],
+      sante: [
+        ["Supprimer l'AME hors urgences.", "pkZE"]
+      ],
+      education: [],
+      securite: [
+        ["Peines planchers et perpétuité réelle (programme de 2022) ; expulsions et déchéance de nationalité.", "isZE,mvZE"]
+      ],
+      immigration: [
+        ["Ministère de la Remigration (terme revendiqué par le candidat), chargé d'organiser le départ d'étrangers déjà présents : détenus étrangers, personnes en situation irrégulière, bénéficiaires exclusifs d'aides sociales.", "ps"],
+        ["Expulsion des étrangers, même en situation régulière, après un an de chômage.", "ps"],
+        ["Suppression du regroupement familial et du droit du sol.", "stZE"]
+      ],
+      economie: [
+        ["Plan de 140 Md€ d'économies ; baisse d'un tiers des accises sur les carburants (objectif de 1,80 € le litre).", "pkZE"],
+        ["30 Md€ de baisse des impôts de production, refus de l'ISF, exonération de droits de succession pour 95 % des familles.", "frZE,stZE"]
+      ],
+      ecologie: [],
+      institutions: [
+        ["Proportionnelle intégrale et référendums, avec un exécutif présidentiel maintenu fort.", "frZE"],
+        ["Interdiction du voile et de la kippa dans l'espace public.", "pkZE"]
+      ]
+    },
+    n: {
+      education: "Pas de position précise sur l'école dans les sources consultées.",
+      ecologie: "Pas de position précise sur l'écologie ou l'énergie dans les sources consultées."
+    } }
+];
+
+const state = { view: "home", theme: "retraites", cand: "attal", hidden: new Set(), filterOpen: false, sub: "choix", ans: {} };
+let lastFocus = null;
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+
+function srcChips(ids) {
+  return ids.split(",").map((id) => {
+    const s = S[id.trim()];
+    if (!s) return "";
+    const title = s[2] === "c" ? "Comparateur en ligne, à recouper avec le site du candidat" : "Source presse ou officielle";
+    return `<a class="src ${s[2]}" href="${esc(s[1])}" target="_blank" rel="noopener" title="${title}">${esc(s[0])}</a>`;
+  }).join(" ");
+}
+
+function facts(c, theme) {
+  const items = c.t[theme.id] || [];
+  const note = c.n && c.n[theme.id];
+  const noteSrc = c.nsrc && c.nsrc[theme.id];
+  let html = "";
+  if (items.length) {
+    html += `<ul class="facts">${items.map(([t, s]) => `<li>${esc(t)} ${srcChips(s)}</li>`).join("")}</ul>`;
+  } else {
+    html += `<p class="empty">Pas de position précise trouvée dans les sources consultées.</p>`;
+  }
+  if (note) html += `<p class="note">${esc(note)} ${noteSrc ? srcChips(noteSrc) : ""}</p>`;
+  return html;
+}
+
+const PC = {
+  attal: ["Renaissance", "#B45309"], glucksmann: ["Place publique", "#BE185D"], lepen: ["RN", "#1D3A6B"],
+  lisnard: ["Nouvelle Énergie", "#0F766E"], melenchon: ["LFI", "#C2371F"], philippe: ["Horizons", "#0E7490"],
+  retailleau: ["LR", "#2F4FAF"], roussel: ["PCF", "#8F1D26"], ruffin: ["Debout !", "#7C3AED"],
+  tondelier: ["Les Écologistes", "#2F7D32"], zemmour: ["Reconquête", "#57534E"]
+};
+const col = (c) => (PC[c.id] || ["", "#5A3E9B"])[1];
+const pshort = (c) => (PC[c.id] || [c.party])[0];
+const ini = (c) => { const w = c.name.split(" "); return (w[0][0] + (c.id === "lepen" ? "L" : w[w.length - 1][0])).toUpperCase(); };
+/* Photos : une image par candidat, au format data:image/jpeg;base64,... (carrée, 160 px). Sans photo, les initiales s'affichent. */
+const PH = {};
+const av = (c, s) => `<span class="av" aria-hidden="true" style="--pc:${col(c)};--s:${s || 40}px">${PH[c.id] ? `<img src="${PH[c.id]}" alt="">` : esc(ini(c))}</span>`;
+const dot = (c) => `<span class="av dot" aria-hidden="true" style="--pc:${col(c)}"></span>`;
+const pill = (c) => `<span class="pp" style="--pc:${col(c)}"><i></i>${esc(pshort(c))}</span>`;
+const IC = {
+  retraites: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  sante: '<path d="M12 5v14M5 12h14"/>',
+  education: '<path d="M4 5.5c0-.5 1-1 3-1 2 0 4 .5 5 1.5 1-1 3-1.5 5-1.5 2 0 3 .5 3 1V19c0-.5-1-1-3-1-2 0-4 .5-5 1.5-1-1-3-1.5-5-1.5-2 0-3 .5-3 1z"/><path d="M12 6v13.5"/>',
+  securite: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',
+  immigration: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  economie: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  ecologie: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+  institutions: '<path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>'
+};
+const ico = (id) => `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[id] || ""}</svg></span>`;
+const TS = { retraites: "Retraites", sante: "Santé", education: "Éducation", securite: "Sécurité", immigration: "Immigration", economie: "Économie", ecologie: "Écologie", institutions: "Institutions" };
+const sn = (c) => (c.id === "lepen" ? "Le Pen" : c.name.split(" ").slice(-1)[0]);
+function jumpRow(label, items) {
+  return `<div class="jump" role="group" aria-label="${esc(label)}"><span>Aller à</span>${items.map(([id, txt, full]) => `<button class="chip sm" type="button" data-jump="${id}" aria-label="${esc(full || txt)}">${esc(txt)}</button>`).join("")}</div>`;
+}
+function pnRow(list, cur, prefix, label, full) {
+  const i = list.findIndex((x) => x.id === cur);
+  const pv = list[i - 1], nx = list[i + 1];
+  const b = (x, dir) => `<button class="chip" data-go="${prefix}-${x.id}" data-key="pn-${dir}">${dir === "prev" ? "← " : ""}${esc(label(x))}${dir === "next" ? " →" : ""}</button>`;
+  return `<nav class="pn" aria-label="${esc(full)}">${pv ? b(pv, "prev") : "<span></span>"}${nx ? b(nx, "next") : ""}</nav>`;
+}
+
+function themeView() {
+  const th = THEMES.find((t) => t.id === state.theme);
+  const shown = C.filter((c) => !state.hidden.has(c.id));
+  return `
+    <div class="head">
+      <h2 class="hh">${ico(th.id)}${esc(th.name)}</h2>
+      <p>${esc(th.ctx)}</p>
+      <p class="ask"><b>À vérifier dans chaque programme</b>${esc(th.ask)}</p>
+    </div>
+    ${shown.length > 1 ? jumpRow("Aller à un candidat", shown.map((c) => ["cd-" + c.id, sn(c), c.name])) : ""}
+    <details class="filter" id="filter" ${state.filterOpen ? "open" : ""}>
+      <summary>Candidats affichés (${shown.length} sur ${C.length})</summary>
+      <div class="filter-grid">
+        ${C.map((c) => `<label for="f-${c.id}"><input type="checkbox" id="f-${c.id}" data-filter="${c.id}" ${state.hidden.has(c.id) ? "" : "checked"}> ${esc(c.name)}</label>`).join("")}
+        <button class="btn" id="show-all" type="button">Tout afficher</button>
+      </div>
+    </details>
+    <div class="grid">
+      ${shown.map((c) => `
+        <article class="card" id="cd-${c.id}" tabindex="-1">
+          <header class="chead" style="--pc:${col(c)}">${av(c)}<div class="who"><h3>${esc(c.name)}</h3>${pill(c)}</div></header>
+          ${facts(c, th)}
+          <button class="btn more" data-go="c-${c.id}" data-key="more-${c.id}">Voir la fiche complète</button>
+        </article>`).join("")}
+    </div>
+    ${pnRow(THEMES, th.id, "t", (x) => TS[x.id], "Thème précédent ou suivant")}`;
+}
+
+function solid(c) {
+  const f = Object.values(c.t).flat();
+  const n = f.filter((x) => x[1].split(",").some((i) => S[i.trim()] && S[i.trim()][2] === "p")).length;
+  return { n, m: f.length };
+}
+
+function candView() {
+  const c = C.find((x) => x.id === state.cand);
+  const sd = solid(c);
+  return `
+    <div class="profile cand-hero" style="--pc:${col(c)}">
+      <div class="row">${av(c, 68)}<div class="who"><h2>${esc(c.name)}</h2>${pill(c)}${c.party !== pshort(c) ? `<span class="party">${esc(c.party)}</span>` : ""}</div></div>
+      <p>${esc(c.status)} ${c.sources ? srcChips(c.sources.join(",")) : ""}</p>
+      <p class="note">Solidité : ${sd.n} fait${sd.n > 1 ? "s" : ""} sur ${sd.m} appuyé${sd.n > 1 ? "s" : ""} par au moins une source de presse ; les autres ne reposent que sur des comparateurs. Données recoupées le 8 novembre 2026.</p>
+    </div>
+    ${jumpRow("Aller à un thème", THEMES.map((th) => ["sec-" + th.id, TS[th.id], th.name]))}
+    <div class="sections">
+      ${THEMES.map((th) => `
+        <section class="card" id="sec-${th.id}" tabindex="-1" aria-labelledby="s-${th.id}">
+          <h3 id="s-${th.id}" class="hh">${ico(th.id)}${esc(th.name)}</h3>
+          ${facts(c, th)}
+          <button class="btn more" data-go="t-${th.id}" data-key="th-${th.id}">Comparer avec les autres candidats</button>
+        </section>`).join("")}
+    </div>
+    ${pnRow(C, c.id, "c", sn, "Candidat précédent ou suivant")}`;
+}
+
+/* ---- Baromètre ----
+   Chaque entrée est une mesure comparable, avec la position documentée de chaque candidat.
+   [1, sources, note] = porte la mesure · [-1, sources, note] = rejette cette mesure ou défend explicitement autre chose.
+   Candidat absent = pas de position comparable documentée (ce n'est pas un désaccord). */
+const P = [];
+function prop(id, theme, text, st) { P.push({ id, theme, text, st }); }
+
+prop("ret-62", "retraites", "Ramener l'âge légal de départ à la retraite à 62 ans ou moins (abroger la réforme de 2023)", {
+  glucksmann: [1, "ala,cap,wgl", "Abroger la réforme de 2023 ; pas de nouvel âge unique annoncé"],
+  lepen: [1, "ala,rep", "62 ans, 60 ans pour certaines carrières longues"],
+  melenchon: [1, "lcpm", "62 ans puis 60 ans"],
+  roussel: [1, "cap,stRO,frRO", "60 ans dans son programme de 2022 ; pas de projet détaillé pour 2027"],
+  ruffin: [1, "cp2RU", "Abroger la réforme des 64 ans"],
+  tondelier: [1, "fvTO", "62 ans, objectif de 60 ans"],
+  philippe: [-1, "rt,eu", "65 ans et 45 annuités"],
+  lisnard: [-1, "ei,voLIe", "Âge légal de 65 ans"],
+  retailleau: [-1, "lcpr,ala", "Âge minimal de 63 ans, taux plein à 65 ans"]
+});
+prop("ret-capi", "retraites", "Introduire une part de retraite par capitalisation", {
+  attal: [1, "cap,sa,ala"],
+  philippe: [1, "ala,jdn"],
+  retailleau: [1, "lcpr,ala"],
+  lepen: [1, "mvLP", "Part volontaire envisagée"],
+  lisnard: [1, "ei,voLIe", "Composante obligatoire"],
+  melenchon: [-1, "lcpm", "Supprimer les avantages fiscaux de la capitalisation"],
+  glucksmann: [-1, "wgl", "Sans capitalisation (débat de primaire)"]
+});
+
+prop("san-100", "sante", "Rembourser à 100 % les soins prescrits (« 100 % Sécu »)", {
+  melenchon: [1, "ala"],
+  roussel: [1, "qvRO", "Programme de 2022"],
+  attal: [-1, "frAT", "Refuse la « Grande Sécu »"]
+});
+prop("san-hop", "sante", "Recruter massivement du personnel dans les hôpitaux publics", {
+  roussel: [1, "qvRO", "100 000 agents (programme de 2022)"],
+  attal: [-1, "frAT", "Investissement ciblé, sans embauches massives"]
+});
+prop("san-cs", "sante", "Développer les centres de santé et les structures de soins regroupées", {
+  tondelier: [1, "voTO", "2 000 centres de santé d'ici 2030"],
+  glucksmann: [1, "ala", "Structures de soins regroupées"],
+  lisnard: [1, "voLIh", "Maisons de santé pluridisciplinaires par canton"]
+});
+prop("san-ars", "sante", "Supprimer les agences régionales de santé (ARS)", {
+  lepen: [1, "ala"],
+  lisnard: [1, "voLIh", "Moyens confiés aux préfets"]
+});
+
+prop("edu-sal", "education", "Revaloriser nettement le métier et le salaire des enseignants", {
+  glucksmann: [1, "lcpg"],
+  philippe: [1, "ala", "Revaloriser le métier"],
+  lisnard: [1, "voLId", "+ 20 % en cinq ans, sous conditions"]
+});
+prop("edu-rec", "education", "Recruter des enseignants et des personnels supplémentaires", {
+  roussel: [1, "qvRO", "90 000 recrutements (programme de 2022)"],
+  glucksmann: [1, "lcpg", "Plus de personnels face aux élèves"]
+});
+prop("edu-rs", "education", "Interdire les réseaux sociaux avant 15 ans", {
+  attal: [1, "h27,frAT"]
+});
+prop("jeu-civ", "education", "Instaurer un service civique ou une conscription citoyenne obligatoire pour les jeunes", {
+  glucksmann: [1, "lcpg", "Service civique de dix mois"],
+  melenchon: [1, "lcpm", "Conscription citoyenne écologique pour les moins de 25 ans"]
+});
+
+prop("sec-pp", "securite", "Rétablir les peines planchers", {
+  retailleau: [1, "cpRE"],
+  zemmour: [1, "isZE,mvZE", "Programme de 2022"],
+  lisnard: [1, "voLIs"]
+});
+prop("sec-min", "securite", "Supprimer l'excuse de minorité pour les mineurs récidivistes", {
+  attal: [1, "frAT"],
+  lisnard: [1, "voLIs", "Majorité pénale à 16 ans, excuse de minorité inversée dès 13 ans"]
+});
+prop("sec-prox", "securite", "Rétablir une police de proximité", {
+  roussel: [1, "stRO", "30 000 recrutements"],
+  glucksmann: [1, "pol,wgl"]
+});
+prop("sec-mo", "securite", "Réformer le maintien de l'ordre et encadrer les contrôles d'identité", {
+  tondelier: [1, "voTO,plTO", "Contrôles d'identité limités, suppression du LBD"],
+  glucksmann: [1, "pol,wgl", "Réformer le maintien de l'ordre"]
+});
+
+prop("imm-pn", "immigration", "Inscrire la préférence nationale dans la Constitution", {
+  lepen: [1, "rep"],
+  attal: [-1, "frAT", "Refuse la préférence nationale"]
+});
+prop("imm-ds", "immigration", "Supprimer le droit du sol ou mettre fin à son application automatique", {
+  lepen: [1, "voLPi", "Suppression"],
+  zemmour: [1, "stZE", "Suppression"],
+  lisnard: [1, "voLIi", "Fin de l'automaticité"]
+});
+prop("imm-rf", "immigration", "Supprimer ou restreindre fortement le regroupement familial", {
+  lepen: [1, "voLPi", "Y mettre fin"],
+  zemmour: [1, "stZE", "Suppression"],
+  attal: [1, "h27", "Restriction"],
+  lisnard: [1, "voLIi", "Conditionné aux ressources et à des tests d'intégration"]
+});
+prop("imm-ref", "immigration", "Organiser un référendum sur l'immigration", {
+  retailleau: [1, "ora,pc"],
+  lepen: [1, "rep", "Référendum sur la question migratoire prévu en 2027"]
+});
+prop("imm-quota", "immigration", "Plafonner ou réduire l'immigration légale (quotas, plafond de titres de séjour)", {
+  philippe: [1, "eu", "Moins de 200 000 titres de séjour par an"],
+  retailleau: [1, "ora", "Quotas migratoires"],
+  attal: [1, "h27", "Quotas par secteur votés au Parlement"],
+  lepen: [1, "rep", "Réduire l'immigration légale"],
+  lisnard: [1, "voLIi,ei", "Titres de séjour divisés par huit, quotas pour les travailleurs qualifiés"]
+});
+prop("imm-ame", "immigration", "Supprimer l'aide médicale d'État (AME) ou la limiter aux urgences", {
+  lepen: [1, "mvLP"],
+  retailleau: [1, "ora"],
+  zemmour: [1, "pkZE", "Hors urgences"],
+  lisnard: [1, "voLIi", "Remplacée par une aide d'urgence"]
+});
+prop("imm-reg", "immigration", "Régulariser des travailleurs sans-papiers", {
+  glucksmann: [1, "wgl"],
+  attal: [1, "frAT", "Régularisations professionnelles ciblées"],
+  lisnard: [-1, "voLIi", "Plus aucune régularisation après une entrée illégale"]
+});
+prop("imm-exp", "immigration", "Expulser systématiquement les étrangers délinquants ou sous obligation de quitter le territoire", {
+  lepen: [1, "voLP"],
+  retailleau: [1, "cpRE", "Exécuter systématiquement les OQTF"],
+  zemmour: [1, "isZE,mvZE"],
+  lisnard: [1, "voLIi", "Étrangers condamnés pour faits graves et fichés S"]
+});
+prop("imm-remi", "immigration", "Organiser le départ d'étrangers déjà présents en France (« ministère de la Remigration »)", {
+  zemmour: [1, "ps", "Terme revendiqué par le candidat"]
+});
+
+prop("eco-smic", "economie", "Augmenter fortement le SMIC", {
+  melenchon: [1, "lcpm", "1 700 € nets"],
+  roussel: [1, "slr,qvRO,frRO", "2 200 € bruts (7 nov. 2026)"],
+  ruffin: [1, "orl,qpRU", "1 700 € nets"],
+  tondelier: [1, "ref,fvTO", "1 690 €"],
+  attal: [-1, "frAT", "Pas de hausse du SMIC"]
+});
+prop("eco-fort", "economie", "Taxer davantage les très hauts patrimoines (taxe Zucman, ISF renforcé…)", {
+  melenchon: [1, "lcpm", "Taxe Zucman conservée, ISF avec volet climatique"],
+  tondelier: [1, "fvTO", "Taxe de 2 % au-delà de 100 M€"],
+  ruffin: [1, "qpRU", "Taxe de 2 % sur les milliardaires"],
+  roussel: [1, "stRO,frRO", "ISF renforcé"],
+  zemmour: [-1, "stZE", "Refuse l'ISF"]
+});
+prop("eco-dep", "economie", "Réduire fortement la dépense publique", {
+  lepen: [1, "rep", "140 Md€ d'économies"],
+  zemmour: [1, "pkZE", "140 Md€ d'économies"],
+  philippe: [1, "eu"],
+  retailleau: [1, "e1"],
+  attal: [1, "sa", "150 Md€ d'économies sur le mandat"],
+  lisnard: [1, "ei", "80 Md€ la première année, 200 Md€ d'ici la fin du mandat"]
+});
+prop("eco-chom", "economie", "Durcir les règles de l'assurance chômage (durée, conditions)", {
+  philippe: [1, "eu", "Durée maximale ramenée de 18 à 12 mois pour les moins de 50 ans"],
+  attal: [1, "h27"]
+});
+prop("eco-imp", "economie", "Baisser les impôts (ménages, familles ou entreprises)", {
+  attal: [1, "h27", "Classes moyennes"],
+  philippe: [1, "eu", "Réduction d'impôt pour les familles qui travaillent"],
+  lepen: [1, "rep"],
+  zemmour: [1, "frZE,stZE", "Impôts de production, successions"],
+  lisnard: [1, "voLIe", "Suppression de la C3S et de la CVAE (impôts de production)"]
+});
+prop("eco-32", "economie", "Réduire la durée du travail (semaine de 32 heures)", {
+  roussel: [1, "stRO,frRO"],
+  tondelier: [1, "fvTO", "Pour les métiers pénibles"]
+});
+prop("eco-prix", "economie", "Bloquer ou encadrer le prix de produits essentiels", {
+  melenchon: [1, "em"],
+  roussel: [1, "stRO", "Prix de l'énergie encadrés"]
+});
+
+prop("eg-nuc", "ecologie", "Sortir progressivement du nucléaire", {
+  melenchon: [1, "lcpm"],
+  tondelier: [1, "fvTO,plTO"],
+  ruffin: [1, "mvRU"],
+  glucksmann: [-1, "pol", "Conforter le nucléaire, construire de nouveaux réacteurs"],
+  lepen: [-1, "rep", "Plus de nucléaire"],
+  roussel: [-1, "stRO", "Relance du nucléaire public"],
+  lisnard: [-1, "voLI", "Réacteurs prolongés jusqu'à 60 ans, EPR et mini-réacteurs"]
+});
+prop("eg-enr", "ecologie", "Développer massivement les énergies renouvelables", {
+  melenchon: [1, "lcpm", "100 % d'énergies renouvelables au plus tard en 2060"],
+  tondelier: [1, "fvTO"],
+  ruffin: [1, "mvRU", "Énergies renouvelables citoyennes"],
+  lepen: [-1, "rep", "Moratoire sur les énergies renouvelables"]
+});
+prop("eg-plan", "ecologie", "Financer un grand plan public de transition et de rénovation (dizaines de Md€ par an)", {
+  tondelier: [1, "cpTO", "Environ 100 Md€ par an"],
+  ruffin: [1, "prRU", "Isolation gratuite des passoires thermiques, 10 à 20 Md€ par an"]
+});
+
+prop("ins-6r", "institutions", "Passer à une VIe République", {
+  melenchon: [1, "lcpm"],
+  roussel: [1, "stRO,frRO2"],
+  ruffin: [1, "prRU"],
+  attal: [-1, "frAT", "Moderniser la Ve République"]
+});
+prop("ins-prop", "institutions", "Introduire une part de proportionnelle aux élections législatives", {
+  attal: [1, "frAT", "Une dose de proportionnelle"],
+  melenchon: [1, "lcpm"],
+  ruffin: [1, "prRU"],
+  zemmour: [1, "frZE", "Proportionnelle intégrale"]
+});
+prop("ins-ric", "institutions", "Instaurer un référendum d'initiative citoyenne", {
+  lepen: [1, "sp", "RIC renforcé"],
+  ruffin: [1, "prRU"]
+});
+prop("ins-49", "institutions", "Supprimer le 49.3", {
+  melenchon: [1, "lcpm"],
+  ruffin: [1, "prRU"]
+});
+prop("ins-ue", "institutions", "Ne pas appliquer certaines règles ou certains traités européens", {
+  melenchon: [1, "lcpm", "Moratoires sur plusieurs règles de l'Union"],
+  ruffin: [1, "qpRU"],
+  roussel: [1, "stRO,frRO2", "Rompre avec les traités actuels"],
+  retailleau: [1, "pc", "Déroger à certaines normes (immigration, justice, sécurité)"]
+});
+prop("ins-int", "institutions", "Approfondir l'intégration européenne (emprunt commun, fin du droit de veto)", {
+  glucksmann: [1, "lcpg"],
+  lisnard: [-1, "ei", "S'oppose à toute centralisation politique supplémentaire"]
+});
+prop("ins-voile", "institutions", "Interdire le port du voile (pour les mineures, à l'université ou dans l'espace public)", {
+  attal: [1, "h27", "Pour les moins de 15 ans"],
+  zemmour: [1, "pkZE", "Dans l'espace public"],
+  lisnard: [1, "voLIs", "À l'université"]
+});
+
+const KEY = "prog2027-reponses";
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state.ans)); } catch (e) {} }
+function load() {
+  try {
+    const o = JSON.parse(localStorage.getItem(KEY) || "{}");
+    P.forEach((p) => { if (o[p.id] === 1 || o[p.id] === -1) state.ans[p.id] = o[p.id]; });
+  } catch (e) {}
+}
+
+const answered = () => P.filter((p) => state.ans[p.id]);
+const pl = (n, w) => n + " " + w + (n > 1 ? "s" : "");
+const countText = (n) => (n === 0 ? "Aucune réponse pour l'instant" : pl(n, "réponse") + " sur " + P.length);
+
+function resLabel() {
+  const n = answered().length;
+  return "2 · Mon résultat" + (n ? " (" + n + ")" : "");
+}
+function baroNav() {
+  return `<button class="chip" data-sub="choix" data-key="sub-choix" aria-pressed="${state.sub === "choix"}">1 · Mes choix</button>
+    <button class="chip" data-sub="res" data-key="sub-res" aria-pressed="${state.sub === "res"}">${resLabel()}</button>`;
+}
+
+/* Éclaircissements : situation actuelle, effet de la mesure, voie de décision. Chaque entrée = [texte, sources]. */
+const EX = {
+  "ret-62": {
+    now: [
+      ["Âge légal actuel selon l'année de naissance : voir le tableau ci-dessous.", "sps"],
+      ["La réforme de 2023 est suspendue, pas abrogée : la hausse de l'âge légal (de 62 à 64 ans) et de la durée d'assurance est gelée pour les départs entre le 1er septembre 2026 et le 1er janvier 2028. La suite n'est pas décidée.", "rin"],
+      ["Un départ avant l'âge légal reste possible pour carrière longue (début de travail avant 21 ans), handicap, incapacité permanente, inaptitude ou exposition à l'amiante.", "sps"]
+    ],
+    change: [
+      ["Revenir à 62 ans ou moins supprimerait la montée vers 64 ans : jusqu'à deux ans de moins que l'âge légal des générations nées à partir de 1969 (calcul indicatif d'après le tableau ci-dessus).", "sps"],
+      ["Le coût dépend du calendrier et des mesures d'accompagnement. Il n'est pas chiffré ici ; les chiffrages officiels viennent notamment du Conseil d'orientation des retraites et de la Cour des comptes.", ""]
+    ],
+    how: [
+      ["C'est la loi qui fixe l'âge légal ; la suspension actuelle relève elle aussi d'une loi de 2026.", "rin"]
+    ]
+  },
+  "eco-smic": {
+    now: [
+      ["Depuis le 1er janvier 2026 : 12,02 € brut de l'heure, 1 823,03 € brut par mois, 1 443,11 € net par mois, après une revalorisation de 1,18 %.", "dre"],
+      ["Le salaire est versé par l'employeur, pas par l'État. Environ 2,2 millions de salariés (12,4 %) étaient directement concernés par la revalorisation de novembre 2024, dont 59 % de femmes.", "gex25"],
+      ["L'État finance en revanche des allègements de cotisations patronales, calculés par rapport au SMIC : 75,4 Md€ en 2024, soit environ 2,5 % du PIB. Au niveau du SMIC, le coût employeur est inférieur d'environ 700 € par mois à ce qu'il serait sans allègements.", "gex25"]
+    ],
+    change: [
+      ["Montants évoqués dans le débat public : 1 700 € nets (environ 18 % de plus que le net actuel), 1 690 €, ou 2 200 € bruts (environ 21 % de plus que le brut actuel). Calculs indicatifs d'après les montants ci-dessus.", "dre"],
+      ["Qui paie d'abord : l'employeur. Au niveau du SMIC, les cotisations patronales sont déjà au minimum : le surcoût ne peut plus être compensé par une baisse de cotisations.", "gex24"],
+      ["Effet sur les finances publiques : la hausse du SMIC alourdit le coût des allègements, que financent les finances publiques.", "gex25"],
+      ["Effet sur les foyers : seul un quart d'une hausse brute de 10 % du SMIC augmente le revenu net d'un couple avec un seul salaire, car la prime d'activité baisse et l'impôt peut augmenter.", "gex24"],
+      ["Estimation de l'Institut Montaigne (scénario 2024 : SMIC à 1 600 € net, soit +14,4 %) : environ 19 Md€ par an pour les finances publiques (fourchette 17 à 21), et entre 230 000 et 380 000 emplois perdus (central : 300 000).", "imt"],
+      ["Même étude : gain de revenu disponible d'environ 9,9 Md€ pour les ménages à bas revenus, réduit si des emplois sont détruits.", "imt"],
+      ["Estimation de la Fondation Jean-Jaurès pour une hausse d'environ 14 % : environ 4 Md€ pour les finances publiques, soit 240 M€ par point de hausse du SMIC brut (d'après le groupe d'experts de 2017).", "jj"],
+      ["Les deux études ne reposent pas sur les mêmes hypothèses, d'où l'écart (19 Md€ contre 4 Md€). Elles portent sur un scénario de 2024, pas sur les montants des candidats de 2027.", ""],
+      ["Aucun chiffrage officiel du coût des montants évoqués en 2027 n'a été trouvé. Qui paie finalement (employeurs, contribuables via l'impôt ou le déficit, prix, autres salaires) n'est pas tranché par les sources officielles consultées, et la part par foyer imposable n'est pas chiffrée.", ""]
+    ],
+    how: [
+      ["Le SMIC est revalorisé automatiquement chaque 1er janvier (environ 1,4 % attendu pour 2026, dont 0,8 point d'inflation et 0,6 point de pouvoir d'achat). Un « coup de pouce » supplémentaire relève du gouvernement, qui s'appuie sur l'avis du groupe d'experts sur le SMIC.", "gex25"]
+    ]
+  },
+  "imm-ame": {
+    now: [
+      ["L'AME de droit commun couvrait 465 208 personnes fin 2024 ; dépense réelle de 1 387 M€ en 2024 (+68,5 % en dix ans).", "sen"],
+      ["Budget : 1 208 M€ inscrits pour 2025 ; dépense réelle estimée par le rapporteur pour 2026 : environ 1 376 M€.", "sen"],
+      ["Le dispositif des soins urgents est distinct : dépense réelle estimée à environ 129 M€ en 2025, pour une subvention de l'État de 70 M€.", "sen"],
+      ["Conditions actuelles : trois mois de séjour minimum et dépôt physique de la première demande (depuis 2020) ; neuf mois d'ancienneté pour les soins programmés non urgents (depuis 2021).", "psa"]
+    ],
+    change: [
+      ["Une « aide médicale d'urgence » limiterait le panier de soins (prévention, maladies graves et douleurs aiguës, grossesse, vaccinations obligatoires). Un amendement sénatorial de 2023 estimait l'économie à environ 410 M€ (350 M€ pour le panier réduit, 60 M€ pour un droit d'entrée).", "psa"],
+      ["Pour 2026, le rapporteur des finances du Sénat chiffrait de 138 à 275 M€ d'économie en excluant l'extrait d'acte de naissance comme justificatif d'identité, et proposait de minorer les dépenses de 200 M€.", "sen"],
+      ["Ces chiffres viennent du rapporteur des finances du Sénat. Ils n'évaluent pas les effets sanitaires ou administratifs d'un changement.", ""]
+    ],
+    how: [
+      ["L'AME est financée par la loi de finances ; les modifications ci-dessus ont été proposées par amendements au projet de loi de finances.", "sen,psa"]
+    ]
+  },
+  "imm-quota": {
+    now: [
+      ["En 2025, 384 230 premiers titres de séjour ont été délivrés (+11,2 %) : environ 118 000 pour des étudiants, 92 600 pour des motifs humanitaires (+65 %), 51 190 pour des motifs économiques (−13 %).", "psi"],
+      ["Autres chiffres 2025 : 151 665 demandes d'asile (−3,7 %), 28 610 régularisations (−10,1 %), 24 985 éloignements (+15,7 %).", "psi"]
+    ],
+    change: [
+      ["L'effet d'un plafond dépend de ce qu'il compte : les étudiants représentent à eux seuls environ 118 000 des 384 230 premiers titres.", "psi"],
+      ["Un plafond de 200 000 titres par an, évoqué dans le débat, serait environ 48 % sous le total de 2025 ; une division par huit le ramènerait à environ 48 000. Calculs indicatifs, si le périmètre était le même.", "psi"]
+    ]
+  },
+  "imm-ref": {
+    now: [
+      ["L'article 11 permet un référendum sur un projet de loi portant sur : l'organisation des pouvoirs publics ; les réformes de la politique économique, sociale ou environnementale et des services publics qui y concourent ; la ratification d'un traité.", "con"],
+      ["L'immigration n'y figure pas explicitement.", "con"]
+    ],
+    change: [
+      ["Les partisans de ce référendum prévoient d'élargir le champ de l'article 11, ce qui suppose de réviser la Constitution.", "con,pc"]
+    ],
+    how: [
+      ["Révision (article 89) : texte voté en termes identiques par l'Assemblée et le Sénat, puis approuvé par référendum ou par le Parlement réuni en Congrès à la majorité des trois cinquièmes des suffrages exprimés. 25 révisions depuis 1958.", "con,vpr"]
+    ]
+  },
+  "eg-nuc": {
+    now: [
+      ["En 2025, le nucléaire a produit 373,0 TWh, soit 68,1 % de l'électricité produite en France. Capacité installée : 63,0 GW, 57 réacteurs dont l'EPR de Flamanville 3 (en cours de mise en service).", "rte"],
+      ["Autres repères 2025 : renouvelables 27 % de la production, production bas carbone 95,2 %, solde exportateur 92,3 TWh.", "rte"],
+      ["Programme actuel : six EPR2 prévus d'ici 2050 et des études pour huit autres ; objectif d'exploiter les centrales jusqu'à 60 ans ; la loi du 22 juin 2023 a supprimé l'objectif de 50 % de nucléaire en 2035.", "vpn"],
+      ["Réserve de la Cour des comptes : reporter la décision d'investissement dans les EPR2 tant que les questions de conception et de financement ne sont pas résolues.", "vpn"]
+    ],
+    change: [
+      ["Sortir du nucléaire reviendrait à remplacer une source qui fournit plus des deux tiers de l'électricité produite (373 TWh en 2025) par d'autres moyens de production ou par une baisse de la consommation.", "rte"],
+      ["Les projets de sortie évoqués dans le débat visent une vingtaine d'années.", "ref"]
+    ],
+    how: [
+      ["Le cap est fixé par la loi et par la programmation pluriannuelle de l'énergie (PPE), qui couvre dix ans et est actualisée tous les cinq ans.", "vpn"]
+    ]
+  },
+  "eco-dep": {
+    now: [
+      ["En 2025 : dépenses publiques 57,3 % du PIB, recettes 52,2 %, déficit 5,1 %, dette publique 115,7 % (108,5 % en net), prélèvements obligatoires 43,6 %.", "ins"]
+    ],
+    change: [
+      ["Le déficit est l'écart entre dépenses et recettes (57,3 − 52,2 = 5,1 points de PIB). Le ramener à 3 %, repère des règles européennes, sans changer les recettes, demanderait environ 2,1 points de PIB d'économies. Calcul indicatif.", "ins"],
+      ["Les économies évoquées dans le débat vont de 80 Md€ la première année à 200 Md€ en fin de mandat.", "ei"]
+    ],
+    how: [
+      ["Les recettes et les dépenses de l'État sont fixées chaque année par la loi de finances, et celles de la Sécurité sociale par la loi de financement.", "con"]
+    ]
+  },
+  "ins-49": {
+    now: [
+      ["L'article 49, alinéa 3 permet au Premier ministre d'engager la responsabilité du gouvernement sur un projet de loi de finances ou de financement de la Sécurité sociale. Le texte est alors réputé adopté, sauf si une motion de censure, déposée dans les 24 heures, est votée.", "con"],
+      ["En dehors de ces lois, il peut y recourir pour un autre projet ou une proposition de loi par session.", "con"]
+    ],
+    change: [
+      ["Supprimer cette procédure reviendrait à faire voter chaque texte par l'Assemblée nationale, budget compris.", "con"]
+    ],
+    how: [
+      ["Révision de la Constitution (article 89) : accord des deux assemblées en termes identiques, puis référendum ou Congrès aux trois cinquièmes. 25 révisions depuis 1958.", "con,vpr"]
+    ]
+  },
+  "ins-6r": {
+    now: [
+      ["La Constitution du 4 octobre 1958 (Ve République) a été révisée 25 fois depuis son adoption.", "vpr"]
+    ],
+    change: [
+      ["Le contenu d'une « VIe République » varie selon les projets (régime parlementaire ou présidentiel, proportionnelle, référendums…) : il n'est pas détaillé ici.", ""]
+    ],
+    how: [
+      ["Deux voies existent pour modifier la Constitution : l'article 89 (accord des deux assemblées, puis référendum ou Congrès aux trois cinquièmes) et l'article 11 (référendum sur l'organisation des pouvoirs publics), utilisé en 1962 et 1969. L'usage de l'article 11 pour réviser la Constitution est contesté ; il n'a pas servi depuis 1969.", "vpr,con"],
+      ["L'article 89 interdit de réviser la forme républicaine du Gouvernement.", "con"]
+    ]
+  },
+  "sec-min": {
+    now: [
+      ["La majorité pénale est fixée à 18 ans. Les moins de 13 ans sont considérés comme pénalement irresponsables.", "psm"],
+      ["Pour les 13-17 ans, l'excuse de minorité empêche de prononcer une peine de prison supérieure à la moitié de la peine encourue (20 ans au maximum pour la perpétuité).", "psm"],
+      ["Exemple : pour un délit puni de 10 ans de prison chez l'adulte, un mineur de 13 à 17 ans encourt au plus 5 ans. Calcul indicatif.", "psm"],
+      ["Le juge peut exceptionnellement écarter ce plafond, mais seulement pour les 16-17 ans et avec une motivation spéciale ; la perpétuité est alors plafonnée à 30 ans.", "psm"],
+      ["Selon Public Sénat, cela ne s'est produit que deux fois depuis 1945 (en 1989 et en 2013) : c'est donc très rare.", "psm"]
+    ],
+    change: [
+      ["Pour les mineurs récidivistes, la peine encourue ne serait plus limitée à la moitié de celle d'un adulte.", "psm"],
+      ["Le droit a pu évoluer depuis l'article de référence (avril 2024) : des textes restreignant l'excuse de minorité ont été examinés au Parlement. À vérifier sur Légifrance.", ""]
+    ],
+    how: [
+      ["L'excuse de minorité a valeur constitutionnelle (article 122-8 du Code pénal) : une réforme par la loi serait soumise au contrôle du Conseil constitutionnel.", "psm"]
+    ]
+  }
+};
+
+/* Synthèse, chiffres clés et tableau par mesure. Les entrées de EX sans source passent dans l'encadré « À savoir ». */
+const EXH = {
+  "ret-62": {
+    bref: "L'âge légal monte progressivement de 62 à 64 ans, mais la hausse est gelée jusqu'au 1er janvier 2028.",
+    key: [["64 ans", "âge légal dès la génération 1969"], ["62 ans 9 mois", "pour les nés de 1963 à mars 1965"], ["jan. 2028", "fin de la suspension, suite non décidée"]],
+    table: [["1963 à mars 1965", "62 ans 9 mois"], ["avril à décembre 1965", "63 ans"], ["1966", "63 ans 3 mois"], ["1967", "63 ans 6 mois"], ["1968", "63 ans 9 mois"], ["1969 et après", "64 ans"]]
+  },
+  "eco-smic": {
+    bref: "Le SMIC est payé par l'employeur ; l'État finance les allègements de cotisations calculés sur le SMIC : 75,4 Md€ en 2024.",
+    key: [["1 443 €", "SMIC net par mois (2026)"], ["≈ 2,2 M", "salariés concernés (12,4 %)"], ["75,4 Md€", "allègements de cotisations (2024)"]]
+  },
+  "imm-ame": {
+    bref: "L'AME coûte environ 1,4 Md€ par an pour plus de 460 000 bénéficiaires.",
+    key: [["465 208", "bénéficiaires fin 2024"], ["1 387 M€", "dépense réelle 2024"], ["+68,5 %", "dépense en dix ans"]]
+  },
+  "imm-quota": {
+    bref: "La France a délivré 384 230 premiers titres de séjour en 2025, dont près d'un tiers à des étudiants.",
+    key: [["384 230", "premiers titres en 2025"], ["≈ 118 000", "dont étudiants"], ["28 610", "régularisations"]]
+  },
+  "imm-ref": {
+    bref: "Aujourd'hui, l'immigration n'est pas explicitement dans le champ du référendum de l'article 11.",
+    key: [["Art. 11", "champ du référendum"], ["Art. 89", "révision de la Constitution"], ["25", "révisions depuis 1958"]]
+  },
+  "eg-nuc": {
+    bref: "Le nucléaire fournit plus des deux tiers de l'électricité produite en France.",
+    key: [["68,1 %", "part du nucléaire en 2025"], ["373 TWh", "production nucléaire"], ["57", "réacteurs"]]
+  },
+  "eco-dep": {
+    bref: "En 2025, les dépenses publiques représentent 57,3 % du PIB et le déficit 5,1 %.",
+    key: [["57,3 %", "dépenses publiques / PIB"], ["5,1 %", "déficit / PIB"], ["115,7 %", "dette / PIB"]]
+  },
+  "ins-49": {
+    bref: "Le 49.3 permet d'adopter un texte sans vote, sauf si une motion de censure est votée dans les 24 heures.",
+    key: [["24 h", "délai pour la motion de censure"], ["+ 1 texte", "hors budgets, par session"]]
+  },
+  "ins-6r": {
+    bref: "Changer de Constitution passe par l'article 89 ou l'article 11, dont l'usage est contesté.",
+    key: [["1958", "Constitution actuelle"], ["25", "révisions depuis"], ["1962, 1969", "référendums de l'article 11"]]
+  },
+  "sec-min": {
+    bref: "Aujourd'hui, un mineur de 13 à 17 ans encourt au plus la moitié de la peine prévue pour un adulte.",
+    key: [["18 ans", "majorité pénale"], ["13 ans", "seuil d'irresponsabilité pénale"], ["½", "peine maximale d'un 13-17 ans, par rapport à un adulte"]]
+  }
+};
+
+/* ---- Explications des 30 autres mesures ---- */
+Object.assign(S, {
+  lcprs: ["LCP, loi réseaux sociaux (21 juil. 2026)", "https://lcp.fr/actualites/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-ce-que-contient-la-loi-qui-vient-d", "p"],
+  ccrs: ["Conseil constitutionnel, décision 2026-911 DC", "https://www.conseil-constitutionnel.fr/actualites/communique/decision-n-2026-911-dc-du-14-aout-2026-communique-de-presse", "p"],
+  cns: ["DREES, comptes de la santé 2025", "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-09/CNS25_Infographie.pdf", "p"],
+  es24: ["DREES, établissements de santé en 2024", "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Vue%20d%27ensemble.pdf", "p"],
+  btsan: ["Banque des Territoires (chiffres du ministère, avril 2021)", "https://www.banquedesterritoires.fr/acces-aux-soins-la-france-compte-1740-maisons-de-sante-455-centres-de-sante-et-582-projets-de-cpts", "p"],
+  bars11: ["Banque des Territoires (bilan des ARS, 2011)", "https://www.banquedesterritoires.fr/les-agences-regionales-de-sante-au-rapport", "p"],
+  qars: ["Assemblée nationale, question 2896 (ARS)", "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE2896.pdf", "p"],
+  cor25: ["COR, note de présentation (déc. 2025)", "https://www.cor-retraites.fr/sites/default/files/2025-12/Doc_01_Note%20de%20pr%C3%A9sentation%20g%C3%A9n%C3%A9rale.pdf", "p"],
+  depp: ["DEPP, salaires des enseignants (NI 25.48)", "https://www.education.gouv.fr/sites/default/files/2025-10/education-nationale-depp-ni-2025-48-442395_0.pdf", "p"],
+  sen26: ["Sénat, Enseignement scolaire (PLF 2026)", "https://www.senat.fr/fileadmin/cru-1762483659/Commissions/Finances/2025-2026/PLF_2026/Essentiel/Enseignement_scolaire_Essentiel_post-commission_PLF_2026.pdf", "p"],
+  sc: ["Service civique, communiqué du 23 févr. 2026", "https://www.service-civique.gouv.fr/api/media/assets/document/cp-reprise-des-entrees-en-mission-de-service-civique-23022026.pdf", "p"],
+  pp262: ["Assemblée nationale, analyse de la PPL 262 (peines planchers)", "https://questions.assemblee-nationale.fr/dyn/contenu/visualisation/863766/file/PPL%20262%20Peines%20planchers%20-%20EAT", "p"],
+  cdc11: ["Cour des comptes, sécurité publique (2011)", "https://www.banquedesterritoires.fr/forces-de-securite-le-rappel-lordre-de-la-cour-des-comptes", "p"],
+  ddd: ["Défenseur des droits, contrôles d'identité", "https://www.defenseurdesdroits.fr/sites/default/files/2023-12/fiches-reformes_050_0.pdf", "p"],
+  lcprn: ["LCP, immigration face à la Constitution (2024)", "https://lcp.fr/actualites/legislatives-2024-le-programme-du-rassemblement-national-en-matiere-d-immigration-a-l", "p"],
+  mayo: ["Maire info, droit du sol à Mayotte", "https://www.maire-info.com/mayotte/durcissement-du-droit-du-sol-a-mayotte-le-dispositif-reglementaire-est-a-present-complet-article-30760", "p"],
+  psrf: ["Public Sénat, regroupement familial", "https://www.publicsenat.fr/actualites/politique/loi-immigration-comment-le-senat-veut-limiter-le-regroupement-familial", "p"],
+  qoq: ["Assemblée nationale, question 6440 (OQTF)", "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE6440.pdf", "p"],
+  nzu: ["NosParlementaires, taxe Zucman", "https://nosparlementaires.fr/actualites/impot-plancher-2-ultrariches-taxe-zucman-parlement", "c"],
+  unedic: ["France Travail, durée d'indemnisation (avril 2025)", "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2025/06/10/Dure-dindemnisation_uid_6847e575cd5df.pdf", "p"],
+  insir: ["Insee, note de conjoncture (impôt sur le revenu)", "https://www.insee.fr/fr/statistiques/fichier/8684409/ndc-dec-2025-ecl-IRPP.pdf", "p"],
+  idur: ["Insee, durée légale du travail", "https://www.insee.fr/fr/metadonnees/definition/c1539", "p"],
+  cjpx: ["Club des juristes, blocage des prix (2024)", "https://www.leclubdesjuristes.com/economie/le-blocage-des-prix-sur-les-produits-de-premiere-necessite-oui-mais-6385/", "c"],
+  ppe: ["Maire info, PPE3 publiée", "https://www.maire-info.com/%C3%89nergie/la-programmation-pluriannuelle-de-l'energie-enfin-publiee-le-soutien-aux-energies-renouvelables-maintenu-article-30480", "p"],
+  ps23: ["Banque des Territoires (France Stratégie, investissements verts)", "https://www.banquedesterritoires.fr/environ-19-milliards-deuros-par-sont-necessaires-pour-rentabiliser-les-investissements-verts-selon", "p"],
+  cjp: ["Club des juristes, proportionnelle", "https://www.leclubdesjuristes.com/politique/scrutin-proportionnel-aux-legislatives-les-enjeux-pratiques-et-politiques-10525/", "c"],
+  sen168: ["Sénat, colloque sur la primauté du droit de l'UE", "https://www.senat.fr/rap/r23-168/r23-16818.html", "p"],
+  ngeu: ["Commission européenne, plan de relance", "https://france.representation.ec.europa.eu/informations/plan-de-relance-europeen-les-cles-pour-comprendre-2020-07-30_it", "p"],
+  pspv: ["Public Sénat, 20 ans de législation sur le voile (2022)", "https://www.publicsenat.fr/actualites/politique/interdiction-du-voile-retour-sur-20-ans-de-legislation-203090", "p"]
+});
+
+Object.assign(EX, {
+  "ret-capi": {
+    now: [
+      ["Les retraites reposent sur la répartition : les cotisations des actifs financent directement les pensions des retraités.", "cor25"],
+      ["La capitalisation est peu présente dans le système obligatoire : seuls le RAFP et un volet du régime des pharmaciens libéraux en relèvent ; des produits individuels facultatifs existent.", "cor25"],
+      ["Les réserves des régimes par répartition atteignaient 213,8 Md€ fin 2024, soit 7,3 % du PIB.", "cor25"]
+    ],
+    change: [
+      ["Passer en partie à la capitalisation impose une double cotisation pour les actifs, une mise à contribution des retraités ou une prise en charge par l'État.", "cor25"],
+      ["Le rendement dépend des marchés financiers, avec volatilité et frais de gestion ; le risque est porté par l'individu.", "cor25"],
+      ["Le Comité de suivi des retraites estime qu'un recours accru à la capitalisation ne peut pas, à court terme, répondre au déséquilibre de la répartition.", "cor25"],
+      ["La part visée par les candidats, son caractère volontaire ou obligatoire et son coût ne sont pas chiffrés ici.", ""]
+    ]
+  },
+  "san-100": {
+    now: [
+      ["En 2024, la consommation de soins et de biens médicaux atteint 255 Md€, soit 3 723 € par personne (+3,7 % sur un an).", "cns"],
+      ["Par personne : 2 930 € pris en charge par la Sécurité sociale, 475 € par les complémentaires, 26 € par l'État et 292 € de reste à charge.", "cns"],
+      ["Calcul indicatif : environ 79 % pour la Sécurité sociale, 13 % pour les complémentaires et 8 % de reste à charge.", "cns"],
+      ["En 2023, les ménages français payaient 10,2 % de la dépense de santé.", "cns"]
+    ],
+    change: [
+      ["Un remboursement à 100 % supprimerait le reste à charge direct (292 € par personne en moyenne) en le reportant sur l'assurance maladie.", "cns"],
+      ["Le coût dépend des soins inclus, des tarifs de référence et du rôle laissé aux complémentaires : il n'est pas chiffré ici.", ""]
+    ],
+    how: [
+      ["Chaque année, le Parlement vote la loi de financement de la Sécurité sociale (article 47-1 de la Constitution).", "con"]
+    ]
+  },
+  "san-hop": {
+    now: [
+      ["Fin 2024 : 2 962 établissements (1 330 publics) et 367 100 lits d'hospitalisation complète, soit −0,6 % sur un an et 45 700 lits de moins depuis fin 2013.", "es24"],
+      ["Le secteur hospitalier emploie 1,41 million de salariés, dont 77 % dans le public : 116 500 médecins, 357 800 infirmiers, 285 800 aides-soignants.", "es24"],
+      ["Le déficit des hôpitaux publics atteint 2,9 Md€ en 2024 (2,4 Md€ en 2023), soit 2,7 % de leurs recettes.", "es24"]
+    ],
+    change: [
+      ["Recruter massivement ferait monter la masse salariale d'hôpitaux publics déjà déficitaires ; le nombre de postes et le coût ne sont pas chiffrés ici.", ""],
+      ["La disponibilité des professionnels dépend aussi du nombre de formations : non chiffré ici.", ""]
+    ]
+  },
+  "san-cs": {
+    now: [
+      ["Selon le ministère de la Santé (avril 2021) : 1 740 maisons de santé pluriprofessionnelles, 455 centres de santé et 582 projets de communautés professionnelles territoriales de santé (CPTS).", "btsan"],
+      ["L'objectif affiché était de 1 000 CPTS.", "btsan"],
+      ["Ces chiffres datent de 2021 : les effectifs actuels n'ont pas été trouvés dans les sources consultées.", ""]
+    ],
+    change: [
+      ["Développer ces structures suppose des aides à l'installation et des professionnels disponibles ; aucun chiffrage officiel n'a été trouvé ici.", ""]
+    ]
+  },
+  "san-ars": {
+    now: [
+      ["Dernier bilan complet trouvé (activité 2011) : 26 ARS, 9 330 agents dont 84 % issus de la fonction publique, 1,142 Md€ de budget de fonctionnement et 41 Md€ de crédits gérés.", "bars11"],
+      ["Leur cadre légal a été modifié par la loi Fourcade du 10 août 2011.", "bars11"],
+      ["Pour 2025, le gouvernement indique, dans une réponse du 8 avril 2025, que le budget de l'ARS Île-de-France est stable.", "qars"],
+      ["Le nombre actuel d'ARS et leurs effectifs ne figurent pas dans les sources consultées.", ""]
+    ],
+    change: [
+      ["Supprimer les ARS demanderait de dire qui reprend leurs missions : autorisations d'établissements, crédits, pilotage régional. Les programmes consultés ne le précisent pas.", ""]
+    ],
+    how: [
+      ["Les ARS ont été créées par la loi : leur suppression ou leur réforme passerait par la loi.", ""]
+    ]
+  },
+  "edu-sal": {
+    now: [
+      ["En 2023, le salaire net mensuel moyen d'un enseignant titulaire est de 2 920 € : 2 680 € pour un professeur des écoles, 2 970 € pour un certifié, 3 930 € pour un agrégé.", "depp"],
+      ["En euros constants : −1,4 % en 2022, +0,4 % en 2023 (+5,3 % en euros courants).", "depp"],
+      ["Les entrants gagnent en moyenne 2 280 €, contre 3 020 € pour les sortants.", "depp"],
+      ["Entre la 1re et la 10e année, le salaire progresse d'environ 12,4 % pour les certifiés et 11,6 % pour les professeurs des écoles.", "sen26"]
+    ],
+    change: [
+      ["Le budget de la mission Enseignement scolaire est de 64,5 Md€ hors pensions pour 2026 (environ 89,6 Md€ avec les pensions) : repère pour juger du coût d'une revalorisation.", "sen26"],
+      ["Aucun chiffrage officiel des revalorisations proposées n'a été trouvé ici.", ""]
+    ],
+    how: [
+      ["Les rémunérations des fonctionnaires dépendent des décisions du gouvernement et du budget voté en loi de finances.", ""]
+    ]
+  },
+  "edu-rec": {
+    now: [
+      ["Le projet de budget 2026 crée 5 440 postes (surtout liés à la formation des enseignants) et environ 1 200 postes d'AESH, mais retire 2 373 postes dans le primaire et 1 645 dans le secondaire : −4 018 postes d'enseignants en net.", "sen26"],
+      ["Le nombre d'élèves devrait baisser d'environ 660 000 d'ici 2029 (−7,4 % dans le primaire, −3,8 % dans le secondaire).", "sen26"],
+      ["Le rapporteur du Sénat juge ces suppressions trop faibles et en propose 4 000 de plus, soit 8 018.", "sen26"]
+    ],
+    change: [
+      ["Recruter des enseignants en plus reviendrait à changer cette trajectoire. Le nombre de postes et le coût ne sont pas chiffrés ici.", ""]
+    ],
+    how: [
+      ["Les postes sont créés ou supprimés chaque année dans le budget de l'État.", ""]
+    ]
+  },
+  "edu-rs": {
+    now: [
+      ["Le Parlement a définitivement adopté le 21 juillet 2026 une loi interdisant les réseaux sociaux aux moins de 15 ans (nouveaux comptes dès le 1er septembre, comptes existants dès le 1er janvier 2027) et les téléphones dans les lycées.", "lcprs"],
+      ["Le 14 août 2026, le Conseil constitutionnel a censuré l'article 1er, qui contenait l'interdiction.", "ccrs"],
+      ["L'article 1er étant censuré, l'interdiction générale ne peut pas s'appliquer telle quelle. Le communiqué ne dit rien du reste de la loi ni de sa promulgation : à vérifier sur la décision complète.", ""]
+    ],
+    change: [
+      ["Motifs de la censure : une interdiction de portée générale, sans tenir compte de la situation de chaque mineur ni laisser aux parents le moyen de la lever, et une vérification d'âge sans conditions ni limites fixées par la loi.", "ccrs"],
+      ["Des députés doutaient de l'application concrète (contournement par VPN). La Commission européenne souhaite un accès des mineurs « progressif et gradué ».", "lcprs"]
+    ],
+    how: [
+      ["Une nouvelle loi serait nécessaire et serait de nouveau soumise au contrôle du Conseil constitutionnel.", ""]
+    ]
+  },
+  "jeu-civ": {
+    now: [
+      ["Le Service civique est ouvert de 16 à 25 ans (jusqu'à 30 ans en situation de handicap), pour 6 à 12 mois, avec une indemnité de 620 € par mois.", "sc"],
+      ["Objectif 2026 : jusqu'à 135 000 volontaires, contre 110 000 prévus au projet de loi de finances. Les recrutements ont repris le 21 février 2026.", "sc"],
+      ["Le service national universel (SNU) est un dispositif distinct. Des articles de presse évoquent son arrêt et un projet de service militaire volontaire ; non détaillé ici.", ""]
+    ],
+    change: [
+      ["Une obligation concernerait toute une classe d'âge, bien au-delà des 135 000 places visées en 2026. Le coût et le contenu des missions ne sont pas chiffrés ici.", ""]
+    ],
+    how: [
+      ["Rendre un service obligatoire relèverait de la loi, et son budget du vote annuel de la loi de finances.", ""]
+    ]
+  },
+  "sec-pp": {
+    now: [
+      ["Les peines planchers ont été créées par la loi du 10 août 2007 (récidive), étendues en 2011, puis abrogées par la loi du 15 août 2014.", "pp262"],
+      ["Le principe d'individualisation des peines a valeur constitutionnelle depuis 2005 ; l'article 132-1 du code pénal exige que toute peine soit individualisée.", "pp262"]
+    ],
+    change: [
+      ["Une proposition de loi (n° 262) prévoit par exemple au moins 5 ans pour un crime puni de 15 ans, ou 18 mois pour un délit puni de 3 ans, avec une dérogation possible si le juge la motive.", "pp262"],
+      ["Le Conseil constitutionnel avait validé les seuils de 2007 et de 2011 (décisions 2007-554 DC et 2011-625 DC).", "pp262"],
+      ["Le document consulté ne contient aucune évaluation des effets sur la population carcérale.", ""]
+    ],
+    how: [
+      ["Les peines sont fixées par la loi ; une nouvelle loi serait soumise au contrôle du Conseil constitutionnel.", "pp262"]
+    ]
+  },
+  "sec-prox": {
+    now: [
+      ["Rapport de la Cour des comptes de 2011 : effectifs de police en recul, faible présence sur la voie publique et fortes inégalités territoriales.", "cdc11"],
+      ["Les polices municipales ont augmenté de 35 % en huit ans, jusqu'à 19 370 agents début 2010.", "cdc11"],
+      ["Ces chiffres datent de 2010-2011 : les effectifs actuels de police et de gendarmerie n'ont pas été trouvés dans les sources consultées.", ""]
+    ],
+    change: [
+      ["La Cour relevait aussi le manque d'évaluation des dispositifs : environ 10 000 caméras sur la voie publique fin 2010, sans évaluation de la vidéosurveillance.", "cdc11"],
+      ["Rétablir une police de proximité demande de redéployer des agents vers des patrouilles locales ; le nombre de postes et le coût ne sont pas chiffrés ici.", ""]
+    ],
+    how: [
+      ["L'organisation de la police relève du ministre de l'Intérieur ; des moyens supplémentaires passent par le budget de l'État.", ""]
+    ]
+  },
+  "sec-mo": {
+    now: [
+      ["Les contrôles d'identité relèvent de l'article 78-2 du code de procédure pénale.", "ddd"],
+      ["La Cour de cassation a jugé le 9 novembre 2016 qu'un contrôle ne peut reposer sur l'apparence physique.", "ddd"],
+      ["Le numéro d'identification individuel (matricule) des policiers est obligatoire depuis 2014 ; le Conseil d'État s'est prononcé sur son port en octobre 2023.", "ddd"]
+    ],
+    change: [
+      ["Le Défenseur des droits recommande d'interdire expressément dans l'article 78-2 les contrôles fondés sur les 25 critères de discrimination, et de créer un système de traçabilité des contrôles.", "ddd"],
+      ["Il recommande aussi un groupe de travail piloté par le Premier ministre sur les procédures qui favorisent des pratiques discriminatoires.", "ddd"],
+      ["La fiche ne donne pas de données sur la part de personnes contrôlées selon les groupes, et ne traite ni du récépissé ni des caméras.", ""]
+    ],
+    how: [
+      ["Ces règles figurent dans la loi (code de procédure pénale) : les modifier passe par une loi.", ""]
+    ]
+  },
+  "imm-pn": {
+    now: [
+      ["En avril 2024, le Conseil constitutionnel a rejeté une demande de référendum sur l'accès des étrangers aux prestations. Laurent Fabius, président du Conseil, a jugé la préférence nationale systématique contraire à la Constitution.", "lcprn"],
+      ["En janvier 2024, il avait censuré des mesures proches de la loi immigration, mais pour des raisons de forme (« cavaliers législatifs »).", "lcprn"]
+    ],
+    change: [
+      ["Selon l'analyse de LCP, les mesures de « priorité nationale » sur les allocations et le RSA nécessiteraient une révision de la Constitution.", "lcprn"]
+    ],
+    how: [
+      ["Deux voies : un référendum à l'initiative du président (article 11), dont l'usage pour réviser la Constitution est contesté ; ou une révision votée dans les mêmes termes par l'Assemblée et le Sénat, puis approuvée par référendum ou par le Congrès (article 89).", "lcprn,con,vpr"]
+    ]
+  },
+  "imm-ds": {
+    now: [
+      ["Droit du sol simple (article 21-7 du code civil) : un enfant né en France de parents étrangers peut devenir français à sa majorité s'il y réside et y a eu sa résidence habituelle au moins cinq ans depuis l'âge de 11 ans.", "mayo"],
+      ["Double droit du sol : un enfant né en France d'un parent lui-même né en France est français dès la naissance.", "mayo"],
+      ["À Mayotte, la loi du 12 mai 2025 exige que les deux parents aient résidé régulièrement en France depuis un an (contre trois mois pour un seul parent auparavant). Un décret du 30 avril 2026 complète le dispositif.", "mayo"]
+    ],
+    change: [
+      ["Le Conseil constitutionnel a validé la loi sur Mayotte le 7 mai 2025, avec une réserve sur le passeport biométrique.", "mayo"],
+      ["Selon un juriste cité par LCP, supprimer le droit du sol pourrait nécessiter une révision de la Constitution.", "lcprn"]
+    ]
+  },
+  "imm-rf": {
+    now: [
+      ["Conditions : 18 mois de séjour régulier, ressources stables et suffisantes (référence : SMIC moyen des 12 derniers mois), logement jugé normal pour une famille comparable, adhésion aux valeurs.", "psrf"],
+      ["Seuls les conjoints et les enfants sont concernés, pas les parents du demandeur.", "psrf"],
+      ["Titres de séjour pour motif familial : 12 149 en 2018, 10 041 en 2020, 14 314 en 2021 (des titres, pas des personnes).", "psrf"]
+    ],
+    change: [
+      ["Une commission du Sénat a adopté : 24 mois de séjour au lieu de 18, ressources régulières, assurance maladie, niveau A1 de français pour les proches.", "psrf"],
+      ["Des amendements abaisseraient de 18 à 16 ans l'âge maximal des enfants concernés.", "psrf"],
+      ["Une suppression ou une restriction très forte devrait respecter la Constitution et les engagements internationaux : non détaillé ici.", ""]
+    ],
+    how: [
+      ["Des mesures proches de la loi immigration avaient été censurées en janvier 2024 par le Conseil constitutionnel pour des raisons de forme.", "lcprn"]
+    ]
+  },
+  "imm-reg": {
+    now: [
+      ["En 2025, 28 610 régularisations ont été accordées (−10,1 %). La baisse est en partie liée à la circulaire du ministre de l'Intérieur de janvier 2025.", "psi"],
+      ["Les titres de séjour pour motif économique ont reculé de 13 % en 2025 (51 190).", "psi"]
+    ],
+    change: [
+      ["Régulariser des travailleurs sans-papiers augmenterait le nombre de titres délivrés. Le nombre de personnes concernées n'est pas établi dans les sources officielles consultées.", ""],
+      ["Les chiffres sur l'admission exceptionnelle au séjour par le travail ne figurent pas dans l'article consulté.", ""]
+    ],
+    how: [
+      ["Aujourd'hui, les régularisations sont décidées au cas par cas par les préfets, dans le cadre de la loi et de circulaires.", ""]
+    ]
+  },
+  "imm-exp": {
+    now: [
+      ["Obligations de quitter le territoire (OQTF) prononcées : 103 852 en 2018, 134 280 en 2022, 138 882 en 2023, 129 833 en 2024.", "qoq"],
+      ["Éloignements exécutés en 2024 : 21 601 (+26,7 % sur un an), dont 6 909 de personnes jugées menaçantes pour l'ordre public.", "qoq"],
+      ["En 2025 : 24 985 éloignements (+15,7 %), dont 15 569 forcés (+21 %) ; interpellations en hausse de 30 %.", "psi"],
+      ["Ordre de grandeur indicatif : environ 17 éloignements pour 100 OQTF prononcées en 2024 (21 601 sur 129 833), mais les deux séries ne portent pas sur les mêmes personnes.", "qoq"]
+    ],
+    change: [
+      ["Expulser systématiquement suppose de pouvoir exécuter les mesures. Les documents consultés ne traitent ni des laissez-passer consulaires ni de la rétention.", ""],
+      ["Selon LCP, les expulsions dépendent aussi de la coopération des pays d'origine.", "lcprn"]
+    ]
+  },
+  "imm-remi": {
+    now: [
+      ["En 2025, 24 985 étrangers ont été éloignés, dont 15 569 de force.", "psi"],
+      ["Ces chiffres portent sur les éloignements actuels. Aucune source consultée ne décrit de dispositif organisant le départ d'étrangers déjà présents en France au-delà de ces mesures.", ""]
+    ],
+    change: [
+      ["Le terme de « remigration » n'a pas de définition officielle ; qui serait concerné et par quels moyens n'est pas défini dans les sources consultées.", ""],
+      ["À propos de mesures voisines, LCP note que les expulsions dépendent de la coopération des pays d'origine.", "lcprn"]
+    ]
+  },
+  "eco-fort": {
+    now: [
+      ["L'impôt sur la fortune immobilière (IFI) a remplacé l'ancien ISF ; la taxe Zucman n'existe pas en droit français.", "nzu"],
+      ["Existent aujourd'hui : une taxe de 20 % visant les holdings patrimoniales (loi de finances 2026) et une contribution minimale de 20 % sur les revenus au-delà de 250 000 € (500 000 € pour un couple).", "nzu"]
+    ],
+    change: [
+      ["Taxe Zucman : impôt plancher de 2 % par an sur le patrimoine net des foyers dépassant 100 M€, soit environ 1 800 foyers.", "nzu"],
+      ["Rendement annoncé : 15 à 20 Md€ par an selon ses promoteurs, environ 5 Md€ selon ses opposants.", "nzu"],
+      ["Historique : adoptée à l'Assemblée le 20 février 2025 (116 voix contre 39), rejetée par le Sénat le 12 juin 2025, écartée du budget 2026 (228 contre 172) puis du budget 2027 le 16 octobre 2026 (70 contre 35).", "nzu"]
+    ],
+    how: [
+      ["Un nouvel impôt se vote en loi. Le budget 2027 est en cours : l'Assemblée a rejeté la partie recettes le 4 novembre 2026 et le texte repart au Sénat.", "nzu"]
+    ]
+  },
+  "eco-chom": {
+    now: [
+      ["Pour ouvrir un droit : 130 jours travaillés (910 heures) sur les 24 derniers mois, ou sur 36 mois à partir de 55 ans.", "unedic"],
+      ["Durée maximale d'indemnisation : 18 mois avant 55 ans, 22,5 mois à 55-56 ans, 27 mois à partir de 57 ans.", "unedic"],
+      ["Depuis le 1er février 2023, la durée est réduite de 25 % ; un complément de fin de droits peut, dans certains cas, la porter à 730, 913 ou 1 095 jours selon l'âge.", "unedic"],
+      ["Ces règles datent de la fiche d'avril 2025 et ont pu évoluer depuis.", ""]
+    ],
+    change: [
+      ["Durcir durée ou conditions réduirait ou retarderait l'indemnisation. L'effet sur les dépenses et sur l'emploi n'est pas chiffré ici.", ""]
+    ],
+    how: [
+      ["La fiche cite la convention d'assurance chômage du 15 novembre 2024 comme référence.", "unedic"]
+    ]
+  },
+  "eco-imp": {
+    now: [
+      ["Barème de l'impôt sur le revenu : cinq tranches (0 %, 11 %, 30 %, 41 %, 45 %), indexé si la loi de finances le prévoit.", "insir"],
+      ["L'impôt sur le revenu représente 4,2 % du revenu disponible brut des ménages en 2024 ; 19,9 % pour l'ensemble des impôts directs et cotisations.", "insir"],
+      ["Les prélèvements obligatoires atteignent 43,6 % du PIB en 2025.", "ins"]
+    ],
+    change: [
+      ["Baisser les impôts réduirait les recettes ; avec un déficit de 5,1 % du PIB en 2025, il faudrait des économies ou d'autres recettes pour compenser.", "ins"],
+      ["Repères de coût : la réforme du barème a réduit les recettes de 5,4 Md€ sur 2020-2021, l'exonération des heures supplémentaires de 3,6 Md€ sur 2019-2022.", "insir"]
+    ],
+    how: [
+      ["Les impôts sont votés chaque année en loi de finances.", "con"]
+    ]
+  },
+  "eco-32": {
+    now: [
+      ["La durée légale est de 35 heures par semaine, soit 1 607 heures par an, pour toutes les entreprises depuis le 1er janvier 2002.", "idur"],
+      ["C'est un seuil à partir duquel se calculent les heures supplémentaires : ni un minimum (le temps partiel existe), ni un plafond (des heures supplémentaires restent possibles dans les limites légales).", "idur"]
+    ],
+    change: [
+      ["Passer à 32 heures abaisserait ce seuil de 3 heures, soit environ 8,6 % (calcul indicatif).", "idur"],
+      ["Les effets sur l'emploi, les salaires et le coût pour les entreprises ou l'État ne sont pas chiffrés dans les sources officielles consultées.", ""]
+    ],
+    how: [
+      ["La durée légale figure dans le code du travail, donc dans la loi ; des accords de branche ou d'entreprise peuvent fixer d'autres durées dans les limites légales.", ""]
+    ]
+  },
+  "eco-prix": {
+    now: [
+      ["Depuis une ordonnance de 1986, les prix sont librement déterminés par la concurrence ; ce principe n'a que valeur de loi, une loi peut donc y déroger.", "cjpx"],
+      ["Un décret en Conseil d'État peut réguler les prix sur des marchés peu concurrentiels (taxis, péages, certains tarifs d'électricité).", "cjpx"],
+      ["En cas de crise, des mesures temporaires de six mois maximum sont possibles (carburants pendant la guerre du Golfe, gel hydroalcoolique pendant le Covid-19).", "cjpx"]
+    ],
+    change: [
+      ["Des propositions de loi de blocage des prix ont échoué à l'Assemblée en 2021 et 2023.", "cjpx"],
+      ["Option citée : étendre à la métropole le « bouclier qualité-prix » existant outre-mer (loi Lurel de 2012), négocié chaque année avec les distributeurs sur une liste limitée de produits.", "cjpx"],
+      ["Limites citées : droit de l'Union (un décret de 2017 sur le gaz a été annulé par le Conseil d'État) et liberté d'entreprendre. Les effets économiques ne sont pas analysés par la source.", "cjpx"]
+    ]
+  },
+  "eg-enr": {
+    now: [
+      ["En 2025, les renouvelables représentent 27 % de la production d'électricité française.", "rte"],
+      ["Le décret de la PPE3 a été publié au Journal officiel le 13 février 2026. Éolien en mer : 15 GW visés en 2035, contre moins de 1 GW aujourd'hui.", "ppe"],
+      ["Appels d'offres prévus : deux de 800 MW par période pour l'éolien terrestre (priorité au renouvellement du parc), deux par an pour le solaire au sol (1 GW par période), trois par an pour le solaire sur bâtiment (300 MW par période).", "ppe"]
+    ],
+    change: [
+      ["Le niveau d'ambition proposé par les candidats n'est pas chiffré ici. L'article consulté ne donne pas de cible totale pour le solaire ni pour l'éolien terrestre.", ""]
+    ],
+    how: [
+      ["La PPE couvre dix ans et est actualisée tous les cinq ans.", "vpn"]
+    ]
+  },
+  "eg-plan": {
+    now: [
+      ["Selon le rapport Pisani-Ferry et Mahfouz (France Stratégie, mai 2023), la transition demande environ 66 Md€ par an d'investissements supplémentaires entre 2023 et 2030.", "ps23"],
+      ["Note de France Stratégie (7 octobre 2024) : sur 85 Md€ d'investissement annuel nécessaires en bâtiment et transport routier (2024-2030), un tiers seulement serait rentable sans intervention publique ; environ 19 Md€ par an de transferts seraient nécessaires.", "ps23"]
+    ],
+    change: [
+      ["Le rapport de 2023 suggérait que l'État finance environ la moitié des investissements.", "ps23"],
+      ["Les 66 Md€ et les 19 Md€ ne portent pas sur le même périmètre.", ""]
+    ],
+    how: [
+      ["Le financement public se décide chaque année en loi de finances ; le déficit public est de 5,1 % du PIB en 2025.", "ins"]
+    ]
+  },
+  "ins-prop": {
+    now: [
+      ["Les députés sont élus au scrutin majoritaire à deux tours, choisi en 1958.", "cjp"],
+      ["La proportionnelle n'a servi qu'une fois aux législatives, en 1986 (listes départementales, seuil de 5 %, plus forte moyenne).", "cjp"],
+      ["La Constitution limite le nombre de députés à 577.", "con"]
+    ],
+    change: [
+      ["Options : proportionnelle intégrale, ou « dose » de proportionnelle ajoutée au scrutin majoritaire ; circonscription nationale, régionale ou départementale ; seuil, prime majoritaire, méthode de calcul.", "cjp"],
+      ["La source ne donne aucune projection de sièges.", "cjp"]
+    ],
+    how: [
+      ["La source ne précise pas si un changement passerait par une loi ordinaire ou organique.", ""]
+    ]
+  },
+  "ins-ric": {
+    now: [
+      ["L'article 11 permet un référendum d'initiative partagée : à l'initiative d'un cinquième des membres du Parlement, soutenue par un dixième des électeurs inscrits sur les listes électorales.", "con"],
+      ["Il n'existe pas de « référendum d'initiative citoyenne » dans la Constitution : l'initiative ne peut pas venir des seuls citoyens.", ""]
+    ],
+    change: [
+      ["Instaurer un RIC suppose de réviser la Constitution. Le seuil de signatures, les sujets autorisés et l'éventuelle révocation d'élus varient selon les projets et ne sont pas détaillés ici.", ""]
+    ],
+    how: [
+      ["Révision (article 89) : texte voté en termes identiques par l'Assemblée et le Sénat, puis approuvé par référendum ou par le Congrès aux trois cinquièmes.", "con,vpr"]
+    ]
+  },
+  "ins-ue": {
+    now: [
+      ["La primauté du droit de l'Union n'est pas écrite dans les traités : c'est un principe de jurisprudence, que seule une déclaration annexée au traité de Lisbonne évoque. La Cour de justice lui donne un caractère absolu, y compris face aux Constitutions nationales.", "sen168"],
+      ["La Constitution française reconnaît la participation de la France à l'Union (article 88-1).", "sen168"],
+      ["Le Conseil d'État (arrêt French Data Network, avril 2021) a refusé de suivre la Cour de justice sur une affaire. Le Conseil constitutionnel (Air France, octobre 2021) a identifié des principes relevant de l'identité constitutionnelle comme limite possible.", "sen168"]
+    ],
+    change: [
+      ["Ne pas appliquer une règle européenne ouvre un conflit avec la Cour de justice. La source distingue la « résistance silencieuse » (droit de l'Union laissé inappliqué sans question préjudicielle) de la « résistance bruyante » (divergence ouverte).", "sen168"],
+      ["Des recours existent : responsabilité de l'État, manquement judiciaire.", "sen168"]
+    ],
+    how: [
+      ["Les modalités de modification ou de retrait des traités ne sont pas décrites dans la source consultée.", ""]
+    ]
+  },
+  "ins-int": {
+    now: [
+      ["Le plan de relance NextGenerationEU a été financé par un emprunt commun : 750 Md€ (environ 807 Md€ en euros courants), accepté par les États membres le 21 juillet 2020. La Commission emprunte et rembourse sur 30 ans, de 2028 à 2058.", "ngeu"],
+      ["Environ 390 Md€ de subventions et 360 Md€ de prêts. La France a reçu 40 Md€ de subventions pour « France Relance ».", "ngeu"],
+      ["Selon les traités (source non consultée ici), le Conseil de l'UE décide à la majorité qualifiée sur la plupart des sujets, mais à l'unanimité sur certains (par exemple la fiscalité et la politique étrangère) : chaque État dispose alors d'un droit de veto.", ""]
+    ],
+    change: [
+      ["Un nouvel emprunt commun ou la fin du droit de veto demanderait un accord des États membres. La page consultée ne détaille pas les règles d'adoption.", "ngeu"]
+    ]
+  },
+  "ins-voile": {
+    now: [
+      ["La loi de 2004 interdit les signes religieux ostensibles dans les écoles, collèges et lycées publics.", "pspv"],
+      ["La loi de 2010 interdit la dissimulation du visage dans l'espace public, avec une amende jusqu'à 150 €. Environ 1 500 amendes avaient été prononcées cinq ans après.", "pspv"],
+      ["En 1989, le Conseil d'État avait jugé le voile non incompatible avec la laïcité, sauf risque de trouble à l'ordre dans l'établissement.", "pspv"]
+    ],
+    change: [
+      ["Des interdictions plus larges ont été proposées sans aboutir : voile des mineures dans l'espace public et burkini (mesures portées au Sénat, retirées), signes religieux dans le sport (rejetés).", "pspv"],
+      ["L'article consulté date d'avril 2022 : les textes plus récents (abaya en 2023, propositions de loi sur les mineures) n'y figurent pas.", ""]
+    ],
+    how: [
+      ["Les interdictions existantes sont inscrites dans la loi ; en étendre le champ passerait par une nouvelle loi.", ""]
+    ]
+  }
+});
+
+Object.assign(EXH, {
+  "ret-capi": { bref: "Les retraites reposent sur la répartition : les cotisations des actifs paient les pensions du moment.", key: [["213,8 Md€", "réserves des régimes (2024)"], ["7,3 %", "du PIB"]] },
+  "san-100": { bref: "La Sécurité sociale prend en charge environ 79 % des soins ; le reste à charge direct est de 292 € par personne.", key: [["255 Md€", "soins et biens médicaux (2024)"], ["2 930 €", "payés par la Sécu, par personne"], ["292 €", "reste à charge moyen par personne"]] },
+  "san-hop": { bref: "Les hôpitaux emploient 1,41 million de salariés, dont 77 % dans le secteur public.", key: [["1,41 M", "salariés du secteur hospitalier"], ["357 800", "infirmiers salariés"], ["−45 700", "lits depuis fin 2013"]] },
+  "san-cs": { bref: "En avril 2021, la France comptait 1 740 maisons de santé et 455 centres de santé.", key: [["1 740", "maisons de santé (2021)"], ["455", "centres de santé (2021)"], ["582", "projets de CPTS (2021)"]] },
+  "san-ars": { bref: "Les ARS pilotent la santé dans chaque région ; le dernier bilan complet trouvé date de 2011.", key: [["9 330", "agents (2011)"], ["1,14 Md€", "fonctionnement (2011)"], ["41 Md€", "crédits gérés (2011)"]] },
+  "edu-sal": { bref: "Un enseignant titulaire gagne en moyenne 2 920 € nets par mois (2023).", key: [["2 920 €", "net mensuel moyen (2023)"], ["+0,4 %", "2023, en euros constants"], ["2 280 €", "net moyen des entrants"]] },
+  "edu-rec": { bref: "Le budget 2026 prévoit net −4 018 postes d'enseignants, car le nombre d'élèves baisse.", key: [["−4 018", "postes d'enseignants (PLF 2026)"], ["−660 000", "élèves d'ici 2029"], ["64,5 Md€", "budget hors pensions"]] },
+  "edu-rs": { bref: "Une loi interdisant les réseaux sociaux avant 15 ans a été votée en juillet 2026, mais son article principal a été censuré le 14 août.", key: [["15 ans", "âge visé"], ["21 juil. 2026", "adoption définitive"], ["14 août 2026", "censure de l'article 1er"]] },
+  "jeu-civ": { bref: "Le Service civique est volontaire : jusqu'à 135 000 jeunes en 2026, avec 620 € par mois.", key: [["135 000", "volontaires visés en 2026"], ["620 €", "indemnité mensuelle"], ["16-25 ans", "6 à 12 mois"]] },
+  "sec-pp": { bref: "Les peines planchers ont existé de 2007 à 2014, puis ont été abrogées.", key: [["2007", "création (récidive)"], ["2011", "extension"], ["2014", "abrogation"]] },
+  "sec-prox": { bref: "En 2011, la Cour des comptes relevait une faible présence policière sur la voie publique et la montée des polices municipales.", key: [["19 370", "policiers municipaux (début 2010)"], ["+35 %", "polices municipales en huit ans"], ["≈ 10 000", "caméras de voie publique (fin 2010)"]] },
+  "sec-mo": { bref: "Les contrôles d'identité relèvent de l'article 78-2 du code de procédure pénale ; le Défenseur des droits propose d'y interdire expressément les discriminations.", key: [["Art. 78-2", "code de procédure pénale"], ["25", "critères de discrimination visés"], ["oct. 2023", "matricule : décision du Conseil d'État"]] },
+  "imm-pn": { bref: "Inscrire la préférence nationale dans la Constitution suppose de la réviser.", key: [["Art. 89", "révision par le Parlement"], ["Art. 11", "référendum, usage contesté"], ["avr. 2024", "préférence systématique jugée contraire à la Constitution"]] },
+  "imm-ds": { bref: "Un enfant né en France de parents étrangers peut devenir français à 18 ans sous conditions ; la règle est plus stricte à Mayotte.", key: [["18 ans", "acquisition possible"], ["5 ans", "résidence depuis l'âge de 11 ans"], ["1 an", "résidence régulière des parents à Mayotte"]] },
+  "imm-rf": { bref: "Le regroupement familial exige 18 mois de séjour régulier, des ressources stables et un logement adapté.", key: [["18 mois", "séjour régulier requis"], ["14 314", "titres familiaux (2021)"], ["24 mois", "proposé par le Sénat (2023)"]] },
+  "imm-reg": { bref: "En 2025, 28 610 régularisations ont été accordées, en baisse de 10,1 %.", key: [["28 610", "régularisations (2025)"], ["−10,1 %", "sur un an"], ["51 190", "titres économiques (2025)"]] },
+  "imm-exp": { bref: "En 2024, 21 601 éloignements ont été exécutés pour 129 833 OQTF prononcées.", key: [["129 833", "OQTF prononcées (2024)"], ["21 601", "éloignements (2024)"], ["24 985", "éloignements (2025)"]] },
+  "imm-remi": { bref: "Les éloignements actuels visent des personnes en situation irrégulière ; le contenu d'une « remigration » n'est pas défini dans les sources consultées.", key: [["24 985", "éloignements (2025)"], ["15 569", "dont forcés"]] },
+  "eco-fort": { bref: "La taxe Zucman (2 % par an au-delà de 100 M€ de patrimoine) a été rejetée à plusieurs reprises ; elle n'existe pas dans la loi.", key: [["2 %", "impôt plancher annuel"], ["≈ 1 800", "foyers concernés"], ["5 à 20 Md€", "rendement selon les camps"]] },
+  "eco-chom": { bref: "Il faut avoir travaillé 130 jours en 24 mois pour ouvrir un droit ; la durée maximale est de 18 mois avant 55 ans.", key: [["130 jours", "travaillés sur 24 mois"], ["18 mois", "durée max avant 55 ans"], ["27 mois", "durée max dès 57 ans"]] },
+  "eco-imp": { bref: "L'impôt sur le revenu compte cinq tranches, de 0 % à 45 % ; les prélèvements obligatoires pèsent 43,6 % du PIB.", key: [["5", "tranches, de 0 à 45 %"], ["4,2 %", "du revenu disponible des ménages"], ["43,6 %", "prélèvements / PIB (2025)"]] },
+  "eco-32": { bref: "La durée légale est de 35 heures par semaine : c'est le seuil des heures supplémentaires.", key: [["35 h", "par semaine"], ["1 607 h", "par an"], ["−8,6 %", "pour passer à 32 h"]] },
+  "eco-prix": { bref: "Les prix sont libres par principe, mais l'État peut les réguler, et les bloquer temporairement en cas de crise.", key: [["L410-2", "code de commerce"], ["6 mois", "blocage temporaire maximal"], ["2012", "loi Lurel, outre-mer"]] },
+  "eg-enr": { bref: "La PPE3, publiée le 13 février 2026, vise 15 GW d'éolien en mer en 2035, contre moins de 1 GW aujourd'hui.", key: [["27 %", "renouvelables dans l'électricité (2025)"], ["15 GW", "éolien en mer en 2035"], ["13 févr. 2026", "décret PPE3"]] },
+  "eg-plan": { bref: "France Stratégie estime à 66 Md€ par an l'investissement supplémentaire nécessaire d'ici 2030.", key: [["66 Md€", "par an, 2023-2030"], ["≈ 50 %", "part publique suggérée"], ["19 Md€", "transferts annuels (bâtiment, transport)"]] },
+  "ins-prop": { bref: "Les députés sont élus au scrutin majoritaire à deux tours ; la proportionnelle n'a servi qu'une fois, en 1986.", key: [["577", "députés au plus"], ["1958", "scrutin majoritaire choisi"], ["1986", "seule élection à la proportionnelle"]] },
+  "ins-ric": { bref: "Le RIC n'existe pas ; le référendum d'initiative partagée exige un cinquième des parlementaires et un dixième des électeurs.", key: [["1/5", "des parlementaires"], ["1/10", "des électeurs inscrits"], ["Art. 11", "Constitution"]] },
+  "ins-ue": { bref: "Le droit de l'Union prime sur le droit national, avec des limites posées par la France au nom de son identité constitutionnelle.", key: [["Art. 88-1", "Constitution"], ["avr. 2021", "Conseil d'État, French Data Network"], ["oct. 2021", "Conseil constitutionnel, Air France"]] },
+  "ins-int": { bref: "NextGenerationEU a été financé par un emprunt commun de 750 Md€, remboursé de 2028 à 2058.", key: [["750 Md€", "plan (prix constants)"], ["40 Md€", "reçus par la France"], ["2028-2058", "remboursement"]] },
+  "ins-voile": { bref: "Le voile est interdit à l'école publique depuis 2004 ; le visage couvert est interdit dans l'espace public depuis 2010.", key: [["2004", "signes religieux à l'école"], ["2010", "dissimulation du visage"], ["150 €", "amende maximale (2010)"]] }
+});
+
+/* ---- Couche « en clair » : sens de la mesure et impact concret ---- */
+const CM = {
+  "ret-62": { clair: "L'âge légal est l'âge à partir duquel on peut demander sa retraite. Une réforme de 2023 le fait monter progressivement de 62 à 64 ans (elle est actuellement mise en pause). La mesure reviendrait à 62 ans ou moins.",
+    moi: ["Une personne née en 1969 ou après, donc toute personne de 18 ans aujourd'hui, a un âge légal de 64 ans d'après la loi telle qu'elle est écrite. Avec la mesure : 62 ans ou moins, soit jusqu'à deux ans de moins à travailler.", "L'âge légal n'est pas le seul critère : le nombre de trimestres cotisés compte aussi pour le montant de la pension.", "Partir plus tôt, c'est aussi une pension versée plus longtemps, à financer par les cotisations ou l'impôt. Les sources consultées ne chiffrent pas ce coût."] },
+  "ret-capi": { clair: "Aujourd'hui, les cotisations des personnes qui travaillent paient les pensions des retraités du moment : c'est la « répartition ». La capitalisation, c'est l'inverse : chacun met de l'argent de côté, placé sur les marchés financiers, et le récupère à la retraite.",
+    moi: ["Une partie de la pension dépendrait de la bourse : plus élevée si les marchés montent, plus faible s'ils chutent. Le risque est porté par chacun.", "Pendant la transition, les actifs devraient en pratique payer deux fois : pour les retraités d'aujourd'hui et pour leur propre épargne, sauf si l'État ou les retraités prennent une partie de la charge.", "Les sources consultées ne disent pas quelle part de la retraite serait concernée, ni si ce serait obligatoire ou volontaire."] },
+  "san-100": { clair: "La Sécurité sociale rembourse déjà la plus grande partie des soins. Le « 100 % » signifierait que les soins prescrits ne laissent plus rien à payer de sa poche.",
+    moi: ["Aujourd'hui, une personne paie en moyenne 292 € par an de sa poche pour ses soins. Pour les soins concernés, ce montant tomberait vers zéro.", "Beaucoup de gens paient aussi une mutuelle, qui rembourse en moyenne 475 € par personne et par an. Si la Sécurité sociale remboursait tout, la mutuelle servirait à moins de choses ; l'effet sur son prix n'est pas chiffré dans les sources.", "Le coût supplémentaire pèserait sur la Sécurité sociale, donc sur les cotisations, les impôts ou des économies ailleurs. Il n'est pas chiffré ici."] },
+  "san-hop": { clair: "Embaucher beaucoup plus de soignants (infirmiers, aides-soignants, médecins…) dans les hôpitaux publics.",
+    moi: ["Pour un patient : plus de personnel disponible peut réduire l'attente, mais cela suppose de réussir à recruter. Les sources consultées ne mesurent pas cet effet.", "Pour un jeune attiré par ces métiers : plus de postes ouverts. L'effet dépend aussi des salaires et du nombre de places en formation, non chiffrés ici.", "Le coût pèse sur des hôpitaux publics déjà en déficit (2,9 Md€ en 2024), donc sur le budget de l'État et de la Sécurité sociale."] },
+  "san-cs": { clair: "Multiplier les lieux où plusieurs professionnels de santé (médecin, infirmier, kiné…) travaillent ensemble : maisons de santé, centres de santé.",
+    moi: ["Pour un patient : plus de chances de trouver un médecin ou un suivi près de chez soi, surtout là où il y en a peu. Les sources consultées ne mesurent pas cet effet.", "En avril 2021, la France comptait 1 740 maisons de santé et 455 centres de santé (chiffres anciens, pas de données plus récentes trouvées).", "Le coût de ces structures et le nombre à créer ne sont pas chiffrés ici."] },
+  "san-ars": { clair: "Les agences régionales de santé (ARS) sont des administrations de l'État qui organisent la santé dans chaque région : elles autorisent des établissements, répartissent des budgets et coordonnent hôpitaux et médecins. La mesure les supprimerait.",
+    moi: ["Pour un patient, le changement serait indirect : les décisions prises par les ARS (ouvrir, fermer ou financer un service) seraient prises par quelqu'un d'autre. Les programmes consultés ne disent pas qui.", "Les sources consultées n'indiquent ni les économies attendues, ni les effets sur l'accès aux soins.", "Dernier bilan complet trouvé (2011) : environ 9 330 agents et 41 Md€ de crédits gérés."] },
+  "edu-sal": { clair: "Augmenter le salaire des enseignants et rendre le métier plus attractif.",
+    moi: ["Un enseignant titulaire gagne en moyenne 2 920 € nets par mois (2023), un débutant en moyenne 2 280 €. Une revalorisation augmenterait ces montants ; de combien dépend du projet.", "Pour un élève : le but généralement avancé est d'attirer plus de candidats. Les sources consultées ne mesurent pas cet effet.", "Pour un contribuable : le coût dépend de l'ampleur de la hausse, non chiffré ici. Repère : la mission Enseignement scolaire représente 64,5 Md€ hors pensions."] },
+  "edu-rec": { clair: "Embaucher plus d'enseignants et de personnels dans les écoles, collèges et lycées.",
+    moi: ["Aujourd'hui, le budget 2026 prévoit net 4 018 postes d'enseignants en moins, car le nombre d'élèves baisse (environ 660 000 de moins d'ici 2029). La mesure irait à contre-courant.", "Pour un élève : des classes potentiellement moins chargées ou plus de remplaçants. Les sources consultées ne mesurent pas cet effet.", "Le nombre de postes et le coût de la mesure ne sont pas chiffrés ici."] },
+  "edu-rs": { clair: "Empêcher les moins de 15 ans d'avoir un compte sur les réseaux sociaux (TikTok, Instagram…).",
+    moi: ["Pour un adolescent de moins de 15 ans ou ses parents : la loi votée en juillet 2026 prévoyait cette interdiction, mais le Conseil constitutionnel a censuré cet article le 14 août. Elle ne s'applique donc pas telle quelle.", "Pour une personne de 18 ans ou plus : pas d'interdiction, mais une vérification d'âge pourrait en principe concerner tous les utilisateurs. Le Conseil a reproché à la loi de ne pas fixer de garanties pour cette vérification.", "Des députés doutaient aussi que l'interdiction soit applicable en pratique (contournement par VPN)."] },
+  "jeu-civ": { clair: "Rendre obligatoire, pour les jeunes, une période de service au profit de la collectivité (service civique ou service militaire). Aujourd'hui, le Service civique est volontaire.",
+    moi: ["Pour un jeune de 18 à 25 ans : aujourd'hui, les volontaires font une mission de 6 à 12 mois et touchent 620 € par mois. Un service obligatoire pourrait être différent ; les projets ne sont pas détaillés dans les sources consultées.", "Pour un étudiant ou un jeune qui travaille : l'effet sur les études et l'emploi n'est pas précisé.", "Une classe d'âge compte bien plus de jeunes que les 135 000 places visées en 2026. Le coût d'une obligation n'est pas chiffré ici."] },
+  "sec-pp": { clair: "Fixer une peine minimale obligatoire pour certaines infractions, surtout en cas de récidive : le juge ne pourrait pas descendre en dessous, sauf à justifier une exception.",
+    moi: ["Pour une personne jugée : moins de marge pour le juge d'adapter la peine à sa situation. C'est le principal point de débat juridique (l'individualisation des peines).", "Pour la société : selon les cas, des peines plus lourdes et un effet sur le nombre de détenus. Aucune évaluation chiffrée n'a été trouvée.", "Ce système a existé de 2007 à 2014, puis a été abrogé."] },
+  "sec-min": { clair: "Aujourd'hui, un mineur de 13 à 17 ans ne peut pas être condamné à plus de la moitié de la peine encourue par un adulte pour la même infraction : c'est l'« excuse de minorité ». La mesure supprimerait ce plafond pour les mineurs récidivistes.",
+    moi: ["Pour un mineur récidiviste de 13 à 17 ans : la peine maximale encourue ne serait plus limitée à la moitié de celle d'un adulte.", "Exemple : pour un délit puni de 10 ans de prison pour un adulte, le maximum pour un mineur est aujourd'hui de 5 ans (calcul indicatif).", "Pour une personne de plus de 18 ans : pas d'effet direct."] },
+  "sec-prox": { clair: "Mettre des policiers ou gendarmes présents en permanence dans les quartiers, qui patrouillent et connaissent les habitants.",
+    moi: ["Dans un quartier : plus de présence visible d'agents si les effectifs sont redéployés ou augmentés. Le nombre de postes n'est pas chiffré.", "Les sources consultées ne mesurent pas l'effet d'une police de proximité sur la délinquance.", "Si on ne crée pas de postes, ces agents ne sont plus affectés ailleurs : l'effet sur les autres missions n'est pas chiffré."] },
+  "sec-mo": { clair: "Mieux encadrer les contrôles d'identité et les opérations de maintien de l'ordre, notamment pour éviter les contrôles discriminatoires.",
+    moi: ["Pour une personne contrôlée : un contrôle ne peut déjà pas reposer sur l'apparence physique (Cour de cassation, 2016). Le Défenseur des droits propose d'écrire cette interdiction dans la loi et de garder une trace de chaque contrôle.", "Pour les agents : plus d'obligations de traçabilité ; le numéro de matricule est déjà obligatoire depuis 2014.", "Les sources consultées ne donnent pas de chiffres sur la part des personnes contrôlées selon les groupes."] },
+  "imm-pn": { clair: "La « préférence nationale » est l'idée de réserver certaines prestations (allocations, RSA…) aux Français ou de les servir en priorité. L'inscrire dans la Constitution lui donnerait la plus haute valeur juridique.",
+    moi: ["Pour un étranger en situation régulière qui vit et travaille en France : certaines aides pourraient lui être refusées ou conditionnées. Lesquelles dépend du projet.", "Pour un citoyen français : un accès prioritaire à ces prestations, dont la liste n'est pas définie dans les sources consultées.", "Le Conseil constitutionnel a rejeté en 2024 une demande de référendum en ce sens : il faudrait d'abord réviser la Constitution."] },
+  "imm-ds": { clair: "Aujourd'hui, un enfant né en France de parents étrangers devient français à 18 ans s'il y a vécu au moins 5 ans depuis ses 11 ans : c'est le « droit du sol ». La mesure supprimerait ou limiterait cette acquisition automatique.",
+    moi: ["Pour un jeune né en France de parents étrangers : il n'obtiendrait plus la nationalité à 18 ans de plein droit. Il faudrait passer par une autre procédure, si le projet en prévoit une.", "À Mayotte, la règle est déjà plus stricte depuis 2025 : les deux parents doivent avoir résidé régulièrement en France depuis un an.", "Selon un juriste cité par LCP, supprimer le droit du sol pourrait nécessiter une révision de la Constitution."] },
+  "imm-rf": { clair: "Le regroupement familial permet à un étranger installé légalement en France de faire venir son conjoint et ses enfants. La mesure le supprimerait ou le restreindrait fortement.",
+    moi: ["Pour un étranger en situation régulière : plus difficile, voire impossible, de faire venir sa famille.", "Aujourd'hui, il faut 18 mois de séjour régulier, des ressources suffisantes (au niveau du SMIC) et un logement adapté.", "Ordre de grandeur : entre 10 000 et 14 000 titres de séjour familiaux par an entre 2018 et 2021, des titres et non des personnes."] },
+  "imm-ref": { clair: "Faire voter directement les Français sur des règles d'immigration. Aujourd'hui, la Constitution ne prévoit pas ce thème parmi ceux qui peuvent faire l'objet d'un référendum.",
+    moi: ["Pour un électeur : voter directement sur la question plutôt que par l'intermédiaire d'élus, mais seulement si la Constitution est d'abord modifiée.", "La question qui serait posée n'est pas définie dans les sources consultées : l'effet concret dépendrait de ce qui serait voté.", "Une révision de la Constitution suppose l'accord des deux assemblées, puis un référendum ou un vote du Congrès."] },
+  "imm-quota": { clair: "Fixer un nombre maximum de personnes étrangères autorisées à s'installer en France chaque année, avec une limite sur les titres de séjour.",
+    moi: ["Un plafond joue surtout sur ce qu'il compte : en 2025, 384 230 premiers titres ont été délivrés, dont environ 118 000 pour des étudiants et 51 190 pour travailler.", "Exemple : un plafond de 200 000 titres par an serait environ 48 % sous le niveau de 2025 (calcul indicatif).", "Pour un étudiant ou un travailleur étranger : moins de titres disponibles s'ils sont inclus dans le plafond. Pour une entreprise : plus difficile de recruter à l'étranger. Les effets ne sont pas chiffrés ici."] },
+  "imm-ame": { clair: "L'AME est une aide de l'État qui paie les soins de personnes étrangères en situation irrégulière à faibles ressources, présentes en France depuis au moins trois mois. La mesure la supprimerait ou la limiterait aux urgences.",
+    moi: ["Pour les bénéficiaires (465 208 fin 2024) : un accès réduit aux soins courants, limité aux urgences et à un panier réduit selon le projet.", "Pour le budget : l'AME a coûté 1 387 M€ en 2024. Une réduction du panier a été estimée à environ 410 M€ d'économie dans un amendement sénatorial de 2023.", "Les sources consultées n'évaluent pas les effets sur la santé ni sur le fonctionnement des hôpitaux."] },
+  "imm-reg": { clair: "Donner un titre de séjour à des travailleurs étrangers sans papiers qui vivent déjà en France.",
+    moi: ["Pour un travailleur sans papiers : accès à un statut légal, à un contrat déclaré et aux droits associés.", "En 2025, 28 610 régularisations ont été accordées (−10,1 %). Les sources consultées ne disent pas combien de personnes seraient concernées par la mesure.", "Pour l'État et la Sécurité sociale : des cotisations et des prestations en plus. Non chiffré ici."] },
+  "imm-exp": { clair: "Faire partir de France les étrangers condamnés ou frappés d'une obligation de quitter le territoire français (OQTF), sans exception.",
+    moi: ["Une OQTF est un ordre de quitter la France. En 2024, 129 833 ont été prononcées et 21 601 éloignements ont été exécutés (environ 17 pour 100, ordre de grandeur : les deux chiffres ne portent pas sur les mêmes personnes).", "Selon LCP, un frein pratique est l'accord des pays d'origine pour reprendre leurs ressortissants.", "Pour une personne en situation régulière : pas d'effet direct."] },
+  "imm-remi": { clair: "Le mot « remigration » désigne l'idée d'organiser le retour dans leur pays d'origine d'étrangers déjà installés en France. Il n'a pas de définition officielle : il faut regarder de près ce que chaque projet met derrière.",
+    moi: ["Qui serait concerné n'est pas défini dans les sources consultées : uniquement des personnes en situation irrégulière, ou aussi des personnes en situation régulière ? Cela change tout.", "Aujourd'hui, 24 985 éloignements ont eu lieu en 2025. La mesure irait au-delà selon les projets.", "Selon LCP, les expulsions dépendent de la coopération des pays d'origine."] },
+  "eco-smic": { clair: "Le SMIC est le salaire minimum légal : aucun salarié ne peut être payé moins. La mesure l'augmenterait fortement.",
+    moi: ["Pour un salarié payé au SMIC : le net passerait de 1 443 € par mois à 1 700 € dans l'exemple évoqué dans le débat, soit environ 18 % de plus (calcul indicatif).", "Mais tout ne se retrouve pas dans la poche : la prime d'activité baisse et l'impôt peut augmenter. Pour un couple avec un seul salaire, seul un quart d'une hausse de 10 % du SMIC augmente le revenu net (France Stratégie).", "Ce sont d'abord les employeurs qui paient. Les estimations divergent : selon l'Institut Montaigne, 230 000 à 380 000 emplois seraient perdus ; la Fondation Jean-Jaurès chiffre un coût public bien plus faible. Ces études portent sur un scénario de 2024.", "Pour une personne au-dessus du SMIC : pas de gain direct ; les effets indirects (prix, impôts) ne sont pas tranchés par les sources officielles."] },
+  "eco-fort": { clair: "Faire payer davantage d'impôt aux personnes qui possèdent un très gros patrimoine (immobilier, actions, entreprises). La « taxe Zucman » est un impôt minimum de 2 % par an pour les patrimoines de plus de 100 millions d'euros.",
+    moi: ["Pour la grande majorité des gens : pas d'impôt supplémentaire direct. Environ 1 800 foyers seraient concernés par la taxe Zucman.", "L'argent irait au budget de l'État : 15 à 20 Md€ par an selon ses défenseurs, environ 5 Md€ selon ses opposants. Cet écart est au cœur du débat.", "Cette taxe n'existe pas aujourd'hui : elle a été rejetée plusieurs fois au Parlement."] },
+  "eco-dep": { clair: "L'État dépense plus qu'il ne gagne : c'est le déficit. Réduire fortement la dépense publique, c'est faire des économies sur les services publics, les aides ou l'administration.",
+    moi: ["Chaque économie touche quelqu'un : un service public (santé, école, police), une aide ou des postes, selon ce que le projet décide de réduire.", "Ordre de grandeur : ramener le déficit de 5,1 % à 3 % du PIB demande environ 2,1 points de PIB d'économies (calcul indicatif).", "La dette publique atteint 115,7 % du PIB ; elle est remboursée avec les impôts futurs."] },
+  "eco-chom": { clair: "L'assurance chômage verse un revenu à une personne qui perd son emploi, pendant une durée limitée. Durcir les règles, c'est réduire cette durée ou rendre l'accès plus difficile.",
+    moi: ["Pour un jeune qui débute : il faut avoir travaillé 130 jours (environ 6 mois) sur les 24 derniers mois pour ouvrir un droit. Durcir cette condition retarderait ou supprimerait l'accès.", "Aujourd'hui, la durée maximale est de 18 mois avant 55 ans ; une durée plus courte, c'est un revenu de remplacement qui s'arrête plus tôt.", "Les effets sur les dépenses et sur le retour à l'emploi ne sont pas chiffrés ici."] },
+  "eco-imp": { clair: "Réduire l'impôt payé par les ménages, les familles ou les entreprises.",
+    moi: ["L'impôt sur le revenu compte 5 tranches, de 0 % à 45 %. Un étudiant ou un jeune avec un petit revenu paie souvent peu ou pas d'impôt sur le revenu : une baisse de cet impôt le concerne peu directement.", "Moins d'impôt, c'est moins de recettes pour l'État. Avec un déficit de 5,1 % du PIB, il faudrait des économies ou d'autres recettes.", "Repères : l'impôt sur le revenu représente en moyenne 4,2 % du revenu disponible des ménages."] },
+  "eco-32": { clair: "La durée légale du travail est de 35 heures par semaine : au-delà, ce sont des heures supplémentaires. Passer à 32 heures abaisserait ce seuil de 3 heures.",
+    moi: ["Pour un salarié à temps plein : le seuil de déclenchement des heures supplémentaires baisserait de 8,6 % (calcul indicatif). Exemple : quatre jours de 8 heures.", "Ce que cela change sur le salaire et sur le temps réellement travaillé dépend de la loi et des accords d'entreprise, non précisés ici.", "Les sources officielles consultées ne chiffrent ni les effets sur l'emploi ni le coût pour les entreprises."] },
+  "eco-prix": { clair: "Empêcher que le prix de certains produits du quotidien (alimentation, énergie, carburant…) augmente, en le plafonnant ou en le négociant avec l'État.",
+    moi: ["Pour un consommateur : un prix plus bas ou plus stable sur les produits concernés. La liste n'est pas définie dans les sources consultées.", "Limites évoquées : liberté d'entreprendre et droit européen. Les effets économiques ne sont pas analysés par la source.", "Ce n'est pas nouveau : l'État peut déjà bloquer des prix en cas de crise, pour six mois au maximum (carburants, gel hydroalcoolique)."] },
+  "eg-nuc": { clair: "Fermer progressivement les centrales nucléaires et les remplacer par d'autres sources d'électricité ou par une baisse de la consommation.",
+    moi: ["Aujourd'hui, plus des deux tiers de l'électricité produite en France vient du nucléaire (68,1 %). Sortir du nucléaire, c'est remplacer cette électricité.", "L'électricité française est déjà à 95,2 % bas carbone : l'effet sur le climat dépend de ce qui remplace le nucléaire.", "Les effets sur la facture et sur la sécurité d'approvisionnement ne sont pas chiffrés dans les sources consultées."] },
+  "eg-enr": { clair: "Construire beaucoup plus d'éoliennes et de panneaux solaires pour produire de l'électricité.",
+    moi: ["Aujourd'hui, les renouvelables fournissent 27 % de l'électricité produite en France.", "Pour un habitant : de nouveaux équipements près de chez soi (éolien terrestre, solaire au sol ou sur bâtiment), et des parcs en mer : 15 GW visés en 2035 contre moins de 1 GW aujourd'hui.", "L'effet sur la facture n'est pas chiffré dans les sources consultées."] },
+  "eg-plan": { clair: "Un grand plan où l'État investit chaque année des dizaines de milliards d'euros pour la transition écologique : rénover les logements, développer des transports moins polluants, soutenir les nouvelles énergies.",
+    moi: ["Pour un ménage : plus d'aides, ou des aides plus élevées, pour rénover son logement ou changer de véhicule.", "Pour un contribuable : ces aides sont financées par le budget de l'État, donc par l'impôt ou la dette. Selon France Stratégie, il faudrait environ 66 Md€ par an d'investissements supplémentaires d'ici 2030, dont environ la moitié financée par l'État selon le rapport de 2023.", "Selon France Stratégie (2024), sans aide publique, seul un tiers des investissements en bâtiment et en transport routier serait rentable."] },
+  "ins-6r": { clair: "Remplacer la Constitution actuelle (Ve République, 1958) par une nouvelle, qui redéfinirait les pouvoirs du Président, du Parlement et des citoyens.",
+    moi: ["Au quotidien (impôts, santé, retraites), aucun effet direct : c'est le cadre dans lequel les lois sont faites qui changerait.", "Le contenu varie selon les projets (plus de pouvoir au Parlement, référendums, proportionnelle…) : il n'est pas détaillé ici.", "Un changement de Constitution passe par l'article 89 ou par l'article 11, dont l'usage pour réviser la Constitution est contesté."] },
+  "ins-prop": { clair: "Aujourd'hui, chaque circonscription élit un député au scrutin à deux tours : celui qui arrive en tête gagne. La proportionnelle attribue des sièges aux partis en proportion de leur nombre de voix.",
+    moi: ["Pour un électeur : un vote pour un parti qui n'arrive jamais en tête dans sa circonscription peut aujourd'hui ne donner aucun siège ; avec une part de proportionnelle, il pourrait en donner.", "Pour l'Assemblée : la répartition des sièges entre partis serait différente. Les sources consultées ne chiffrent aucune projection.", "Le résultat dépend des détails : part de proportionnelle, seuil, taille des circonscriptions."] },
+  "ins-ric": { clair: "Un référendum d'initiative citoyenne permettrait à des citoyens, en réunissant assez de signatures, de faire voter une question par référendum. Il n'existe pas en France aujourd'hui.",
+    moi: ["Pour un citoyen : la possibilité de lancer ou de soutenir un sujet sans passer par les élus, avec un nombre de signatures à fixer.", "Aujourd'hui, le référendum d'initiative partagée exige le soutien d'un cinquième des parlementaires et d'un dixième des électeurs inscrits.", "Les sujets autorisés et le seuil de signatures varient selon les projets, non détaillés ici."] },
+  "ins-49": { clair: "Le 49.3 est un article de la Constitution qui permet au Premier ministre de faire adopter un texte sans vote des députés, sauf si une motion de censure fait tomber le gouvernement.",
+    moi: ["Cela concerne la façon dont les lois, surtout le budget, sont adoptées. Sans le 49.3, chaque texte serait voté par l'Assemblée, ce qui peut rendre l'adoption plus incertaine si le gouvernement n'a pas de majorité.", "Pas d'effet direct sur la vie quotidienne : l'effet passe par le contenu des lois qui seraient adoptées ou non.", "Le supprimer demande de réviser la Constitution."] },
+  "ins-ue": { clair: "Aujourd'hui, quand une règle européenne et une règle française se contredisent, la règle européenne l'emporte : c'est la « primauté du droit de l'Union ». La mesure permettrait à la France de ne pas appliquer certaines règles européennes.",
+    moi: ["Pour un citoyen : l'effet dépend des règles concernées. Les sources consultées ne les listent pas.", "En pratique, ne pas appliquer une règle ouvre un conflit avec la Cour de justice de l'Union ; la responsabilité de l'État peut être engagée.", "Le Conseil constitutionnel a déjà posé une limite au nom de l'« identité constitutionnelle » de la France (2021)."] },
+  "ins-int": { clair: "Aller plus loin dans le partage de décisions et de budgets entre pays européens : emprunter ensemble, comme pour le plan de relance de 2020, et supprimer le droit de veto, c'est-à-dire la possibilité pour un pays de bloquer une décision.",
+    moi: ["Une dette commune est remboursée via le budget de l'Union auquel la France contribue : le plan de relance de 2020 sera remboursé de 2028 à 2058. La France en a reçu 40 Md€ de subventions.", "Sans droit de veto, un pays peut se retrouver en minorité sur un sujet qu'il refuse, et les décisions se prennent plus facilement.", "Les règles de vote exactes ne sont pas sourcées ici (voir « À savoir »)."] },
+  "ins-voile": { clair: "Interdire le voile dans de nouveaux lieux, par exemple pour les mineures dans l'espace public ou à l'université. Aujourd'hui, il est interdit à l'école publique (2004) ; dissimuler son visage est interdit dans l'espace public (2010).",
+    moi: ["Pour une femme ou une jeune fille qui porte le voile : les lieux où elle ne pourrait plus le porter s'élargiraient selon le projet (université, espace public, mineures).", "Pour un étudiant de plus de 18 ans : concerné seulement si l'interdiction vise l'université.", "Des mesures proches ont été proposées sans aboutir (voile des mineures, burkini, signes religieux dans le sport). En 1989, le Conseil d'État avait jugé le voile non incompatible avec la laïcité en soi."] }
+};
+Object.keys(CM).forEach((k) => { EXH[k] = Object.assign(EXH[k] || {}, CM[k]); });
+
+function explainBlock(id) {
+  const e = EX[id];
+  if (!e) return "";
+  const h = EXH[id] || {};
+  const gaps = [];
+  const keep = (arr) => (arr || []).filter(([t, s]) => { if (!s) { gaps.push(t); return false; } return true; });
+  const now = keep(e.now);
+  const change = keep(e.change);
+  const how = keep(e.how);
+  const li = ([t, s]) => `<li>${esc(t)} ${srcChips(s)}</li>`;
+  const sec = (title, arr, extra) => (arr.length || extra)
+    ? `<div class="exs"><h4>${title}</h4>${arr.length ? `<ul>${arr.map(li).join("")}</ul>` : ""}${extra || ""}</div>`
+    : "";
+  const tb = h.table ? `<table class="tb"><tbody>${h.table.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table>` : "";
+  const kf = h.key ? `<div class="kf">${h.key.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>` : "";
+  const gp = gaps.length ? `<div class="exs gap"><h4>À savoir</h4><ul>${gaps.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
+  const cl = h.clair ? `<div class="exs clair"><h4>En clair</h4><p>${esc(h.clair)}</p></div>` : "";
+  const mo = h.moi && h.moi.length ? `<div class="exs moi"><h4>Pour moi, concrètement</h4><ul>${h.moi.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
+  const tech = `<details class="tech"><summary>Chiffres officiels, situation actuelle et sources</summary>${h.bref ? `<p class="bref">${esc(h.bref)}</p>` : ""}${kf}${sec("Aujourd'hui", now, tb)}${sec("Ce que changerait la mesure", change)}${sec("Comment ça se décide", how)}${gp}<p class="exn">Point de départ officiel, pas une prévision. Chiffres vérifiés le 8 novembre 2026. « Calcul indicatif » : simple opération sur les chiffres cités.</p></details>`;
+  return `<details class="ex"><summary>Comprendre cette mesure</summary>${cl}${mo}${tech}</details>`;
+}
+
+function propCard(p) {
+  const a = state.ans[p.id] || 0;
+  return `<div class="q" id="m-${p.id}">
+    <p class="qt" id="qt-${p.id}">${esc(p.text)}</p>
+    <div class="qa" role="group" aria-labelledby="qt-${p.id}">
+      <button class="opt" data-ans="${p.id}" data-v="1" data-key="a-${p.id}-pour" aria-pressed="${a === 1}">Pour</button>
+      <button class="opt" data-ans="${p.id}" data-v="-1" data-key="a-${p.id}-contre" aria-pressed="${a === -1}">Contre</button>
+    </div>
+    ${explainBlock(p.id)}
+  </div>`;
+}
+
+function choixView() {
+  const n = answered().length;
+  return `
+    <div class="head">
+      <h2>Mes priorités</h2>
+      <p>${P.length} mesures tirées des programmes. Pour chacune, indique si tu es pour ou contre ; touche à nouveau pour retirer ta réponse. Celles que tu passes ne comptent pas. Sous chaque mesure, « Comprendre cette mesure » explique en clair ce qu'elle veut dire et ce qu'elle changerait concrètement ; les chiffres officiels et les sources sont en dessous, pour vérifier.</p>
+      <p>Les candidats ne sont volontairement pas nommés à cette étape, pour que tu juges la mesure et non la personne. Ils apparaissent dans le résultat, avec leurs sources.</p>
+    </div>
+    ${jumpRow("Aller à un thème", THEMES.filter((th) => P.some((p) => p.theme === th.id)).map((th) => ["qs-" + th.id, TS[th.id], th.name]))}
+    ${THEMES.map((th) => {
+      const ps = P.filter((p) => p.theme === th.id);
+      return ps.length ? `<section class="qsec" id="qs-${th.id}" tabindex="-1" aria-labelledby="q-${th.id}"><h3 id="q-${th.id}" class="hh">${ico(th.id)}${esc(th.name)}</h3>${ps.map(propCard).join("")}</section>` : "";
+    }).join("")}
+    <p class="reset"><button class="btn" id="reset" type="button">Effacer mes réponses</button></p>
+    <div class="stick"><div class="prog" aria-hidden="true"><i id="progi" style="width:${(n / P.length * 100).toFixed(1)}%"></i></div><span id="count">${countText(n)}</span><button class="go-res" data-sub="res">Voir mon résultat</button></div>`;
+}
+
+function scoreAll() {
+  const ans = answered();
+  const ord = { a: 0, d: 1, u: 2 };
+  return C.map((c) => {
+    let A = 0, D = 0, U = 0;
+    const rows = ans.map((p) => {
+      const s = p.st[c.id];
+      const v = state.ans[p.id];
+      if (!s) { U++; return { p, k: "u" }; }
+      if (s[0] === v) { A++; return { p, k: "a", s }; }
+      D++; return { p, k: "d", s };
+    }).sort((x, y) => ord[x.k] - ord[y.k]);
+    return { c, A, D, U, net: A - D, rows };
+  }).sort((x, y) => y.net - x.net || y.A - x.A || x.c.name.localeCompare(y.c.name, "fr"));
+}
+
+const KL = { a: "✓ Accord", d: "✕ Désaccord", u: "– Pas de position comparable documentée" };
+function rowLi(x) {
+  const s = x.s;
+  return `<li class="k-${x.k}"><span class="tag">${KL[x.k]}</span><span>${esc(x.p.text)}${s && s[2] ? ` <em>(${esc(s[2])})</em>` : ""}${s ? " " + srcChips(s[1]) : ""}</span><small>Ta réponse : ${state.ans[x.p.id] === 1 ? "pour" : "contre"}</small></li>`;
+}
+
+function baroRow(r, n) {
+  const a = (r.A / n * 100).toFixed(1);
+  const d = (r.D / n * 100).toFixed(1);
+  return `<li class="bar-row" style="--pc:${col(r.c)}"><details>
+    <summary>
+      <span class="bn2">${av(r.c, 38)}<span class="bn"><b>${esc(r.c.name)}</b>${pill(r.c)}</span></span>
+      <span class="meter" role="img" aria-label="${pl(r.A, "accord")}, ${pl(r.D, "désaccord")}, ${r.U} sans position comparable, sur ${pl(n, "réponse")}"><span class="ma" style="width:${a}%"></span><span class="md" style="width:${d}%"></span></span>
+      <span class="bt"><b>${pl(r.A, "accord")}</b> · ${pl(r.D, "désaccord")} · ${r.U} sans position comparable</span>
+    </summary>
+    <ul class="why">${r.rows.map(rowLi).join("")}</ul>
+  </details></li>`;
+}
+
+function resView() {
+  const n = answered().length;
+  if (!n) {
+    return `<div class="head"><h2>Mon résultat</h2><p>Tu n'as pas encore répondu. Retourne dans « Mes choix » et réponds à quelques mesures.</p></div>`;
+  }
+  const rs = scoreAll();
+  const cover = C.map((c) => `${esc(c.name)} : ${P.filter((p) => p.st[c.id]).length}`).join(" · ");
+  const fiab = C.map((c) => { const s = solid(c); return `${esc(c.name)} ${s.n}/${s.m}`; }).join(" · ");
+  return `
+    <div class="head">
+      <h2>Mon baromètre</h2>
+      <p>Candidats classés d'après tes ${pl(n, "réponse")} : accords moins désaccords, sur les positions documentées. Ce n'est pas une recommandation de vote.</p>
+      ${n < 8 ? `<p class="warn">Avec ${pl(n, "réponse")} seulement, le résultat est très fragile. Plus tu réponds, plus il est parlant.</p>` : ""}
+    </div>
+    <ol class="baro">${rs.map((r) => baroRow(r, n)).join("")}</ol>
+    <details class="how">
+      <summary>Comment lire ce résultat</summary>
+      <div class="howb">
+        <p><b>Accord</b> : le candidat porte la mesure que tu soutiens, ou rejette celle que tu refuses. <b>Désaccord</b> : il défend l'inverse. <b>Pas de position comparable documentée</b> : aucune position équivalente n'a été trouvée, ce qui ne veut pas dire qu'il s'y oppose.</p>
+        <p>Le classement ne tient compte ni de la faisabilité des mesures, ni de leur chiffrage, ni du poids que chaque sujet a pour toi. Il dépend aussi des ${P.length} mesures retenues : d'autres questions donneraient un autre résultat.</p>
+        <p>Positions documentées par candidat, sur ${P.length} mesures : ${cover}. Un candidat moins documenté a mécaniquement moins d'accords possibles.</p>
+        <p>Fiabilité : faits des fiches appuyés par au moins une source de presse, par candidat : ${fiab}. Certaines positions datent du programme de 2022 ; c'est indiqué dans le détail.</p>
+        <p>Onze candidats seulement sont couverts ; les autres candidats déclarés ne sont pas dans ce baromètre.</p>
+      </div>
+    </details>
+    <p class="reset"><button class="btn" id="reset" type="button">Effacer mes réponses</button></p>`;
+}
+
+function legendHtml() {
+  return `<span><a class="src p" href="#" onclick="return false" tabindex="-1">Presse</a> source de presse ou officielle</span>` +
+    `<span><a class="src c" href="#" onclick="return false" tabindex="-1">Comparateur</a> comparateur en ligne, à recouper</span>`;
+}
+
+function homeView() {
+  const n = answered().length;
+  const ex = P.filter((p) => EX[p.id]);
+  return `
+    <section class="hero">
+      <h2>Comprendre les programmes, mesure par mesure</h2>
+      <p>Les positions de onze candidats sur huit thèmes, chacune avec sa source. Pour chaque mesure du baromètre : ce qu'elle veut dire en clair, ce qu'elle changerait concrètement pour moi, puis les chiffres officiels. Aucune recommandation de vote.</p>
+      <button class="cta" data-go="p" data-key="e-p">${n ? "Reprendre mon baromètre" : "Faire mon baromètre"}</button>
+      <p class="hint">${n ? esc(countText(n)) + "." : P.length + " mesures, pour ou contre. Les candidats ne sont pas nommés pendant les choix."}</p>
+    </section>
+    <section class="hub" aria-labelledby="h-th">
+      <h3 id="h-th">Huit thèmes</h3>
+      <div class="tiles">${THEMES.map((t) => { const k = P.filter((p) => p.theme === t.id).length; return `<button class="tile" data-go="t-${t.id}" data-key="e-t-${t.id}">${ico(t.id)}<span class="tx"><b>${esc(t.name)}</b><small>${k} mesure${k > 1 ? "s" : ""} au baromètre</small></span></button>`; }).join("")}</div>
+    </section>
+    <section class="hub" aria-labelledby="h-ca">
+      <h3 id="h-ca">Onze candidats <small>par ordre alphabétique</small></h3>
+      <div class="tiles">${C.map((c) => `<button class="tile" data-go="c-${c.id}" data-key="e-c-${c.id}">${av(c, 40)}<span class="tx"><b>${esc(c.name)}</b><small>${esc(pshort(c))}</small></span></button>`).join("")}</div>
+    </section>
+    <section class="hub" aria-labelledby="h-mes">
+      <h3 id="h-mes">Comprendre une mesure</h3>
+      <p>Pour chacune des ${ex.length} mesures : ce qu'elle veut dire en clair, ce qu'elle changerait concrètement, puis les chiffres officiels. Un choix ouvre la mesure dans le baromètre.</p>
+      <details class="how"><summary>Voir les ${ex.length} mesures, par thème</summary>
+        ${THEMES.map((th) => { const ps = ex.filter((p) => p.theme === th.id); return ps.length ? `<h4 class="tag mh">${esc(th.name)}</h4><ul class="mlist">${ps.map((p) => `<li><button class="rowb" data-measure="${p.id}" data-key="m-${p.id}"><span>${esc(p.text)}</span></button></li>`).join("")}</ul>` : ""; }).join("")}
+      </details>
+    </section>
+    <section class="hub" aria-labelledby="h-rep">
+      <h3 id="h-rep">Repères</h3>
+      <dl class="dates">
+        <div><dt>Parrainages, au plus tard</dt><dd>12 mars 2027</dd></div>
+        <div><dt>Premier tour</dt><dd>18 avril 2027</dd></div>
+        <div><dt>Second tour</dt><dd>2 mai 2027</dd></div>
+      </dl>
+      <p class="legend">${legendHtml()}</p>
+    </section>`;
+}
+
+function renderBar() {
+  ["home", "theme", "cand", "baro"].forEach((v) => {
+    const t = document.getElementById("tab-" + v);
+    if (state.view === v) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
+  });
+  const st = document.getElementById("strip");
+  let html = "", label = "";
+  if (state.view === "theme") {
+    label = "Choisir un thème";
+    html = THEMES.map((t) => `<button class="chip" data-go="t-${t.id}" data-key="t-${t.id}" aria-label="${esc(t.name)}" aria-pressed="${t.id === state.theme}">${esc(TS[t.id])}</button>`).join("");
+  } else if (state.view === "cand") {
+    label = "Choisir un candidat";
+    html = C.map((x) => `<button class="chip" data-go="c-${x.id}" data-key="c-${x.id}" aria-label="${esc(x.name)}" aria-pressed="${x.id === state.cand}">${dot(x)}${esc(sn(x))}</button>`).join("");
+  } else if (state.view === "baro") {
+    label = "Étape du baromètre";
+    html = baroNav();
+  }
+  st.hidden = !html;
+  st.setAttribute("aria-label", label);
+  st.innerHTML = html;
+  const on = st.querySelector('[aria-pressed="true"]');
+  if (on && !st.hidden) st.scrollLeft = Math.max(0, on.offsetLeft - (st.clientWidth - on.offsetWidth) / 2);
+  document.documentElement.style.setProperty("--barh", document.getElementById("bar").offsetHeight + "px");
+}
+
+function render() {
+  renderBar();
+  document.getElementById("app").innerHTML = state.view === "home" ? homeView() : state.view === "theme" ? themeView() : state.view === "cand" ? candView() : (state.sub === "res" ? resView() : choixView());
+  if (lastFocus) {
+    const el = document.querySelector(`[data-key="${lastFocus}"]`);
+    if (el) el.focus({ preventScroll: true });
+    lastFocus = null;
+  }
+}
+
+let firstRoute = true, pendingMeasure = null, holdUntil = 0;
+const bar = () => document.getElementById("bar");
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Remonte au début du contenu (juste sous la barre), sans toucher au haut de page si on y est déjà. */
+function toContent() {
+  const y = document.getElementById("top").getBoundingClientRect().bottom + window.scrollY;
+  holdUntil = performance.now() + 400;
+  bar().classList.remove("away");
+  if (window.scrollY > y) window.scrollTo({ top: y });
+}
+
+function jumpTo(el, focusEl) {
+  if (!el) return;
+  holdUntil = performance.now() + 1100;
+  bar().classList.remove("away");
+  el.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
+  (focusEl || el).focus({ preventScroll: true });
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  if (h === "p") { state.view = "baro"; }
+  else if (h.startsWith("t-") && THEMES.some((t) => "t-" + t.id === h)) { state.view = "theme"; state.theme = h.slice(2); }
+  else if (h.startsWith("c-") && C.some((c) => "c-" + c.id === h)) { state.view = "cand"; state.cand = h.slice(2); }
+  else { state.view = "home"; }
+  render();
+  if (pendingMeasure) {
+    const q = document.getElementById("m-" + pendingMeasure);
+    pendingMeasure = null;
+    if (q) {
+      const d = q.querySelector("details.ex");
+      if (d) d.open = true;
+      jumpTo(q, d && d.querySelector("summary"));
+    }
+  } else if (!firstRoute) {
+    toContent();
+  }
+  firstRoute = false;
+}
+
+function go(h) {
+  if (location.hash === "#" + h) route(); else location.hash = h;
+}
+
+document.addEventListener("click", (e) => {
+  const ansBtn = e.target.closest("[data-ans]");
+  if (ansBtn) {
+    const id = ansBtn.dataset.ans;
+    const v = Number(ansBtn.dataset.v);
+    if (state.ans[id] === v) delete state.ans[id]; else state.ans[id] = v;
+    save();
+    ansBtn.closest(".qa").querySelectorAll("[data-ans]").forEach((b) => b.setAttribute("aria-pressed", String(state.ans[id] === Number(b.dataset.v))));
+    const cnt = document.getElementById("count");
+    if (cnt) cnt.textContent = countText(answered().length);
+    const pg = document.getElementById("progi");
+    if (pg) pg.style.width = (answered().length / P.length * 100).toFixed(1) + "%";
+    const rc = document.querySelector('#strip [data-sub="res"]');
+    if (rc) rc.textContent = resLabel();
+    return;
+  }
+  const jb = e.target.closest("[data-jump]");
+  if (jb) {
+    jumpTo(document.getElementById(jb.dataset.jump));
+    return;
+  }
+  const mb = e.target.closest("[data-measure]");
+  if (mb) {
+    pendingMeasure = mb.dataset.measure;
+    state.sub = "choix";
+    go("p");
+    return;
+  }
+  const subBtn = e.target.closest("[data-sub]");
+  if (subBtn) {
+    state.sub = subBtn.dataset.sub;
+    lastFocus = "sub-" + state.sub;
+    render();
+    toContent();
+    return;
+  }
+  if (e.target.id === "reset") {
+    state.ans = {};
+    save();
+    lastFocus = "sub-" + state.sub;
+    render();
+    return;
+  }
+  const tab = e.target.closest("[data-view]");
+  if (tab) {
+    lastFocus = tab.dataset.key;
+    go(tab.dataset.view === "home" ? "accueil" : tab.dataset.view === "theme" ? "t-" + state.theme : tab.dataset.view === "cand" ? "c-" + state.cand : "p");
+    return;
+  }
+  const nav = e.target.closest("[data-go]");
+  if (nav) {
+    lastFocus = nav.dataset.key;
+    go(nav.dataset.go);
+    return;
+  }
+  if (e.target.id === "show-all") {
+    state.hidden.clear();
+    state.filterOpen = true;
+    lastFocus = "show-all";
+    render();
+  }
+});
+
+document.addEventListener("change", (e) => {
+  const id = e.target.dataset && e.target.dataset.filter;
+  if (!id) return;
+  if (e.target.checked) state.hidden.delete(id); else state.hidden.add(id);
+  state.filterOpen = true;
+  lastFocus = null;
+  render();
+  const again = document.getElementById("f-" + id);
+  if (again) again.focus({ preventScroll: true });
+});
+
+document.addEventListener("toggle", (e) => {
+  if (e.target.id === "filter") state.filterOpen = e.target.open;
+}, true);
+
+/* La barre se range quand on descend et revient dès qu'on remonte. */
+let lastY = window.scrollY;
+window.addEventListener("scroll", () => {
+  const y = window.scrollY, b = bar();
+  if (performance.now() < holdUntil) { lastY = y; return; }
+  const dy = y - lastY;
+  if (Math.abs(dy) < 8) return;
+  lastY = y;
+  if (dy > 0 && y > 220 && !b.contains(document.activeElement)) b.classList.add("away");
+  else if (dy < 0 || y <= 220) b.classList.remove("away");
+}, { passive: true });
+window.addEventListener("resize", () => document.documentElement.style.setProperty("--barh", bar().offsetHeight + "px"));
+
+/* Mode clair ou sombre : suit l'appareil tant qu'on n'a pas choisi, puis garde le choix. */
+const THEME_KEY = "prog2027-theme";
+const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const darkNow = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+function paintTheme() {
+  const b = document.getElementById("themebtn"), d = darkNow();
+  b.innerHTML = d ? SUN : MOON;
+  b.setAttribute("aria-label", d ? "Passer en mode clair" : "Passer en mode sombre");
+  b.title = d ? "Mode clair" : "Mode sombre";
+}
+try { const t = localStorage.getItem(THEME_KEY); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+document.getElementById("themebtn").addEventListener("click", () => {
+  const next = darkNow() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  paintTheme();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintTheme);
+new MutationObserver(paintTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+paintTheme();
+
+load();
+window.addEventListener("hashchange", route);
+route();
+</script>

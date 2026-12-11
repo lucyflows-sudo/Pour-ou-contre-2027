@@ -1,0 +1,33 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch();
+  for (const scheme of ['light','dark']) {
+    const ctx = await b.newContext({ viewport: { width: 400, height: 800 }, colorScheme: scheme });
+    const p = await ctx.newPage();
+    const errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    p.on('console', m => { if (m.type()==='error') errs.push('console:'+m.text()); });
+    await p.goto('file://' + process.cwd() + '/../index.html#p');
+    await p.waitForTimeout(500);
+    const r = await p.evaluate(() => {
+      const ids = P.map(x=>x.id);
+      const noEX = ids.filter(i=>!EX[i]), noEXH = ids.filter(i=>!EXH[i]);
+      const badSrc = [];
+      const unsourcedOnly = [];
+      ids.forEach(i => { ['now','change','how'].forEach(k => (EX[i]&&EX[i][k]||[]).forEach(([t,s]) => { (s?s.split(','):[]).forEach(x=>{ if(!S[x]) badSrc.push(i+':'+x); }); })); 
+        if (EXH[i] && (EXH[i].key||[]).length<2) unsourcedOnly.push(i+' keys='+EXH[i].key.length); });
+      document.querySelectorAll('details.ex').forEach(d => d.open = true);
+      const exs = [...document.querySelectorAll('details.ex')];
+      return { n: ids.length, exCount: exs.length, noEX, noEXH, badSrc, fewKeys: unsourcedOnly,
+        bad: exs.filter(d => /undefined|\[object/.test(d.textContent)).length,
+        overflow: document.documentElement.scrollWidth > innerWidth };
+    });
+    await p.goto('file://' + process.cwd() + '/../index.html#accueil');
+    await p.waitForTimeout(300);
+    const h = await p.evaluate(() => { document.querySelector('#h-mes').parentElement.querySelector('details').open = true; return { overflow: document.documentElement.scrollWidth > innerWidth, rows: document.querySelectorAll('#h-mes ~ details .rowb').length, hero: document.querySelector('.hero p').innerText }; });
+    console.log(scheme, JSON.stringify(r), JSON.stringify(h), errs);
+    if (scheme==='light') { await p.screenshot({ path: 'home30.png', fullPage: false }); }
+    await ctx.close();
+  }
+  await b.close();
+})();

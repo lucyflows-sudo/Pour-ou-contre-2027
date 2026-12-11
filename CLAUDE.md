@@ -1,0 +1,63 @@
+# Qui propose quoi — Présidentielle 2027
+
+Application web d'une seule page (un seul fichier `index.html`, ~190 Ko, sans build ni dépendance). Elle aide les citoyens à comprendre les programmes des candidats et ce que chaque mesure changerait, avec des sources. Projet personnel, en français. Données arrêtées au 8 novembre 2026.
+
+## Objectif
+1. Naviguer par thème (8) ou par candidat (11), chaque position avec sa source.
+2. Baromètre pour/contre aveugle (40 mesures, candidats non nommés pendant les choix) qui indique quel candidat est le plus proche des convictions de la personne. **Jamais une recommandation de vote.**
+3. Objectif principal : expliquer chaque mesure en langage simple, avec des sources officielles, et dire ce qu'elle changerait par rapport à la situation actuelle. Public visé : des adultes dès 18 ans, sans culture technique.
+
+## Règles éditoriales (à ne pas casser)
+- **Équilibre** : même structure de fiche pour tous les candidats, ordre alphabétique par nom, couleurs de parti appliquées de la même façon, aucun jugement.
+- **Chaque fait a une source** (`S[id]`). Un fait sans source va dans l'encadré « À savoir » (source vide `""`), jamais dans le corps des fiches.
+- Deux types de source : `"p"` = presse ou officiel (pastille pleine), `"c"` = comparateur ou think-tank (pastille en pointillés).
+- **Dire les lacunes** : « non chiffré ici », « dépend du projet », données anciennes signalées (ARS 2011, centres de santé 2021, règles de vote UE non sourcées).
+- Un « calcul indicatif » est une opération simple sur des chiffres cités, et doit être étiqueté ainsi.
+- Pas de photo de personnalité publique téléchargée sur le web : `PH` reste vide, l'utilisateur fournit les photos officielles (data URI, redimensionnées).
+- Texte en français, phrases courtes, pas de jargon sans définition. Pas de « tu » ni « vous » dans les fiches ; formulation impersonnelle.
+
+## Structure de `index.html`
+Repères par nom (les numéros de ligne bougent) :
+- `THEMES`, `TS` : 8 thèmes et leurs noms courts.
+- `S` : sources `S[id] = [libellé, url, "p"|"c"]`. `srcChips("id1,id2")` affiche les pastilles.
+- `C` : 11 candidats (attal, glucksmann, lepen, lisnard, melenchon, philippe, retailleau, roussel, ruffin, tondelier, zemmour), ordre alphabétique par nom. `PC` : couleur et nom court du parti. `PH` : photos (vide).
+- `P` : 40 mesures, ajoutées par `prop(id, theme, texte, positions)`.
+- `EX[id] = {now, change, how}` : listes de `[texte, "src1,src2"]`. `EXH[id] = {bref, key:[[valeur, libellé],…], table?, clair, moi:[…]}`.
+  - `clair` : explication en langage simple (2-3 phrases).
+  - `moi` : « Pour moi, concrètement », 2 à 4 puces d'impact.
+  - Le détail technique (`bref`, chiffres clés, `now`, `change`, `how`, À savoir) est dans un volet replié « Chiffres officiels, situation actuelle et sources ».
+- `explainBlock(id)` rend le bloc, `propCard(p)` la carte d'une mesure, `homeView()` l'accueil.
+- Routage par hash ASCII : `#accueil` (défaut), `#t-<theme>`, `#c-<candidat>`, `#p` (baromètre). Fonctions `route()` et `go()`.
+- État : `state = {view, theme, cand, hidden, filterOpen, sub, ans}`. `localStorage` : `prog2027-reponses` et `prog2027-theme` (toujours en try/catch).
+- Mode clair/sombre : tokens CSS sur `:root`, blocs sombres via `prefers-color-scheme` et `[data-theme="dark"]`, bouton `#themebtn`.
+
+## Contraintes techniques (artefact claude.ai)
+Si la page est republiée comme artefact : un seul fichier HTML, polices Google Fonts uniquement (Bricolage Grotesque, Hanken Grotesk, IBM Plex Mono), scripts uniquement depuis les CDN autorisés (aucun utilisé), barre collante avec `top: env(safe-area-inset-top)`, aucun débordement horizontal à 400 px. Titre : « Programmes présidentielle 2027 ». Hors artefact, ces contraintes ne s'imposent pas.
+
+## Ajouter ou modifier
+- **Une source** : ajouter `S.monid = ["Libellé", "https://…", "p"]`.
+- **Une explication** : renseigner `EX["id-mesure"]` puis `EXH["id-mesure"]` (`bref`, `key` à 2-3 tuiles, `clair`, `moi`). Tout identifiant de source cité doit exister dans `S`.
+- **Une mesure** : `prop(id, theme, texte, {candidat: [position, "sources", note?]})`, puis son explication. Mettre à jour les textes qui comptent les mesures s'il y en a.
+- **Un candidat** : l'ajouter à `C` et `PC`, puis ses positions dans les mesures concernées. Ne pas mettre de position sans source.
+
+## Vérification
+`tests/check.js` (Playwright, chromium) ouvre la page à 400×800 en clair et en sombre, puis contrôle : 40 fiches présentes, aucune source manquante dans `S`, pas de texte `undefined` ou `[object`, pas de débordement horizontal, aucune erreur de page. Lancer : `cd tests && node check.js` (le script lit `../index.html` et écrit une capture `home30.png` dans le dossier courant). Une erreur réseau sur les polices Google en environnement sans internet est normale.
+
+## État au 8 novembre 2026
+- 40 mesures, toutes avec fiche (« En clair », « Pour moi, concrètement », détail sourcé).
+- Réseaux sociaux avant 15 ans : loi votée le 21 juillet 2026, article 1er censuré par le Conseil constitutionnel le 14 août 2026 (décision 2026-911 DC). Le sort du reste de la loi est à vérifier sur la décision complète.
+
+## Lacunes connues
+- ARS : pas d'effectifs actuels (dernier bilan trouvé : 2011). Centres et maisons de santé : chiffres 2021. Police de proximité : repères 2010-2011.
+- SNU : sort non vérifié ; seul le Service civique est documenté.
+- Règles de vote de l'UE (majorité qualifiée, unanimité) : écrites de mémoire, sans source cliquable (le site officiel n'était pas accessible).
+- Plusieurs sources sont des think-tanks ou des juristes (taxe Zucman, blocage des prix, proportionnelle) : pastilles en pointillés.
+- Positions de certains candidats datent du programme de 2022 : c'est indiqué dans le détail.
+- Seuls 11 candidats sont couverts.
+
+## Pistes non réalisées
+- Pour chaque mesure : arguments des partisans et des opposants, sourcés et équilibrés.
+- Baromètre : pondération par importance, résultats par thème, oppositions explicites.
+- Photos officielles des candidats, avec mention de crédit.
+- Programmes officiels en PDF comme sources primaires.
+- Plus de candidats.
