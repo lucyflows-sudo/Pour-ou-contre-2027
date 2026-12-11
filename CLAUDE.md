@@ -36,6 +36,8 @@ Repères par nom (les numéros de ligne bougent) :
 - Pied de page : « À savoir » (`#limites`) puis « À propos et mentions légales » (`#a-propos`). Aucun nom affiché (choix de Lara : initiative citoyenne, éditeur particulier non professionnel). Texte « Qui a fait ce site ? » version A, registre soutenu ; mentionne l’appui d’outils d’IA sans nommer Claude ni Anthropic. Contact : formulaire Tally https://tally.so/r/jeBMNa (bouton « Proposer une amélioration »).
 - Accueil : bloc « Les dates clés » (`KEYDATES`, `datesBlock()`) juste sous l'en-tête, avec compte à rebours. Pied de page replié en deux volets (`#d-limites`, `#a-propos`), ouverts par `openFold()` quand on y saute.
 - Étiquettes latérales à droite : « Sommaire » (`#toc-tab`, `buildToc()`, libellés de l'accueil dans `NAMES`, saut par `tocGo()` qui garde la barre affichée) et « Mon avis » (`#fb-wrap`, note 1 à 5 vers Tally `?note=N`, champ caché `note` à créer dans Tally ; masquable, choix gardé dans `localStorage` `prog2027-avis-masque`).
+- Recherche locale (`searchSite()`, index `buildIndex()` : candidats, thèmes, mesures, positions, pages ; `norm()` sans accents, `SYN` synonymes, `lev()` tolère 1 à 2 fautes). Ouverte par la loupe `#srchbtn` (remplace le lien « Limites » de l'en-tête), le champ `.srch-fake` de l'accueil et le Sommaire. Résultat de position : `pendingJump` puis `tocGo()` vers `sec-<thème>`.
+- Accueil sur téléphone (≤ 640 px) : encart 18-25 ans juste sous l'en-tête (paragraphe masqué), dates en une carte, thèmes en noms courts (`TS`), candidats en bandeau horizontal (`.tiles.cands`).
 - Mode clair/sombre : tokens CSS sur `:root`, blocs sombres via `prefers-color-scheme` et `[data-theme="dark"]`, bouton `#themebtn`.
 
 ## Version 18-25 ans et premier vote (11 décembre 2026)
