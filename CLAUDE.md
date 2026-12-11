@@ -34,6 +34,8 @@ Repères par nom (les numéros de ligne bougent) :
 - État : `state = {view, theme, cand, hidden, filterOpen, sub, ans}`. `localStorage` : `prog2027-reponses` et `prog2027-theme` (toujours en try/catch).
 - `INST` et `instBlock()` : encart de l'accueil « Après l'élection : le président ne décide pas seul » (gouvernement, vote des lois, majorité), sourcé comme les fiches.
 - Pied de page : « À savoir » (`#limites`) puis « À propos et mentions légales » (`#a-propos`). Aucun nom affiché (choix de Lara : initiative citoyenne, éditeur particulier non professionnel). Texte « Qui a fait ce site ? » version A, registre soutenu ; mentionne l’appui d’outils d’IA sans nommer Claude ni Anthropic. Contact : formulaire Tally https://tally.so/r/jeBMNa (bouton « Proposer une amélioration »).
+- Accueil : bloc « Les dates clés » (`KEYDATES`, `datesBlock()`) juste sous l'en-tête, avec compte à rebours. Pied de page replié en deux volets (`#d-limites`, `#a-propos`), ouverts par `openFold()` quand on y saute.
+- Étiquettes latérales à droite : « Sommaire » (`#toc-tab`, `buildToc()`, libellés de l'accueil dans `NAMES`, saut par `tocGo()` qui garde la barre affichée) et « Mon avis » (`#fb-wrap`, note 1 à 5 vers Tally `?note=N`, champ caché `note` à créer dans Tally ; masquable, choix gardé dans `localStorage` `prog2027-avis-masque`).
 - Mode clair/sombre : tokens CSS sur `:root`, blocs sombres via `prefers-color-scheme` et `[data-theme="dark"]`, bouton `#themebtn`.
 
 ## Version 18-25 ans et premier vote (11 décembre 2026)
