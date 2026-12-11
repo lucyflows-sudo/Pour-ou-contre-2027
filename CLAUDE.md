@@ -43,7 +43,7 @@ Si la page est republiée comme artefact : un seul fichier HTML, polices Google 
 - **Un candidat** : l'ajouter à `C` et `PC`, puis ses positions dans les mesures concernées. Ne pas mettre de position sans source.
 
 ## Publication
-- GitHub Pages : dépôt `lucyflows-sudo/Pour-ou-contre-2027` (public), branche `main`, racine. Adresse : https://lucyflows-sudo.github.io/Pour-ou-contre-2027/
+- GitHub Pages : dépôt `lucyflows-sudo/Pour-ou-contre-2027` (public), branche `main`, racine. Domaine : https://monbarometre2027.fr/ (acheté chez OVH, fichier `CNAME` à la racine ; ne pas le supprimer). Adresse GitHub de secours : https://lucyflows-sudo.github.io/Pour-ou-contre-2027/
 - Artefact claude.ai (copie privée) : https://claude.ai/artifact/2NfxiRXDZ7Jut7Ye9iBLA5
 - Après chaque modification : lancer le contrôle, pousser sur `main`, puis republier l'artefact si on le garde à jour.
 

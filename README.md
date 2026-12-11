@@ -15,4 +15,4 @@ cd tests && node check.js
 ```
 (Playwright et Chromium requis.)
 
-En ligne : https://lucyflows-sudo.github.io/Pour-ou-contre-2027/
+En ligne : https://monbarometre2027.fr/
