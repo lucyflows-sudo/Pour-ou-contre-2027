@@ -1,4 +1,6 @@
-# Qui propose quoi — Présidentielle 2027
+# Pour ou contre ? Présidentielle 2027
+
+*Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.*
 
 Application web d'une seule page pour comprendre les programmes des candidats à l'élection présidentielle de 2027 : navigation par thème et par candidat, chaque position avec sa source, et un baromètre pour/contre sur 40 mesures.
 

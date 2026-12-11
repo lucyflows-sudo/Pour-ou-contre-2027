@@ -1,4 +1,6 @@
-# Qui propose quoi — Présidentielle 2027
+# Pour ou contre ? Présidentielle 2027
+
+Sous-titre (aussi meta description) : « Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche. » Ancien nom : « Qui propose quoi ».
 
 Application web d'une seule page (un seul fichier `index.html`, ~190 Ko, sans build ni dépendance). Elle aide les citoyens à comprendre les programmes des candidats et ce que chaque mesure changerait, avec des sources. Projet personnel, en français. Données arrêtées au 8 novembre 2026.
 
@@ -32,13 +34,18 @@ Repères par nom (les numéros de ligne bougent) :
 - Mode clair/sombre : tokens CSS sur `:root`, blocs sombres via `prefers-color-scheme` et `[data-theme="dark"]`, bouton `#themebtn`.
 
 ## Contraintes techniques (artefact claude.ai)
-Si la page est republiée comme artefact : un seul fichier HTML, polices Google Fonts uniquement (Bricolage Grotesque, Hanken Grotesk, IBM Plex Mono), scripts uniquement depuis les CDN autorisés (aucun utilisé), barre collante avec `top: env(safe-area-inset-top)`, aucun débordement horizontal à 400 px. Titre : « Programmes présidentielle 2027 ». Hors artefact, ces contraintes ne s'imposent pas.
+Si la page est republiée comme artefact : un seul fichier HTML, polices Google Fonts uniquement (Bricolage Grotesque, Hanken Grotesk, IBM Plex Mono), scripts uniquement depuis les CDN autorisés (aucun utilisé), barre collante avec `top: env(safe-area-inset-top)`, aucun débordement horizontal à 400 px. Titre : « Pour ou contre ? Présidentielle 2027 » (même titre dans `<title>`, le `<h1>` de la barre et l'artefact ; le sous-titre est le `<h2>` de l'accueil et la meta description). Hors artefact, ces contraintes ne s'imposent pas.
 
 ## Ajouter ou modifier
 - **Une source** : ajouter `S.monid = ["Libellé", "https://…", "p"]`.
 - **Une explication** : renseigner `EX["id-mesure"]` puis `EXH["id-mesure"]` (`bref`, `key` à 2-3 tuiles, `clair`, `moi`). Tout identifiant de source cité doit exister dans `S`.
 - **Une mesure** : `prop(id, theme, texte, {candidat: [position, "sources", note?]})`, puis son explication. Mettre à jour les textes qui comptent les mesures s'il y en a.
 - **Un candidat** : l'ajouter à `C` et `PC`, puis ses positions dans les mesures concernées. Ne pas mettre de position sans source.
+
+## Publication
+- GitHub Pages : dépôt `lucyflows-sudo/qui-propose-quoi` (public), branche `main`, racine. Adresse : https://lucyflows-sudo.github.io/qui-propose-quoi/
+- Artefact claude.ai (copie privée) : https://claude.ai/artifact/2NfxiRXDZ7Jut7Ye9iBLA5
+- Après chaque modification : lancer le contrôle, pousser sur `main`, puis republier l'artefact si on le garde à jour.
 
 ## Vérification
 `tests/check.js` (Playwright, chromium) ouvre la page à 400×800 en clair et en sombre, puis contrôle : 40 fiches présentes, aucune source manquante dans `S`, pas de texte `undefined` ou `[object`, pas de débordement horizontal, aucune erreur de page. Lancer : `cd tests && node check.js` (le script lit `../index.html` et écrit une capture `home30.png` dans le dossier courant). Une erreur réseau sur les polices Google en environnement sans internet est normale.
