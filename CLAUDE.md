@@ -38,6 +38,7 @@ Repères par nom (les numéros de ligne bougent) :
 - Étiquettes latérales à droite : « Sommaire » (`#toc-tab`, `buildToc()`, libellés de l'accueil dans `NAMES`, saut par `tocGo()` qui garde la barre affichée) et « Mon avis » (`#fb-wrap`, note 1 à 5 vers Tally `?note=N`, champ caché `note` à créer dans Tally ; masquable, choix gardé dans `localStorage` `prog2027-avis-masque`).
 - Recherche locale (`searchSite()`, index `buildIndex()` : candidats, thèmes, mesures, positions, pages ; `norm()` sans accents, `SYN` synonymes, `lev()` tolère 1 à 2 fautes). Ouverte par la loupe `#srchbtn` (remplace le lien « Limites » de l'en-tête), le champ `.srch-fake` de l'accueil et le Sommaire. Résultat de position : `pendingJump` puis `tocGo()` vers `sec-<thème>`.
 - Accueil sur téléphone (≤ 640 px) : encart 18-25 ans juste sous l'en-tête (paragraphe masqué), dates en une carte, thèmes en noms courts (`TS`), candidats en bandeau horizontal (`.tiles.cands`).
+- Mesure d'audience GoatCounter (compte de Lara : https://monbarometre2027.goatcounter.com) : script injecté seulement si le domaine est celui du site publié (`GC_HOSTS`), jamais dans l'artefact ni en local ; chaque route `#…` compte comme une page (`gcCount()`). Rubrique « Données personnelles » mise à jour en conséquence (le texte de l'artefact, sans GoatCounter, n'a pas cette phrase).
 - Mode clair/sombre : tokens CSS sur `:root`, blocs sombres via `prefers-color-scheme` et `[data-theme="dark"]`, bouton `#themebtn`.
 
 ## Version 18-25 ans et premier vote (11 décembre 2026)

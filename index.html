@@ -521,7 +521,7 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
     <div class="foldb">
       <p><strong>Qui a fait ce site ?</strong> Ce site est une initiative citoyenne, indépendante et personnelle. Il part d'un constat : les programmes électoraux sont souvent difficiles d'accès, et leurs conséquences concrètes rarement expliquées. Il cherche à éclairer, mesure par mesure, ce que chaque proposition pourrait apporter au pays et changer dans la vie de chacun, afin d'aborder le scrutin de 2027 en connaissance de cause. Sa conception a bénéficié de l'appui d'outils d'intelligence artificielle. Chaque information renvoie à sa source ; malgré le soin apporté aux vérifications, des erreurs peuvent subsister.</p>
       <p><strong>Indépendance.</strong> Ce site n'entretient aucun lien avec un parti, un candidat, un média ou une organisation, et ne reçoit aucun financement. Il ne formule aucune consigne de vote : le baromètre se borne à indiquer de quelles positions publiques on se rapproche.</p>
-      <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'utilise ni publicité ni outil de mesure d'audience. Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, et la police de caractères est fournie par Google Fonts.</p>
+      <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'affiche aucune publicité. Sa fréquentation est mesurée avec GoatCounter, un outil sans cookie qui ne conserve ni l'adresse IP ni aucune donnée permettant d'identifier un visiteur : seuls des totaux anonymes sont gardés (pages vues, site de provenance, type d'appareil). Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, et la police de caractères est fournie par Google Fonts.</p>
       <p><strong>Signaler une erreur ou proposer une amélioration.</strong> Un formulaire en ligne permet de le faire sans créer de compte ni donner son nom. Les propositions accompagnées d'une source sont examinées en priorité.</p>
       <p><a href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Ouvrir le formulaire de suggestions</a> · <button class="btn" type="button" id="fb-reopen">Afficher l'étiquette « Mon avis »</button></p>
       <p><strong>Mise à jour.</strong> Positions des candidats recoupées au 8 novembre 2026 ; liste des candidats actualisée le 11 décembre 2026.</p>
@@ -3290,4 +3290,24 @@ paintTheme();
 load();
 window.addEventListener("hashchange", route);
 route();
+
+/* Mesure d'audience GoatCounter (sans cookie), seulement sur le site publié. Chaque page interne (#…) compte comme une page vue. */
+const GC_HOSTS = ["monbarometre2027.fr", "www.monbarometre2027.fr", "lucyflows-sudo.github.io"];
+let gcLast = "";
+function gcCount() {
+  const path = "/" + (location.hash.slice(1) || "accueil");
+  if (!window.goatcounter || !window.goatcounter.count || path === gcLast) return;
+  gcLast = path;
+  window.goatcounter.count({ path, title: document.title });
+}
+if (GC_HOSTS.includes(location.hostname)) {
+  const sc = document.createElement("script");
+  sc.async = true;
+  sc.src = "https://gc.zgo.at/count.js";
+  sc.dataset.goatcounter = "https://monbarometre2027.goatcounter.com/count";
+  sc.dataset.goatcounterSettings = '{"no_onload": true}';
+  sc.addEventListener("load", gcCount);
+  document.head.appendChild(sc);
+  window.addEventListener("hashchange", () => setTimeout(gcCount, 0));
+}
 </script>
