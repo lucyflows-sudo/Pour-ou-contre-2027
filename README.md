@@ -1,4 +1,4 @@
-# Pour ou contre ? Présidentielle 2027
+# Mon baromètre 2027
 
 *Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.*
 

@@ -1,6 +1,6 @@
-# Pour ou contre ? Présidentielle 2027
+# Mon baromètre 2027
 
-Sous-titre (aussi meta description) : « Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche. » Ancien nom : « Qui propose quoi ».
+Sous-titre (aussi meta description) : « Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche. » Anciens noms : « Pour ou contre ? Présidentielle 2027 », « Qui propose quoi ».
 
 Application web d'une seule page (un seul fichier `index.html`, ~190 Ko, sans build ni dépendance). Elle aide les citoyens à comprendre les programmes des candidats et ce que chaque mesure changerait, avec des sources. Projet personnel, en français. Positions recoupées au 8 novembre 2026 ; liste des candidats mise à jour le 11 décembre 2026.
 
@@ -35,7 +35,7 @@ Repères par nom (les numéros de ligne bougent) :
 - Mode clair/sombre : tokens CSS sur `:root`, blocs sombres via `prefers-color-scheme` et `[data-theme="dark"]`, bouton `#themebtn`.
 
 ## Contraintes techniques (artefact claude.ai)
-Si la page est republiée comme artefact : un seul fichier HTML, polices Google Fonts uniquement (Bricolage Grotesque, Hanken Grotesk, IBM Plex Mono), scripts uniquement depuis les CDN autorisés (aucun utilisé), barre collante avec `top: env(safe-area-inset-top)`, aucun débordement horizontal à 400 px. Titre : « Pour ou contre ? Présidentielle 2027 » (même titre dans `<title>`, le `<h1>` de la barre et l'artefact ; le sous-titre est le `<h2>` de l'accueil et la meta description). Hors artefact, ces contraintes ne s'imposent pas.
+Si la page est republiée comme artefact : un seul fichier HTML, polices Google Fonts uniquement (Bricolage Grotesque, Hanken Grotesk, IBM Plex Mono), scripts uniquement depuis les CDN autorisés (aucun utilisé), barre collante avec `top: env(safe-area-inset-top)`, aucun débordement horizontal à 400 px. Titre : « Mon baromètre 2027 » (même titre dans `<title>`, le `<h1>` de la barre et l'artefact ; le sous-titre est le `<h2>` de l'accueil et la meta description). Hors artefact, ces contraintes ne s'imposent pas.
 
 ## Ajouter ou modifier
 - **Une source** : ajouter `S.monid = ["Libellé", "https://…", "p"]`.
