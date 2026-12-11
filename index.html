@@ -2475,10 +2475,11 @@ let tocItems = [];
 function buildToc() {
   const app = document.getElementById("app");
   const row = app.querySelector(".jump");
-  let items = row ? [...row.querySelectorAll("[data-jump]")].map((b) => [b.dataset.jump, b.textContent.trim()])
-    : [...app.querySelectorAll("h2[id], h3[id]")].map((h) => [h.id, (h.childNodes[0] && h.childNodes[0].textContent || h.textContent).trim()]);
+  const NAMES = { "h-th": "Découvrir les thèmes", "h-ca": "Découvrir les candidats", "h-mes": "Comprendre une mesure", "h-inst": "Le rôle du président après l'élection", "h-rep": "Dates clés et légende" };
+  let items = row ? [...row.querySelectorAll("[data-jump]")].map((b) => [b.dataset.jump, b.getAttribute("aria-label") || b.textContent.trim()])
+    : [...app.querySelectorAll("h2[id], h3[id]")].map((h) => [h.id, NAMES[h.id] || (h.childNodes[0] && h.childNodes[0].textContent || h.textContent).trim()]);
   items = items.filter(([id, t]) => t && document.getElementById(id));
-  tocItems = [["app", "Haut de la page"], ...items, ["limites", "À savoir (limites)"], ["a-propos", "À propos"]].filter(([id]) => document.getElementById(id));
+  tocItems = [["app", "Retour en haut"], ...items, ["limites", "Limites de ce site"], ["a-propos", "À propos et mentions légales"]].filter(([id]) => document.getElementById(id));
   const toc = document.getElementById("toc");
   toc.innerHTML = `<header><span>Sur cette page</span><button type="button" id="toc-close" aria-label="Fermer le sommaire">×</button></header><ol>${tocItems.map(([id, t], i) => `${i === tocItems.length - 2 && items.length ? '<li class="sep" aria-hidden="true"></li>' : ""}<li><button type="button" data-toc="${id}">${esc(t)}</button></li>`).join("")}</ol>`;
   document.getElementById("toc-tab").hidden = items.length < 2;
@@ -2499,6 +2500,18 @@ function closeToc(back) {
   tab.setAttribute("aria-expanded", "false");
   if (back) tab.focus({ preventScroll: true });
 }
+/* Saut direct : la barre reste affichée et la section arrive juste en dessous, sans être masquée. */
+function tocGo(el) {
+  if (!el) return;
+  const box = el.closest("section, footer, .card, .q") || el;
+  const t = el.matches("h3, h2") && box.contains(el) && box !== document.getElementById("app") ? box : el;
+  holdUntil = performance.now() + 600;
+  bar().classList.remove("away");
+  const y = t.getBoundingClientRect().top + window.scrollY - bar().offsetHeight - 12;
+  window.scrollTo({ top: Math.max(0, y) });
+  if (!el.hasAttribute("tabindex") && !/^(BUTTON|A|INPUT|SUMMARY)$/.test(el.tagName)) el.setAttribute("tabindex", "-1");
+  el.focus({ preventScroll: true });
+}
 function markToc() {
   const lim = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh")) || 100) + 40;
   let cur = tocItems.length ? tocItems[0][0] : null;
@@ -2513,8 +2526,8 @@ document.addEventListener("click", (e) => {
   if (it) {
     closeToc(false);
     const id = it.dataset.toc;
-    if (id === "app") { window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); document.getElementById("toc-tab").focus({ preventScroll: true }); }
-    else jumpTo(document.getElementById(id));
+    if (id === "app") { window.scrollTo({ top: 0 }); document.getElementById("toc-tab").focus({ preventScroll: true }); }
+    else tocGo(document.getElementById(id));
     return;
   }
   if (!e.target.closest("#toc")) closeToc(false);
