@@ -345,6 +345,21 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .tile:active, .cta:active, .opt:active, .chip:active, .rowb:active { transform: scale(.98); }
 @media (prefers-reduced-motion: reduce) { .tile:hover, .rowb:hover, .ecard:hover { transform: none; } .prog i { transition: none; } }
 @media (prefers-reduced-motion: no-preference) { .prog i { transition: width .25s ease; } }
+
+/* Sommaire latéral : étiquette sur le bord droit, ouvre la liste des sections de la page. */
+.toc-tab { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 5px 12px 6px; border: 1px solid var(--accent); border-right: 0; border-radius: 12px 0 0 12px; background: var(--accent); color: var(--accent-fg); font: inherit; font-size: .78rem; font-weight: 600; letter-spacing: .04em; cursor: pointer; box-shadow: var(--shadow); margin-right: env(safe-area-inset-right, 0px); }
+.toc-tab span { writing-mode: vertical-rl; transform: rotate(180deg); }
+.toc-tab svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+.toc-tab[hidden], .toc[hidden] { display: none; }
+.toc-tab:focus-visible, .toc button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.toc { position: fixed; z-index: 7; right: max(10px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); width: min(260px, calc(100vw - 32px)); max-height: min(72vh, 560px); overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r, 16px); box-shadow: 0 18px 48px -12px rgba(15, 23, 42, .35); padding: 8px; }
+.toc header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 8px; font-weight: 700; }
+.toc header button { font: inherit; font-size: 1.3rem; line-height: 1; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--soft); color: var(--ink); cursor: pointer; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc ol button { width: 100%; text-align: left; font: inherit; font-size: .95rem; color: var(--ink); background: none; border: 0; border-radius: 10px; padding: 9px 10px; min-height: 40px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.toc ol button:hover { background: var(--soft); }
+.toc ol button[aria-current="true"] { background: var(--tint, var(--soft)); color: var(--accent); font-weight: 600; }
+.toc ol li.sep { border-top: 1px solid var(--line); margin: 4px 0; }
 </style>
 
 <div class="wrap">
@@ -370,6 +385,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </nav>
 
   <main id="app"></main>
+
+  <button class="toc-tab" id="toc-tab" type="button" aria-controls="toc" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h10"/></svg><span>Sommaire</span></button>
+  <div class="toc" id="toc" role="dialog" aria-label="Aller à une section" hidden></div>
 
   <footer id="limites" tabindex="-1">
     <h2>À savoir avant de s'appuyer sur cette page</h2>
@@ -2449,7 +2467,59 @@ function render() {
     if (el) el.focus({ preventScroll: true });
     lastFocus = null;
   }
+  buildToc();
 }
+
+/* Sommaire latéral : construit à chaque affichage à partir des sections de la page. */
+let tocItems = [];
+function buildToc() {
+  const app = document.getElementById("app");
+  const row = app.querySelector(".jump");
+  let items = row ? [...row.querySelectorAll("[data-jump]")].map((b) => [b.dataset.jump, b.textContent.trim()])
+    : [...app.querySelectorAll("h2[id], h3[id]")].map((h) => [h.id, (h.childNodes[0] && h.childNodes[0].textContent || h.textContent).trim()]);
+  items = items.filter(([id, t]) => t && document.getElementById(id));
+  tocItems = [["app", "Haut de la page"], ...items, ["limites", "À savoir (limites)"], ["a-propos", "À propos"]].filter(([id]) => document.getElementById(id));
+  const toc = document.getElementById("toc");
+  toc.innerHTML = `<header><span>Sur cette page</span><button type="button" id="toc-close" aria-label="Fermer le sommaire">×</button></header><ol>${tocItems.map(([id, t], i) => `${i === tocItems.length - 2 && items.length ? '<li class="sep" aria-hidden="true"></li>' : ""}<li><button type="button" data-toc="${id}">${esc(t)}</button></li>`).join("")}</ol>`;
+  document.getElementById("toc-tab").hidden = items.length < 2;
+  closeToc(false);
+}
+function openToc() {
+  const toc = document.getElementById("toc");
+  markToc();
+  toc.hidden = false;
+  document.getElementById("toc-tab").setAttribute("aria-expanded", "true");
+  const cur = toc.querySelector('[aria-current="true"]') || toc.querySelector("[data-toc]");
+  if (cur) { cur.scrollIntoView({ block: "nearest" }); cur.focus({ preventScroll: true }); }
+}
+function closeToc(back) {
+  const toc = document.getElementById("toc"), tab = document.getElementById("toc-tab");
+  if (toc.hidden) return;
+  toc.hidden = true;
+  tab.setAttribute("aria-expanded", "false");
+  if (back) tab.focus({ preventScroll: true });
+}
+function markToc() {
+  const lim = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh")) || 100) + 40;
+  let cur = tocItems.length ? tocItems[0][0] : null;
+  tocItems.forEach(([id]) => { const el = document.getElementById(id); if (el && id !== "app" && el.getBoundingClientRect().top <= lim) cur = id; });
+  document.querySelectorAll("#toc [data-toc]").forEach((b) => b.setAttribute("aria-current", String(b.dataset.toc === cur)));
+}
+document.addEventListener("click", (e) => {
+  const tab = e.target.closest("#toc-tab");
+  if (tab) { if (document.getElementById("toc").hidden) openToc(); else closeToc(true); return; }
+  if (e.target.closest("#toc-close")) { closeToc(true); return; }
+  const it = e.target.closest("[data-toc]");
+  if (it) {
+    closeToc(false);
+    const id = it.dataset.toc;
+    if (id === "app") { window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); document.getElementById("toc-tab").focus({ preventScroll: true }); }
+    else jumpTo(document.getElementById(id));
+    return;
+  }
+  if (!e.target.closest("#toc")) closeToc(false);
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("toc").hidden) closeToc(true); });
 
 let firstRoute = true, pendingMeasure = null, holdUntil = 0;
 const bar = () => document.getElementById("bar");
