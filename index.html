@@ -774,6 +774,28 @@ details.tdet > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; 
 .mxback { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 6; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font: inherit; font-weight: 600; font-size: .95rem; box-shadow: var(--shadow); cursor: pointer; }
 .mxback:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .mx thead button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+/* Rendu professionnel (demande de Lara, 12 déc. 2026) : texte justifié avec césure, typographie française. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; font-kerning: normal; font-feature-settings: "kern" 1, "liga" 1, "calt" 1; }
+/* Justifié : paragraphes et puces de texte courant. Spécificité nulle (:where) : toute règle de classe qui aligne autrement (centré, à droite) garde la main. */
+:where(#app, .sheet, footer) :where(p, li, dd, .qx, .qo) {
+  text-align: justify; text-align-last: start;
+  -webkit-hyphens: auto; hyphens: auto;
+  hyphenate-limit-chars: 7 3 3; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3;
+  text-wrap: pretty;
+}
+/* Pas de justifié ni de césure pour les listes de boutons, les tableaux et les étiquettes courtes. */
+:where(.mlist, .toc, .bpos, .kd, .rol, .tiles, .uses, .vchoice, .stars, .srch-res, .cmpp, .shr-b, .rst-b, .seg, .chips, .strip, .jump, .legend, .mxleg, .avis-home .stars) :where(p, li),
+:where(.mlist, .kd, .rol, .bpos, .toc) > li,
+:where(.cmpu, .cmpn, .note, .tag, .kd-n, .cqc, .cqw, .sh-note, .shm-st, .vline, .rsub, .mva, .who, .cr-ok, .fb-p) { text-align: start; -webkit-hyphens: manual; hyphens: manual; }
+.srcs { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 5px; text-align: start; }
+.srcs .src { vertical-align: baseline; }
+/* Colonnes très étroites sur téléphone (« En bref, pour vous ») : le justifié y creuserait des trous, on garde le fer à gauche. */
+@media (max-width: 480px) { .cqb li { text-align: start; -webkit-hyphens: manual; hyphens: manual; } }
+button, .chip, .tab, .src, th, td, caption, h1, h2, h3, h4, summary { -webkit-hyphens: manual; hyphens: manual; }
+h1, h2 { letter-spacing: -.015em; }
+a { text-underline-offset: 3px; text-decoration-thickness: from-font; }
+::selection { background: color-mix(in srgb, var(--accent) 26%, transparent); }
 </style>
 
 <div class="wrap">
@@ -1607,12 +1629,16 @@ let lastFocus = null;
 const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 
 function srcChips(ids) {
+  const h = srcList(ids);
+  return h ? `<span class="srcs">${h}</span>` : "";
+}
+function srcList(ids) {
   return ids.split(",").map((id) => {
     const s = S[id.trim()];
     if (!s) return "";
     const title = s[2] === "c" ? "Comparateur en ligne, à recouper avec le site du candidat" : "Source presse ou officielle";
     return `<a class="src ${s[2]}" href="${esc(s[1])}" target="_blank" rel="noopener" title="${title}">${esc(s[0])}</a>`;
-  }).join(" ");
+  }).filter(Boolean).join(" ");
 }
 
 function facts(c, theme) {
@@ -4990,6 +5016,27 @@ function gcCount() {
   gcLast = path;
   window.goatcounter.count({ path, title: document.title });
 }
+/* Typographie française (demande de Lara, 12 déc. 2026) : apostrophe courbe, espaces insécables avant « : ; ! ? », dans les guillemets,
+   entre un nombre et %, € ou ses milliers. Appliqué seulement au texte affiché (jamais aux données, liens ou champs), à chaque rendu. */
+const TYPO_SKIP = new Set(["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "CODE", "PRE", "svg"]);
+function typoText(t) {
+  return t
+    .replace(/([A-Za-zÀ-ÖØ-öø-ÿŒœ])'(?=[A-Za-zÀ-ÖØ-öø-ÿŒœ0-9]|$)/g, "$1\u2019")
+    .replace(/ +([;!?])/g, "\u202F$1")
+    .replace(/ +:(?=\s|$)/g, "\u00A0:")
+    .replace(/« +/g, "«\u00A0").replace(/ +»/g, "\u00A0»")
+    .replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00A0")
+    .replace(/(\d) (?=(?:%|€|Md€|Md|M€|milliards?|millions?)(?![A-Za-zÀ-ÿ]))/g, "$1\u00A0");
+}
+function typoFix(root) {
+  if (!root) return;
+  if (root.nodeType === 3) { if (root.parentNode && TYPO_SKIP.has(root.parentNode.nodeName)) return; const v = typoText(root.nodeValue); if (v !== root.nodeValue) root.nodeValue = v; return; }
+  if (root.nodeType !== 1 || TYPO_SKIP.has(root.nodeName) || root.isContentEditable) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => { for (let e = n.parentNode; e && e !== root.parentNode; e = e.parentNode) { if (TYPO_SKIP.has(e.nodeName)) return NodeFilter.FILTER_REJECT; } return NodeFilter.FILTER_ACCEPT; } });
+  for (let n = w.nextNode(); n; n = w.nextNode()) { const v = typoText(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+}
+typoFix(document.body);
+new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach(typoFix); }).observe(document.body, { childList: true, subtree: true });
 if (GC_HOSTS.includes(location.hostname)) {
   const sc = document.createElement("script");
   sc.async = true;
