@@ -74,6 +74,7 @@ Si la page est republiée comme artefact : un seul fichier HTML, polices Google 
 - François Ruffin retiré le 21 novembre 2026 (LCP) : supprimé des fiches et du baromètre, mentionné dans « À savoir ». Karim Bouamrane retiré le 3 décembre 2026.
 - Ajoutés : Delphine Batho, Olivier Becht, Natacha Polony, Teddy Riner, Dominique de Villepin. Becht et Riner n'ont aucune position comparable au baromètre (pas de programme publié).
 - Non ajoutés : Xavier Bertrand (« Je serai candidat » le 27 août 2026, pas encore classé officiel par Toute l'Europe) ; Bernard Cazeneuve (retrait le 2 décembre signalé par Votons 2027 seulement, non confirmé par la presse).
+- 12 décembre 2026 : fiches et baromètre complétés pour Batho, Becht et Polony (France-Vote, Repère 2027, Sud Radio). Positions au baromètre : Batho 11, Villepin 8, Becht 5, Polony 2, Riner 0. Les tuiles de thème de l'accueil affichent aussi le nombre de candidats ayant au moins une position (calculé).
 - Marine Tondelier : vote des adhérents écologistes du 10 au 13 décembre 2026 sur l'accord avec LFI, qui prévoit son retrait au profit de Mélenchon. À revérifier.
 
 ## Lacunes connues

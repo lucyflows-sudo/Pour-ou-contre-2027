@@ -609,6 +609,10 @@ const S = {
   dbBA: ["Site de campagne de Delphine Batho", "https://www.delphinebatho.fr/priorites/", "p"],
   voBA: ["Votons 2027", "https://votons-2027.fr/candidats/batho/programme", "c"],
   poBA: ["Poligraph", "https://poligraph.fr/elections/presidentielle-2027/candidats/delphine-batho", "c"],
+  fvBA: ["France-Vote", "https://www.france-vote.fr/actualites/programme-delphine-batho-2027", "c"],
+  fvBE: ["France-Vote", "https://www.france-vote.fr/candidats/olivier-becht", "c"],
+  rpPO: ["Repère 2027", "https://repere2027.fr/programmes/natacha-polony/", "c"],
+  srPO2:["Sud Radio (école)", "https://www.sudradio.fr/sud-radio/no-future-et-irresponsabilite-generalisee-les-declarations-chocs-et-les-solutions-de-natacha-polony-pour-les-lycees-et-leducation", "p"],
   tle:  ["Toute l'Europe", "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/", "p"],
 
   rep:  ["Repère 2027", "https://repere2027.fr/programmes/marine-le-pen/", "c"],
@@ -719,65 +723,75 @@ const C = [
       ]
     } },
 
-  { id: "batho", name: "Delphine Batho", party: "Génération écologie", maj: "11 décembre 2026",
+  { id: "batho", name: "Delphine Batho", party: "Génération écologie", maj: "12 décembre 2026",
     status: "Candidature annoncée le 25 novembre 2025 dans L'Obs. Présidente de Génération écologie, elle s'est dite opposée à une primaire de la gauche. Son programme est encore partiel.",
     sources: ["ldBA"],
     t: {
-      retraites: [],
+      retraites: [
+        ["A voté en juin 2025 pour la résolution de l'Assemblée demandant l'abrogation de la réforme de 2023.", "fvBA"]
+      ],
       sante: [
         ["Une loi pour réguler l'installation des médecins et créer des centres de santé.", "voBA"],
         ["Créer une branche de la Sécurité sociale consacrée aux effets du changement climatique.", "poBA"]
       ],
       education: [],
       securite: [
-        ["Réexaminer immédiatement les 70 000 plaintes de mineurs pour des faits de violence.", "poBA"]
+        ["Réexaminer immédiatement les 70 000 plaintes de mineurs pour des faits de violence.", "poBA"],
+        ["Opposée à la suppression de l'excuse de minorité pour les récidivistes ; favorable au contrôle de la police par une autorité réellement indépendante.", "fvBA"]
       ],
-      immigration: [],
-      economie: [],
+      immigration: [
+        ["Opposée à la préférence nationale pour les prestations, à la restriction du droit du sol et à un référendum sur l'immigration.", "fvBA"]
+      ],
+      economie: [
+        ["Rétablir l'ISF ou taxer fortement les très grands patrimoines ; refus de nouvelles baisses d'impôts, dont les impôts de production.", "fvBA"]
+      ],
       ecologie: [
         ["Sortir des énergies fossiles avec un budget pluriannuel ; développer massivement la géothermie et l'autoconsommation collective.", "voBA"],
-        ["Diviser par deux la consommation d'énergie pour atteindre la neutralité carbone ; plan d'urgence pour l'eau ; loi de programmation pour la résilience nationale.", "poBA"]
+        ["Diviser par deux la consommation d'énergie pour atteindre la neutralité carbone ; plan d'urgence pour l'eau ; loi de programmation pour la résilience nationale.", "poBA"],
+        ["Opposée au nouveau nucléaire ; priorité aux renouvelables, avec un éolien et un solaire accélérés.", "fvBA"]
       ],
       institutions: [
         ["Créer un ministère de la Résilience, de la protection civile et des situations d'urgence.", "poBA"],
-        ["Une « révolution écologique démocratique et non violente », appelée « République terrestre ».", "dbBA"]
+        ["Une « révolution écologique démocratique et non violente », appelée « République terrestre ».", "dbBA"],
+        ["Élire les députés à la proportionnelle intégrale ; réduire fortement les pouvoirs du président.", "fvBA"]
       ]
     },
     n: {
-      retraites: "Pas de position précise sur les retraites dans les sources consultées.",
-      education: "Pas de position précise sur l'école dans les sources consultées.",
-      immigration: "Pas de position précise sur l'immigration dans les sources consultées.",
-      economie: "Pas de position précise sur les impôts, les salaires ou la dépense publique dans les sources consultées.",
-      ecologie: "Sa position sur le nucléaire n'apparaît pas dans les sources consultées."
+      education: "Pas de position précise sur l'école dans les sources consultées."
     } },
 
-  { id: "becht", name: "Olivier Becht", party: "Sans étiquette", maj: "11 décembre 2026",
+  { id: "becht", name: "Olivier Becht", party: "Sans étiquette", maj: "12 décembre 2026",
     status: "Candidature annoncée le 24 septembre 2026 dans Paris Match. Ancien ministre, il a quitté Renaissance et se dit « à l'extrême centre ». Programme détaillé non publié à ce jour.",
     sources: ["jddBE", "tle"],
     t: {
       retraites: [],
       sante: [],
       education: [
-        ["Gestion locale des enseignants et plus d'autonomie pour les établissements, sans régionaliser l'Éducation nationale ; « un enseignant devant chaque classe » ; suppression de Parcoursup.", "srBE"]
+        ["Gestion locale des enseignants et plus d'autonomie pour les établissements, sans régionaliser l'Éducation nationale ; « un enseignant devant chaque classe » ; suppression de Parcoursup.", "srBE"],
+        ["Formation des enseignants repensée et salaires revalorisés, sans montant annoncé.", "fvBE"]
       ],
-      securite: [],
+      securite: [
+        ["A voté en mai 2025 la loi qui écarte l'excuse de minorité pour les récidivistes de plus de 16 ans.", "fvBE"]
+      ],
       immigration: [],
       economie: [
         ["Un « contrat de travail unique » portable, présenté comme une forme de revenu universel, sous condition : accepter un emploi adapté, suivre une formation ou faire 25 heures de bénévolat.", "srBE"],
-        ["Un modèle économique plus souverain, notamment pour l'énergie, avec des carburants de synthèse.", "srBE"]
+        ["Un modèle économique plus souverain, notamment pour l'énergie, avec des carburants de synthèse.", "srBE"],
+        ["Obliger à accepter « la première offre d'emploi qui correspond à sa qualification » ; RSA conditionné à une activité ou une formation.", "fvBE"]
       ],
-      ecologie: [],
+      ecologie: [
+        ["Sortir des énergies fossiles grâce au nucléaire, aux renouvelables, au stockage et aux carburants de synthèse ; baisse promise du prix de l'électricité.", "fvBE"]
+      ],
       institutions: [
         ["Davantage de fédéralisme, pour donner du pouvoir aux territoires.", "srBE"],
-        ["Un « noyau dur » de six à huit États européens pour peser face aux États-Unis et à la Chine.", "srBE"]
+        ["Un « noyau dur » de six à huit États européens pour peser face aux États-Unis et à la Chine.", "srBE"],
+        ["Un « véritable référendum d'initiative citoyenne » permettant de saisir l'Assemblée nationale.", "fvBE"]
       ]
     },
     n: {
       retraites: "Pas de position précise sur les retraites dans les sources consultées.",
       sante: "Pas de position précise sur la santé dans les sources consultées.",
-      securite: "Pas de position précise sur la sécurité dans les sources consultées.",
-      immigration: "Pas de position précise sur l'immigration dans les sources consultées.",
-      ecologie: "Pas de position précise sur l'écologie ou le nucléaire dans les sources consultées."
+      immigration: "Pas de position précise sur l'immigration dans les sources consultées."
     } },
 
   { id: "glucksmann", name: "Raphaël Glucksmann", party: "Place publique, soutenu par le PS",
@@ -995,22 +1009,27 @@ const C = [
       securite: "Pas de mesure précise sur la sécurité ou la justice dans les sources consultées."
     } },
 
-  { id: "polony", name: "Natacha Polony", party: "Sans étiquette", maj: "11 décembre 2026",
+  { id: "polony", name: "Natacha Polony", party: "Sans étiquette", maj: "12 décembre 2026",
     status: "Candidature annoncée le 14 octobre 2026 sur France Inter. Essayiste ; pas de programme complet publié à ce jour.",
     sources: ["tle"],
     t: {
       retraites: [],
-      sante: [],
-      education: [
-        ["Hausse des salaires des enseignants de 20 à 30 %, en échange d'un autre mode de calcul de leur temps de travail ; une loi de programmation sur dix ans pour l'école.", "voPO"]
+      sante: [
+        ["Produire en France les médicaments essentiels ; selon elle, le système de santé « craque ».", "rpPO,npPO"]
       ],
-      securite: [],
+      education: [
+        ["Hausse des salaires des enseignants de 20 à 30 %, en échange d'un autre mode de calcul de leur temps de travail ; une loi de programmation sur dix ans pour l'école ; financements réorientés vers le primaire.", "srPO2,voPO"]
+      ],
+      securite: [
+        ["Des centres éducatifs fermés « qui fonctionnent réellement » pour les jeunes qui commencent à dériver ; principe du casseur-payeur.", "srPO2"]
+      ],
       immigration: [
         ["Ceux qui enfreignent les règles doivent être punis et, s'ils ne sont pas français, invités à quitter le territoire.", "srPO"]
       ],
       economie: [
         ["Taxe sur les superprofits ; « taxe flottante » sur les produits pétroliers, qui baisse quand les prix montent.", "srPO"],
-        ["Retrouver la puissance industrielle en dix ans, avec un État stratège qui planifie les investissements essentiels.", "npPO"]
+        ["Retrouver la puissance industrielle en dix ans, avec un État stratège qui planifie les investissements essentiels.", "npPO"],
+        ["Baisser les cotisations salariales et patronales, sans chiffrage.", "rpPO"]
       ],
       ecologie: [
         ["Renationaliser EDF et défendre le nucléaire ; refus de privatiser les barrages hydroélectriques.", "srPO"]
@@ -1021,10 +1040,7 @@ const C = [
       ]
     },
     n: {
-      retraites: "Pas de position précise sur les retraites dans les sources consultées.",
-      sante: "Pas de position précise sur la santé dans les sources consultées.",
-      securite: "Pas de position précise sur la sécurité dans les sources consultées.",
-      education: "Mesure relevée par un comparateur ; elle n'apparaît pas sur la page « Ma vision » du site de campagne."
+      retraites: "Pas de position précise sur les retraites dans les sources consultées."
     } },
 
   { id: "retailleau", name: "Bruno Retailleau", party: "Les Républicains",
@@ -1389,7 +1405,8 @@ prop("ret-62", "retraites", "Ramener l'âge légal de départ à la retraite à 
   tondelier: [1, "fvTO", "62 ans, objectif de 60 ans"],
   philippe: [-1, "rt,eu", "65 ans et 45 annuités"],
   lisnard: [-1, "ei,voLIe", "Âge légal de 65 ans"],
-  retailleau: [-1, "lcpr,ala", "Âge minimal de 63 ans, taux plein à 65 ans"]
+  retailleau: [-1, "lcpr,ala", "Âge minimal de 63 ans, taux plein à 65 ans"],
+  batho: [1, "fvBA", "A voté pour la résolution demandant l'abrogation (2025)"]
 });
 prop("ret-capi", "retraites", "Introduire une part de retraite par capitalisation", {
   attal: [1, "cap,sa,ala"],
@@ -1428,7 +1445,8 @@ prop("edu-sal", "education", "Revaloriser nettement le métier et le salaire des
   philippe: [1, "ala", "Revaloriser le métier"],
   lisnard: [1, "voLId", "+ 20 % en cinq ans, sous conditions"],
   villepin: [1, "voVId", "Au moins + 10 %"],
-  polony: [1, "voPO", "+ 20 à 30 %, avec un autre calcul du temps de travail"]
+  polony: [1, "srPO2,voPO", "+ 20 à 30 %, avec un autre calcul du temps de travail"],
+  becht: [1, "fvBE", "Salaires revalorisés, sans montant annoncé"]
 });
 prop("edu-rec", "education", "Recruter des enseignants et des personnels supplémentaires", {
   roussel: [1, "qvRO", "90 000 recrutements (programme de 2022)"],
@@ -1449,7 +1467,9 @@ prop("sec-pp", "securite", "Rétablir les peines planchers", {
 });
 prop("sec-min", "securite", "Supprimer l'excuse de minorité pour les mineurs récidivistes", {
   attal: [1, "frAT"],
-  lisnard: [1, "voLIs", "Majorité pénale à 16 ans, excuse de minorité inversée dès 13 ans"]
+  lisnard: [1, "voLIs", "Majorité pénale à 16 ans, excuse de minorité inversée dès 13 ans"],
+  becht: [1, "fvBE", "A voté la loi de mai 2025 (récidivistes de plus de 16 ans)"],
+  batho: [-1, "fvBA", "Opposée à la suppression"]
 });
 prop("sec-prox", "securite", "Rétablir une police de proximité", {
   roussel: [1, "stRO", "30 000 recrutements"],
@@ -1458,17 +1478,20 @@ prop("sec-prox", "securite", "Rétablir une police de proximité", {
 });
 prop("sec-mo", "securite", "Réformer le maintien de l'ordre et encadrer les contrôles d'identité", {
   tondelier: [1, "voTO,plTO", "Contrôles d'identité limités, suppression du LBD"],
-  glucksmann: [1, "pol,wgl", "Réformer le maintien de l'ordre"]
+  glucksmann: [1, "pol,wgl", "Réformer le maintien de l'ordre"],
+  batho: [1, "fvBA", "Contrôle de la police par une autorité indépendante"]
 });
 
 prop("imm-pn", "immigration", "Inscrire la préférence nationale dans la Constitution", {
   lepen: [1, "rep"],
-  attal: [-1, "frAT", "Refuse la préférence nationale"]
+  attal: [-1, "frAT", "Refuse la préférence nationale"],
+  batho: [-1, "fvBA", "Opposée à une priorité nationale pour les prestations"]
 });
 prop("imm-ds", "immigration", "Supprimer le droit du sol ou mettre fin à son application automatique", {
   lepen: [1, "voLPi", "Suppression"],
   zemmour: [1, "stZE", "Suppression"],
-  lisnard: [1, "voLIi", "Fin de l'automaticité"]
+  lisnard: [1, "voLIi", "Fin de l'automaticité"],
+  batho: [-1, "fvBA", "Opposée à sa restriction"]
 });
 prop("imm-rf", "immigration", "Supprimer ou restreindre fortement le regroupement familial", {
   lepen: [1, "voLPi", "Y mettre fin"],
@@ -1478,7 +1501,8 @@ prop("imm-rf", "immigration", "Supprimer ou restreindre fortement le regroupemen
 });
 prop("imm-ref", "immigration", "Organiser un référendum sur l'immigration", {
   retailleau: [1, "ora,pc"],
-  lepen: [1, "rep", "Référendum sur la question migratoire prévu en 2027"]
+  lepen: [1, "rep", "Référendum sur la question migratoire prévu en 2027"],
+  batho: [-1, "fvBA", "Opposée à un référendum sur l'immigration"]
 });
 prop("imm-quota", "immigration", "Plafonner ou réduire l'immigration légale (quotas, plafond de titres de séjour)", {
   philippe: [1, "eu", "Moins de 200 000 titres de séjour par an"],
@@ -1519,7 +1543,8 @@ prop("eco-fort", "economie", "Taxer davantage les très hauts patrimoines (taxe 
   tondelier: [1, "fvTO", "Taxe de 2 % au-delà de 100 M€"],
   roussel: [1, "stRO,frRO", "ISF renforcé"],
   zemmour: [-1, "stZE", "Refuse l'ISF"],
-  villepin: [1, "voVIe", "Rétablir l'ISF, barème proche de 2016"]
+  villepin: [1, "voVIe", "Rétablir l'ISF, barème proche de 2016"],
+  batho: [1, "fvBA", "Rétablir l'ISF ou taxer fortement les très grands patrimoines"]
 });
 prop("eco-dep", "economie", "Réduire fortement la dépense publique", {
   lepen: [1, "rep", "140 Md€ d'économies"],
@@ -1531,7 +1556,8 @@ prop("eco-dep", "economie", "Réduire fortement la dépense publique", {
 });
 prop("eco-chom", "economie", "Durcir les règles de l'assurance chômage (durée, conditions)", {
   philippe: [1, "eu", "Durée maximale ramenée de 18 à 12 mois pour les moins de 50 ans"],
-  attal: [1, "h27"]
+  attal: [1, "h27"],
+  becht: [1, "fvBE", "Obligation d'accepter la première offre correspondant à sa qualification"]
 });
 prop("eco-imp", "economie", "Baisser les impôts (ménages, familles ou entreprises)", {
   attal: [1, "h27", "Classes moyennes"],
@@ -1539,7 +1565,8 @@ prop("eco-imp", "economie", "Baisser les impôts (ménages, familles ou entrepri
   lepen: [1, "rep"],
   zemmour: [1, "frZE,stZE", "Impôts de production, successions"],
   lisnard: [1, "voLIe", "Suppression de la C3S et de la CVAE (impôts de production)"],
-  villepin: [1, "voVIe", "Suppression des impôts de production"]
+  villepin: [1, "voVIe", "Suppression des impôts de production"],
+  batho: [-1, "fvBA", "Refuse de nouvelles baisses d'impôts"]
 });
 prop("eco-32", "economie", "Réduire la durée du travail (semaine de 32 heures)", {
   roussel: [1, "stRO,frRO"],
@@ -1558,7 +1585,8 @@ prop("eg-nuc", "ecologie", "Sortir progressivement du nucléaire", {
   roussel: [-1, "stRO", "Relance du nucléaire public"],
   lisnard: [-1, "voLI", "Réacteurs prolongés jusqu'à 60 ans, EPR et mini-réacteurs"],
   villepin: [-1, "voVIc,ppVI", "Poursuivre les six EPR2"],
-  polony: [-1, "srPO", "Renationaliser EDF, défendre le nucléaire"]
+  polony: [-1, "srPO", "Renationaliser EDF, défendre le nucléaire"],
+  becht: [-1, "fvBE", "S'appuyer sur le nucléaire pour sortir des fossiles"]
 });
 prop("eg-enr", "ecologie", "Développer massivement les énergies renouvelables", {
   melenchon: [1, "lcpm", "100 % d'énergies renouvelables au plus tard en 2060"],
@@ -1578,11 +1606,13 @@ prop("ins-6r", "institutions", "Passer à une VIe République", {
 prop("ins-prop", "institutions", "Introduire une part de proportionnelle aux élections législatives", {
   attal: [1, "frAT", "Une dose de proportionnelle"],
   melenchon: [1, "lcpm"],
-  zemmour: [1, "frZE", "Proportionnelle intégrale"]
+  zemmour: [1, "frZE", "Proportionnelle intégrale"],
+  batho: [1, "fvBA", "Proportionnelle intégrale"]
 });
 prop("ins-ric", "institutions", "Instaurer un référendum d'initiative citoyenne", {
   lepen: [1, "sp", "RIC renforcé"],
-  villepin: [1, "voVIn,ppVI", "Référendum sur pétition, vérifié par le Conseil constitutionnel"]
+  villepin: [1, "voVIn,ppVI", "Référendum sur pétition, vérifié par le Conseil constitutionnel"],
+  becht: [1, "fvBE", "RIC permettant de saisir l'Assemblée nationale"]
 });
 prop("ins-49", "institutions", "Supprimer le 49.3", {
   melenchon: [1, "lcpm"]
