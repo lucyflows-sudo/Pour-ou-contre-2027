@@ -5,7 +5,7 @@
 <title>Mon baromètre 2027</title>
 <meta name="description" content="Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.">
 <meta property="og:title" content="Mon baromètre 2027">
-<meta property="og:description" content="Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.">
+<meta property="og:description" content="Élection présidentielle 2027 : décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.">
 <link rel="canonical" href="https://monbarometre2027.fr/">
 <meta property="og:url" content="https://monbarometre2027.fr/">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Mon baromètre 2027 : comparer les programmes de la présidentielle, mesure par mesure, sources à l'appui.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mon baromètre 2027">
-<meta name="twitter:description" content="Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.">
+<meta name="twitter:description" content="Élection présidentielle 2027 : décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.">
 <meta name="twitter:image" content="https://monbarometre2027.fr/apercu-lien.png">
 <meta name="claude:search" content="Application en français pour comprendre les programmes des candidats à la présidentielle 2027. On navigue par thème ou par candidat, chaque position avec sa source, et un baromètre pour/contre sur 44 mesures indique le candidat le plus proche de ses convictions. Chaque mesure est expliquée en langage simple, avec son impact concret et les sources officielles. Comparateur de programmes électoraux intitulé Mon baromètre 2027, sans recommandation de vote.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3422,7 +3422,7 @@ document.addEventListener("click", async (e) => {
   if (!p) return;
   const q = state.jeune && QJ[id] ? QJ[id][0] : p.text;
   const url = SITE + "#m-" + id;
-  const data = { title: "Mon baromètre 2027", text: `« ${q} »\nCe que la mesure changerait concrètement, expliqué en clair et sources à l'appui :`, url };
+  const data = { title: "Mon baromètre 2027", text: `Présidentielle 2027 : « ${q} »\nCe que la mesure changerait concrètement, expliqué en clair et sources à l'appui :`, url };
   const card = b.closest(".q");
   let st = card.querySelector(".shm-st");
   if (!st) { st = document.createElement("p"); st.className = "shm-st"; st.setAttribute("role", "status"); card.querySelector(".qrow").after(st); }
@@ -3471,11 +3471,13 @@ async function drawResult() {
   x.fillStyle = "#E6EFF7"; x.fillRect(0, 0, W, H);
   x.fillStyle = ACC; x.fillRect(0, 0, W, 14);
   x.textBaseline = "alphabetic";
-  x.fillStyle = MUT; x.font = F(600, 32); x.fillText("PRÉSIDENTIELLE 2027", 90, 190);
-  x.fillStyle = INK; x.font = F(800, 84); x.fillText("Mon baromètre 2027", 90, 290);
+  x.font = F(800, 40); const bt = "ÉLECTION PRÉSIDENTIELLE 2027", bw = x.measureText(bt).width + 64;
+  x.fillStyle = ACC; rrect(x, 90, 120, bw, 84, 42); x.fill();
+  x.fillStyle = "#FFFFFF"; x.fillText(bt, 122, 176);
+  x.fillStyle = INK; x.font = F(800, 84); x.fillText("Mon baromètre 2027", 90, 310);
   x.fillStyle = INK; x.font = F(700, 54);
-  let y = 420;
-  wrapLines(x, top.length > 1 ? "Les candidats les plus proches de mes réponses" : "Le candidat le plus proche de mes réponses", 900).forEach((l) => { x.fillText(l, 90, y); y += 68; });
+  let y = 430;
+  wrapLines(x, top.length > 1 ? "Présidentielle : les candidats les plus proches de mes réponses" : "Présidentielle : le candidat le plus proche de mes réponses", 900).forEach((l) => { x.fillText(l, 90, y); y += 68; });
   x.fillStyle = MUT; x.font = F(500, 34);
   x.fillText(`D'après mes ${n} réponse${n > 1 ? "s" : ""} pour ou contre, sur ${P.length} mesures`, 90, y + 10);
   y += 70;
@@ -3509,7 +3511,7 @@ async function drawResult() {
   x.fillStyle = INK; x.font = F(600, 32);
   wrapLines(x, "Un indicateur de proximité, pas une recommandation de vote. Chaque position est sourcée sur le site.", 820).forEach((l, i) => x.fillText(l, 130, y + 60 + i * 44));
   x.fillStyle = MUT; x.font = F(600, 34); x.textAlign = "center";
-  x.fillText("Comparer les programmes, mesure par mesure :", W / 2, H - 236);
+  x.fillText("Comparer les programmes de la présidentielle :", W / 2, H - 236);
   x.fillStyle = ACC; rrect(x, 150, H - 196, 780, 110, 55); x.fill();
   x.fillStyle = "#FFFFFF"; x.font = F(800, 52); x.fillText("monbarometre2027.fr", W / 2, H - 123);
   x.textAlign = "left";
