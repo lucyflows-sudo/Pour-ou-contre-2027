@@ -847,7 +847,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: from-font; }
     <header><span id="fb-t">Ce site est-il utile ?</span><button type="button" id="fb-close" aria-label="Fermer">×</button></header>
     <p class="fb-p">Une note de 1 à 5, envoyée sans nom ni compte. Le formulaire s'ouvre dans un nouvel onglet, avec la note déjà remplie.</p>
     <div class="stars" role="group" aria-label="Note de 1 à 5"><a href="https://tally.so/r/jeBMNa?note=1" target="_blank" rel="noopener" aria-label="1 sur 5">1</a><a href="https://tally.so/r/jeBMNa?note=2" target="_blank" rel="noopener" aria-label="2 sur 5">2</a><a href="https://tally.so/r/jeBMNa?note=3" target="_blank" rel="noopener" aria-label="3 sur 5">3</a><a href="https://tally.so/r/jeBMNa?note=4" target="_blank" rel="noopener" aria-label="4 sur 5">4</a><a href="https://tally.so/r/jeBMNa?note=5" target="_blank" rel="noopener" aria-label="5 sur 5">5</a></div>
-    <a class="fb-link" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou signaler une erreur</a>
+    <a class="fb-link" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou une correction</a>
   </div>
 
   <footer id="limites" tabindex="-1">
@@ -3651,7 +3651,7 @@ const SOUT = {
   introSans: "Chacun peut contribuer à le faire vivre, à sa mesure : d'abord par ses retours, essentiels pour l'améliorer, puis en le faisant connaître.",
   usage: [
     "L'abonnement mensuel à l'outil d'intelligence artificielle qui aide à rechercher, recouper et mettre en forme les informations du site.",
-    "Les corrections et les mises à jour, jusqu'au second tour\u00a0: suivi des programmes et des candidatures, vérification des sources, prise en compte des erreurs signalées.",
+    "Les corrections et les mises à jour, jusqu'au second tour\u00a0: suivi des programmes et des candidatures, vérification des sources, prise en compte des corrections proposées.",
     "Le nom de domaine monbarometre2027.fr, à renouveler chaque année.",
     "Les autres frais de maintenance\u00a0: outils en ligne (formulaire de suggestions, mesure d'audience anonyme) lorsque leur offre gratuite ne suffit plus, et l'hébergement, aujourd'hui gratuit, s'il devenait payant."
   ],
@@ -3672,13 +3672,13 @@ function soutView() {
       <p>${esc(don ? SOUT.introDon : SOUT.introSans)}</p>
     </section>
     <section class="hub sout" aria-label="Comment soutenir le site">
-      ${card(1, "Faire vos retours", "Ce sont vos retours qui font progresser ce site : une erreur, une source plus récente, une explication obscure, une mesure qui manque. Chaque signalement est examiné, en priorité lorsqu'il s'appuie sur une source. Aucun nom ni compte n'est demandé.", `<a class="sout-b" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Donner mon avis ou signaler une erreur</a>`)}
+      ${card(1, "Faire vos retours", "Ce sont vos retours qui font progresser ce site : une amélioration à suggérer, une correction à apporter, une source plus récente, une mesure qui manque. Chaque proposition est examinée, en priorité lorsqu'elle s'appuie sur une source. Aucun nom ni compte n'est demandé.", `<a class="sout-b" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou une correction</a>`)}
       ${card(2, "Le faire connaître", "Le site ne dispose d'aucun budget de communication : il ne se diffuse que de proche en proche. Un partage auprès d'amis, d'une classe ou d'une association compte davantage que tout le reste.", `<div class="shsite"><button type="button" class="shr-jump" data-shsite="1" data-key="s-share">${SHARE_IC}<span>Partager le site</span></button><span></span></div>`)}
       ${don ? card(3, "Contribuer financièrement", "Une contribution libre, ponctuelle et entièrement facultative, du montant de votre choix, qui sert uniquement à couvrir les frais du site. Le paiement est traité par une plateforme spécialisée : aucune coordonnée bancaire ne transite par ce site.", `<a class="cta sout-cta" href="${esc(DON_URL)}" target="_blank" rel="noopener">Faire une contribution</a>`) : ""}
     </section>
     ${don ? `<section class="hub inst" aria-labelledby="s-use"><h3 id="s-use">À quoi servent les contributions</h3><ul>${SOUT.usage.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>
     <section class="hub inst" aria-labelledby="s-neu"><h3 id="s-neu">Ce qu'une contribution ne change pas</h3><ul>${SOUT.neutre.map(([b, t, s]) => `<li><b>${esc(b)}</b> ${esc(t)} ${s ? srcChips(s) : ""}</li>`).join("")}</ul></section>` : ""}
-    <section class="hub" aria-labelledby="s-merci"><h3 id="s-merci">Merci</h3><p>À toutes celles et ceux qui partagent ce site, signalent une erreur${don ? " ou contribuent à son fonctionnement" : ""} : c'est grâce à eux qu'il peut rester exact, indépendant et ouvert à tous.</p></section>`;
+    <section class="hub" aria-labelledby="s-merci"><h3 id="s-merci">Merci</h3><p>À toutes celles et ceux qui partagent ce site, proposent une amélioration${don ? " ou contribuent à son fonctionnement" : ""} : c'est grâce à eux qu'il peut rester exact, indépendant et ouvert à tous.</p></section>`;
 }
 if (DON_URL) {
   const a = document.getElementById("indep-don"), b = document.getElementById("sout-don-txt");
@@ -4743,7 +4743,7 @@ function homeView() {
       <h3 id="h-avis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Votre avis compte</h3>
       <p>Ce site vous est-il utile ? Donnez une note de 1 à 5, sans nom ni compte. Le formulaire s'ouvre avec la note déjà remplie.</p>
       <div class="stars" role="group" aria-label="Note de 1 à 5"><a href="https://tally.so/r/jeBMNa?note=1" target="_blank" rel="noopener" aria-label="1 sur 5">1</a><a href="https://tally.so/r/jeBMNa?note=2" target="_blank" rel="noopener" aria-label="2 sur 5">2</a><a href="https://tally.so/r/jeBMNa?note=3" target="_blank" rel="noopener" aria-label="3 sur 5">3</a><a href="https://tally.so/r/jeBMNa?note=4" target="_blank" rel="noopener" aria-label="4 sur 5">4</a><a href="https://tally.so/r/jeBMNa?note=5" target="_blank" rel="noopener" aria-label="5 sur 5">5</a></div>
-      <a class="fb-link" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou signaler une erreur</a>
+      <a class="fb-link" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou une correction</a>
       <p class="sout-cta-line">Vos retours sont ce qui fait progresser ce site. <a href="#soutenir" data-key="e-sout">Soutenir le site</a></p>
     </section>
     <section class="hub" aria-labelledby="h-th">
