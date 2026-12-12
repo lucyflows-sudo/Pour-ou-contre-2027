@@ -666,11 +666,14 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .cmpbar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--soft); margin: 0 0 10px; gap: 2px; }
 .cmpbar i { display: block; }
 .cmpbar .y { background: var(--accent); }
-.cmpbar .n { background: var(--muted); }
+.cmp { --no: #B3261E; }
+:root[data-theme="dark"] .cmp { --no: #F2A49C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cmp { --no: #F2A49C; } }
+.cmpbar .n { background: var(--no); }
 .cmpg { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: start; margin: 0 0 8px; }
 .cmpl { font-size: .82rem; font-weight: 700; padding-top: 4px; }
 .cmpl.y { color: var(--accent); }
-.cmpl.n { color: var(--muted); }
+.cmpl.n { color: var(--no); }
 .cmpp { display: flex; flex-wrap: wrap; gap: 6px; }
 .cmpp button { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: .88rem; cursor: pointer; }
 .cmpp button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
