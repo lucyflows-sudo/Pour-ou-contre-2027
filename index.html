@@ -2400,6 +2400,19 @@ Object.assign(S, {
   dmv24: ["DREES, minimum vieillesse : données 2024", "https://drees.solidarites-sante.gouv.fr/communique-de-presse-jeux-de-donnees/jeux-de-donnees/251215-DATA-minimum-vieillesse-donnees-2024", "p"],
   ipp111: ["IPP, note n° 111 (âge du taux plein, nov. 2024)", "https://www.ipp.eu/wp-content/uploads/2024/11/NoteIPP_age_taux_plein_et_esperance_de_vie-1.pdf", "p"],
   ins25c: ["Insee, géographie ou revenus : effets de la taxation carbone (2025)", "https://www.insee.fr/fr/statistiques/8656581", "p"],
+  an613: ["Assemblée nationale, rapport n° 613 (COR et DSS, 20 nov. 2024)","https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B0613.html","p"],
+  sen27: ["Sénat, Enseignement scolaire (PLF 2027, rapport n° 156)","https://www.senat.fr/rap/l26-156-314/l26-156-3141.pdf","p"],
+  ccsnu: ["Banque des Territoires (Cour des comptes sur le SNU, 13 sept. 2024)","https://banquedesterritoires.fr/snu-la-generalisation-dici-2027-nest-pas-envisageable-estime-la-cour-des-comptes","p"],
+  ipp105: ["IPP, note n° 105 (peines planchers, mars 2024)","https://www.ipp.eu/wp-content/uploads/2024/03/Note_IPP_105_peines_planchers.pdf","p"],
+  ccimm: ["Cour des comptes, lutte contre l'immigration irrégulière (janv. 2024)","https://www.vie-publique.fr/files/rapport/pdf/292560.pdf","p"],
+  rod26: ["Assemblée nationale, rapport n° 3178 (éloignements, 16 sept. 2026)","https://www.assemblee-nationale.fr/dyn/17/rapports/cion_fin/l17b3178_rapport-information.pdf","p"],
+  dre24: ["DREES, étude n° 1313 (salaire au SMIC, cas types, oct. 2024)","https://www.strategie-plan.gouv.fr/files/2024-12/drees_oct2024_salaire_cas_type.pdf","p"],
+  un25: ["Unédic, évaluation de la réforme 2019-2021 (20 mars 2025)","https://www.unedic.org/publications/evaluation-de-la-reforme-d-assurance-chomage-2019-2021","p"],
+  insir20: ["Insee, France portrait social 2022 (baisse de l'impôt 2020)","https://www.insee.fr/fr/statistiques/fichier/6535299/FPORSOC22-D2.pdf","p"],
+  cre25: ["CRE, charges de service public de l'énergie (1er août 2025)","https://www.cre.fr/fileadmin/Documents/Communiques_de_presse/2025/250801_CP_CSPE_2025.pdf","p"],
+  ccpp: ["Previssima (Cour des comptes, petites pensions, RALFSS 2026)","https://www.previssima.fr/actualite/revalorisation-des-petites-retraites-le-bilan-tres-mitige-dresse-par-la-cour-des-comptes.html","p"],
+  ia117: ["Insee Analyses n° 117 (taxe carbone, 26 mars 2026)","https://www.insee.fr/fr/statistiques/8887123","p"],
+  ofgl24: ["Banque des Territoires (OFGL, polices municipales, 29 oct. 2024)","https://www.banquedesterritoires.fr/lofgl-alerte-sur-la-forte-croissance-des-depenses-liees-aux-polices-municipales","p"],
   nzu: ["NosParlementaires, taxe Zucman", "https://nosparlementaires.fr/actualites/impot-plancher-2-ultrariches-taxe-zucman-parlement", "c"],
   unedic: ["France Travail, durée d'indemnisation (avril 2025)", "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2025/06/10/Dure-dindemnisation_uid_6847e575cd5df.pdf", "p"],
   insir: ["Insee, note de conjoncture (impôt sur le revenu)", "https://www.insee.fr/fr/statistiques/fichier/8684409/ndc-dec-2025-ecl-IRPP.pdf", "p"],
@@ -3492,7 +3505,8 @@ const CQ = {
     contre: ["Garder la montée vers 64 ans, aujourd'hui suspendue jusqu'au 1er janvier 2028.", "rin"],
     rows: [
       ["Départ à la retraite", "down", "Jusqu'à 2 ans plus tôt (calcul indicatif : 64 − 62). Le nombre de trimestres cotisés compte toujours pour le montant de la pension.", "sps", "actifs nés à partir de 1969"],
-      ["Cotisations", "nc", "Le coût serait payé par des cotisations plus élevées, des impôts ou des pensions moins revalorisées : le choix dépend du projet, non chiffré ici.", "", "salariés et employeurs, contribuables ou retraités, selon le financement"],
+      ["Départ à la retraite", "info", "Repère : selon le COR, la réforme de 2023 retarde le départ moyen de 9 mois pour les femmes et de 5 mois pour les hommes nés en 1972.", "an613", "actifs, surtout les femmes"],
+      ["Cotisations", "nc", "Le coût serait payé par des cotisations plus élevées, des impôts ou des pensions moins revalorisées : le choix dépend du projet, non chiffré ici. Repère : un point de cotisation sur l'ensemble du salaire rapporte environ 10 Md€ par an (Sécurité sociale).", "an613", "salariés et employeurs, contribuables ou retraités, selon le financement"],
       ["Pouvoir d'achat", "info", "Repère : la pause actuelle de la réforme (1,4 Md€ en 2027) est payée en partie par des pensions revalorisées 0,9 point sous l'inflation et par une hausse de la taxe sur les mutuelles.", "psus", "retraités ; assurés ayant une mutuelle"],
       ["Déficit public", "up", "Environ 10,4 Md€ de déficit en plus en 2035, selon la Cour des comptes.", "ccr", "contribuables (dette à rembourser)"]
     ]
@@ -3529,6 +3543,7 @@ const CQ = {
     contre: ["Garder le minimum actuel : l'Aspa, sous condition de ressources, jusqu'à 1 043,59 € brut par mois pour une personne seule.", "spaspa"],
     rows: [
       ["Pouvoir d'achat", "up", "Un montant garanti, avec ou sans condition de ressources selon le projet.", "spaspa", "retraités modestes : 754 460 allocataires du minimum vieillesse fin 2024, dont 77 % vivent seuls et 51 % sont des femmes seules (DREES)", "dmv24"],
+      ["Pouvoir d'achat", "info", "Repère : la revalorisation de 2023 a apporté 45 € par mois en moyenne à 1,6 million de retraités, loin des 100 € annoncés ; 60 % des femmes retraitées touchent moins de 1 200 € par mois, contre 22 % des hommes (Cour des comptes, 2026).", "ccpp", "retraités modestes, surtout des femmes"],
       ["Épargne, héritage", "nc", "Aujourd'hui, l'Aspa peut être récupérée sur la succession au-delà de 108 586 € ; le sort de cette règle dépend du projet.", "spaspa", "héritiers"],
       ["Budget de l'État", "nc", "Coût non chiffré ici.", "", "contribuables"]
     ]
@@ -3598,7 +3613,7 @@ const CQ = {
     pour: ["Augmenter nettement le salaire des enseignants.", "depp"],
     contre: ["Ne pas engager de hausse générale au-delà des mesures en cours.", "depp"],
     rows: [
-      ["Pouvoir d'achat", "up", "Hausse des 2 920 € nets moyens (2 280 € pour un débutant) ; de combien dépend du projet.", "depp", "enseignants (fonctionnaires)"],
+      ["Pouvoir d'achat", "up", "Hausse des 2 920 € nets moyens (2 280 € pour un débutant) ; de combien dépend du projet. Repère : +258 € nets par mois en janvier 2024 par rapport à avril 2022 (+11 %).", "depp,sen27", "enseignants (fonctionnaires)"],
       ["Impôts", "up", "Coût non chiffré ; repère : 64,5 Md€ hors pensions pour l'enseignement scolaire en 2026.", "sen26", "contribuables"],
       ["Services publics", "nc", "Effet attendu : plus de candidats au métier ; non mesuré ici.", "", "élèves et familles"]
     ]
@@ -3627,7 +3642,7 @@ const CQ = {
     rows: [
       ["Temps", "up", "Une période obligatoire ; durée et contenu selon le projet.", "", "jeunes de toute une classe d'âge, étudiants comme salariés"],
       ["Pouvoir d'achat", "nc", "Indemnité éventuelle non précisée ; aujourd'hui 620 € par mois pour les volontaires.", "sc", "jeunes"],
-      ["Impôts", "up", "Bien plus que les 135 000 places visées en 2026 ; coût non chiffré ici.", "sc", "contribuables"]
+      ["Impôts", "up", "Bien plus que les 135 000 places visées en 2026. Repère sur un dispositif voisin : la Cour des comptes (2024) estime le SNU généralisé à 850 000 jeunes à 3,5 à 5 Md€ par an (le ministère disait environ 2 Md€).", "sc,ccsnu", "contribuables"]
     ]
   },
   "jeu-16": {
@@ -3652,7 +3667,7 @@ const CQ = {
     contre: ["Laisser le juge fixer chaque peine selon la situation (individualisation).", "pp262"],
     rows: [
       ["Peines", "up", "Des peines plus lourdes dans certains cas ; le juge pourrait y déroger en motivant.", "pp262", "personnes condamnées"],
-      ["Impôts", "nc", "Effet sur le nombre de détenus et coût : non évalués.", "", "contribuables"]
+      ["Impôts", "up", "Repère : selon l'IPP (2024), les peines planchers de 2007-2014 ont ajouté environ 4 000 détenus, pour au moins 146 M€ par an de détention (estimation basse).", "ipp105", "contribuables"]
     ]
   },
   "sec-min": {
@@ -3694,7 +3709,7 @@ const CQ = {
     contre: ["Garder la règle actuelle : armement décidé par le maire avec l'accord du préfet.", "cncdh"],
     rows: [
       ["Pouvoirs", "up", "Relevés d'identité, amendes ; près de 80 % des agents déjà armés.", "kohPM,cncdh", "28 161 policiers municipaux, 3 812 communes ou intercommunalités"],
-      ["Impôts locaux", "nc", "Coût pour les communes : non chiffré ici.", "", "contribuables locaux"]
+      ["Impôts locaux", "nc", "Coût de la mesure non chiffré ici. Repère (OFGL, 2024) : 36,5 € par habitant en médiane pour une police municipale ; une police armée coûte environ 12 % de plus par agent.", "ofgl24", "contribuables locaux"]
     ]
   },
   "imm-pn": {
@@ -3745,7 +3760,7 @@ const CQ = {
     contre: ["Garder les règles actuelles : 21 601 éloignements pour 129 833 obligations de quitter la France en 2024.", "qoq"],
     rows: [
       ["Éloignements", "up", "Plus d'expulsions, sous réserve de l'accord des pays d'origine.", "lcprn", "étrangers condamnés ou sous obligation de quitter la France"],
-      ["Impôts", "nc", "Coût (rétention, transports) non chiffré ici.", "", "contribuables"]
+      ["Impôts", "up", "Repère : un éloignement forcé coûte 4 414 € en moyenne et une journée de rétention 602 € ; environ 10 % des obligations de quitter la France sont exécutées (Cour des comptes, 2024). Les exécuter toutes demanderait 10 400 places de rétention et au moins 2 Md€ par an (Assemblée nationale, 2026).", "ccimm,rod26", "contribuables"]
     ]
   },
   "eco-smic": {
@@ -3753,6 +3768,7 @@ const CQ = {
     contre: ["Garder les revalorisations habituelles (1 443 € nets par mois en 2026).", "dre"],
     rows: [
       ["Pouvoir d'achat", "up", "Environ 18 % de salaire net en plus dans l'exemple de 1 700 € (calcul indicatif).", "dre,gex25", "salariés au SMIC : environ 2,2 millions, dont 59 % de femmes"],
+      ["Cotisations", "info", "Repère (DREES, 2024) : pour 100 € de revenu en plus au SMIC, le coût pour l'employeur augmente de 442 €, dont 212 € de cotisations patronales ; le salarié paie 48 € de cotisations et 12 € d'impôt, et perd 71 € de prime d'activité.", "dre24", "salariés au SMIC (personne seule) et employeurs"],
       ["Pouvoir d'achat", "down", "Une partie du gain est reprise : la prime d'activité baisse et l'impôt peut augmenter. Pour un couple avec un seul salaire, seul un quart d'une hausse de 10 % du SMIC reste dans le revenu net.", "gex24", "foyers modestes qui touchent la prime d'activité"],
       ["Pouvoir d'achat", "eq", "Pas de gain direct ; effets indirects (prix, autres salaires) non tranchés.", "", "salariés au-dessus du SMIC, fonctionnaires, retraités"],
       ["Cotisations", "up", "Coût du travail en hausse : au niveau du SMIC, les cotisations patronales sont déjà au minimum.", "gex24", "employeurs"],
@@ -3785,6 +3801,7 @@ const CQ = {
     contre: ["Garder les règles actuelles : 6 mois travaillés sur 24 pour ouvrir un droit, 15 heures d'activité au RSA.", "unedic,ftRSA"],
     rows: [
       ["Pouvoir d'achat", "down", "Exemples chiffrés par l'Unédic en 2024 : exiger 12 mois de travail retarderait les droits de 31 % des allocataires (2,3 Md€ d'économies) ; limiter la durée à 12 mois couvrirait moins bien 45 % d'entre eux (près de 6 Md€).", "un24", "demandeurs d'emploi, notamment après des contrats courts"],
+      ["Pouvoir d'achat", "info", "Repère : la réforme de 2019-2021 a baissé l'allocation de 16 % en moyenne (6 € par jour) pour 1,1 million d'allocataires (Unédic, 2025).", "un25", "personnes en contrats courts, jeunes, moins diplômés"],
       ["Pouvoir d'achat", "down", "Heures d'activité plus contraignantes ; RSA de 651,69 € par mois pour une personne seule, réductible en cas de manquement.", "spRSA", "allocataires du RSA"],
       ["Cotisations", "nc", "Économies pour l'assurance chômage ; usage (baisse de cotisations ou du déficit) non précisé.", "", "salariés et employeurs"]
     ]
@@ -3793,7 +3810,7 @@ const CQ = {
     pour: ["Baisser les impôts des ménages, des familles ou des entreprises.", "insir"],
     contre: ["Ne pas baisser les impôts tant que le déficit reste élevé (5,1 % du PIB).", "ins"],
     rows: [
-      ["Impôts", "down", "Repère : la baisse de 2020 a concerné 17 millions de foyers, pour environ 300 € par foyer et 5 Md€ au total.", "bir20", "foyers imposables à l'impôt sur le revenu"],
+      ["Impôts", "down", "Repère : la baisse de 2020 a rapporté 350 € par an en moyenne à 15,3 millions de ménages (5,4 Md€) ; le gain culmine vers 290 € entre les 7e et 8e déciles et touche peu la moitié la plus modeste (Insee, 2022).", "bir20,insir20", "foyers imposables à l'impôt sur le revenu"],
       ["Pouvoir d'achat", "eq", "Une baisse de l'impôt sur le revenu ne change rien pour les foyers non imposables.", "insir", "étudiants, jeunes et ménages à petit revenu"],
       ["Services publics", "nc", "Économies ou autres recettes à trouver ; non chiffrées ici.", "ins", "usagers des services publics"]
     ]
@@ -3821,7 +3838,7 @@ const CQ = {
     contre: ["S'en tenir au rythme actuel, ou le ralentir.", "ppe"],
     rows: [
       ["Cadre de vie", "up", "Plus d'éoliennes et de panneaux solaires, dont 15 GW d'éolien en mer visés en 2035.", "ppe", "riverains des projets"],
-      ["Pouvoir d'achat", "nc", "Effet sur la facture : non chiffré ici.", "", "ménages"]
+      ["Pouvoir d'achat", "nc", "Effet sur la facture : non chiffré ici. Repère : le soutien public aux renouvelables et à la cogénération coûte 6,9 Md€ en 2025 et 8,3 Md€ prévus en 2026 (CRE).", "cre25", "ménages et contribuables"]
     ]
   },
   "eg-plan": {
@@ -3838,6 +3855,7 @@ const CQ = {
     rows: [
       ["Pouvoir d'achat", "down", "Selon le Conseil d'analyse économique (2019), une hausse à 86 € la tonne coûterait 0,87 % de leur revenu aux 10 % les plus modestes, contre 0,37 % aux 10 % les plus aisés, avant tout reversement.", "cae30", "ménages modestes ; ménages ruraux, plus exposés (Insee, 2025)", "ins25c"],
       ["Pouvoir d'achat", "nc", "Un reversement ciblé peut rendre gagnants la plupart des ménages modestes ; cela dépend du projet.", "cae30,ppVI", "ménages modestes"],
+      ["Pouvoir d'achat", "info", "Repère (Insee, 2026) : sans reversement, une taxe carbone coûterait l'équivalent de 1,1 % du revenu aux 20 % les plus modestes, contre 0,7 % aux 20 % les plus aisés ; avec un reversement ciblé, les plus modestes gagneraient 4,2 %.", "ia117", "ménages modestes"],
       ["Recettes de l'État", "up", "Montant non chiffré ici.", "", ""]
     ]
   },
