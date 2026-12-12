@@ -1682,7 +1682,7 @@ function openSheet(id, opener) {
   document.documentElement.classList.add("noscroll");
   document.getElementById("sheet-in").scrollTop = 0;
   sheetOpener = opener || null;
-  if (!(history.state && history.state.sheet)) history.pushState({ sheet: id }, "");
+  if (!(history.state && history.state.sheet)) { keepY(); history.pushState({ sheet: id }, ""); }
   document.getElementById("sh-x").focus({ preventScroll: true });
   return true;
 }
@@ -4648,8 +4648,9 @@ function jumpTo(el, focusEl) {
   (focusEl || el).focus({ preventScroll: true });
 }
 
-function route() {
+function route(fresh) {
   const h = location.hash.slice(1);
+  const backY = fresh !== true && history.state && typeof history.state.y === "number" ? history.state.y : null;
   if (h === "p") { state.view = "baro"; }
   else if (h === "vote") { state.view = "vote"; }
   else if (h.startsWith("t-") && THEMES.some((t) => "t-" + t.id === h)) { state.view = "theme"; state.theme = h.slice(2); }
@@ -4672,13 +4673,22 @@ function route() {
     pendingJump = null;
     if (el) tocGo(el); else toContent();
   } else if (!firstRoute) {
-    toContent();
+    if (backY !== null) { holdUntil = performance.now() + 400; window.scrollTo({ top: backY }); } else toContent();
   }
   firstRoute = false;
 }
+/* Retour arrière : chaque page retrouve l'endroit où on l'avait laissée (position gardée dans l'historique). */
+function keepY() {
+  const sh = document.getElementById("sheet");
+  if ((sh && !sh.hidden) || (history.state && history.state.sheet)) return;
+  try { history.replaceState(Object.assign({}, history.state, { y: Math.round(window.scrollY) }), ""); } catch (e) {}
+}
+let keepYT = 0;
+window.addEventListener("scroll", () => { clearTimeout(keepYT); keepYT = setTimeout(keepY, 150); }, { passive: true });
 
 function go(h) {
-  if (location.hash === "#" + h) route(); else location.hash = h;
+  keepY();
+  if (location.hash === "#" + h) route(true); else location.hash = h;
 }
 
 document.addEventListener("click", (e) => {
