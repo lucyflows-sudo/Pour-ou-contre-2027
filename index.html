@@ -844,8 +844,8 @@ a { text-underline-offset: 3px; text-decoration-thickness: from-font; }
     <button class="toc-tab fb-tab" id="fb-tab" type="button" data-fb="1" aria-controls="fb" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Mon avis</span></button>
   </div>
   <div class="toc fb" id="fb" role="dialog" aria-labelledby="fb-t" hidden>
-    <header><span id="fb-t">Ce site est-il utile ?</span><button type="button" id="fb-close" aria-label="Fermer">×</button></header>
-    <p class="fb-p">Une note de 1 à 5, envoyée sans nom ni compte. Le formulaire s'ouvre dans un nouvel onglet, avec la note déjà remplie.</p>
+    <header><span id="fb-t">Y voyez-vous plus clair ?</span><button type="button" id="fb-close" aria-label="Fermer">×</button></header>
+    <p class="fb-p">Notez votre visite de 1 à 5, anonymement. Vos remarques guideront les prochaines améliorations. Le formulaire s'ouvre dans un nouvel onglet, avec la note déjà remplie.</p>
     <div class="stars" role="group" aria-label="Note de 1 à 5"><a href="https://tally.so/r/jeBMNa?note=1" target="_blank" rel="noopener" aria-label="1 sur 5">1</a><a href="https://tally.so/r/jeBMNa?note=2" target="_blank" rel="noopener" aria-label="2 sur 5">2</a><a href="https://tally.so/r/jeBMNa?note=3" target="_blank" rel="noopener" aria-label="3 sur 5">3</a><a href="https://tally.so/r/jeBMNa?note=4" target="_blank" rel="noopener" aria-label="4 sur 5">4</a><a href="https://tally.so/r/jeBMNa?note=5" target="_blank" rel="noopener" aria-label="5 sur 5">5</a></div>
     <a class="fb-link" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou une correction</a>
   </div>
@@ -4498,7 +4498,7 @@ function resView() {
         <p>${C.length} candidats seulement sont couverts ; les autres candidats déclarés ne sont pas dans ce baromètre.</p>
       </div>
     </details>
-    <div class="avis-line"><p>Ce site est-il utile ? Une note de 1 à 5, sans nom ni compte.</p><div class="stars" role="group" aria-label="Note de 1 à 5"><a href="https://tally.so/r/jeBMNa?note=1" target="_blank" rel="noopener" aria-label="1 sur 5">1</a><a href="https://tally.so/r/jeBMNa?note=2" target="_blank" rel="noopener" aria-label="2 sur 5">2</a><a href="https://tally.so/r/jeBMNa?note=3" target="_blank" rel="noopener" aria-label="3 sur 5">3</a><a href="https://tally.so/r/jeBMNa?note=4" target="_blank" rel="noopener" aria-label="4 sur 5">4</a><a href="https://tally.so/r/jeBMNa?note=5" target="_blank" rel="noopener" aria-label="5 sur 5">5</a></div><p class="sout-cta-line">Vos retours font progresser ce site. <a href="#soutenir">Soutenir le site</a></p></div>
+    <div class="avis-line"><p>Y voyez-vous plus clair ? Notez votre visite de 1 à 5, anonymement.</p><div class="stars" role="group" aria-label="Note de 1 à 5"><a href="https://tally.so/r/jeBMNa?note=1" target="_blank" rel="noopener" aria-label="1 sur 5">1</a><a href="https://tally.so/r/jeBMNa?note=2" target="_blank" rel="noopener" aria-label="2 sur 5">2</a><a href="https://tally.so/r/jeBMNa?note=3" target="_blank" rel="noopener" aria-label="3 sur 5">3</a><a href="https://tally.so/r/jeBMNa?note=4" target="_blank" rel="noopener" aria-label="4 sur 5">4</a><a href="https://tally.so/r/jeBMNa?note=5" target="_blank" rel="noopener" aria-label="5 sur 5">5</a></div><p class="sout-cta-line">Vos retours font progresser ce site. <a href="#soutenir">Soutenir le site</a></p></div>
     ${restartBox("bas")}`;
 }
 
@@ -4740,8 +4740,8 @@ function homeView() {
       <p class="hint">Positions de ${C.length} candidats, toutes sourcées. Les candidats ne sont pas nommés pendant les choix. Aucune recommandation de vote.</p>
     </section>
     <section class="avis-home" aria-labelledby="h-avis">
-      <h3 id="h-avis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Votre avis compte</h3>
-      <p>Ce site vous est-il utile ? Donnez une note de 1 à 5, sans nom ni compte. Le formulaire s'ouvre avec la note déjà remplie.</p>
+      <h3 id="h-avis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Y voyez-vous plus clair ?</h3>
+      <p>Notez votre visite de 1 à 5, anonymement. Vos remarques guideront les prochaines améliorations.</p>
       <div class="stars" role="group" aria-label="Note de 1 à 5"><a href="https://tally.so/r/jeBMNa?note=1" target="_blank" rel="noopener" aria-label="1 sur 5">1</a><a href="https://tally.so/r/jeBMNa?note=2" target="_blank" rel="noopener" aria-label="2 sur 5">2</a><a href="https://tally.so/r/jeBMNa?note=3" target="_blank" rel="noopener" aria-label="3 sur 5">3</a><a href="https://tally.so/r/jeBMNa?note=4" target="_blank" rel="noopener" aria-label="4 sur 5">4</a><a href="https://tally.so/r/jeBMNa?note=5" target="_blank" rel="noopener" aria-label="5 sur 5">5</a></div>
       <a class="fb-link" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou une correction</a>
       <p class="sout-cta-line">Vos retours sont ce qui fait progresser ce site. <a href="#soutenir" data-key="e-sout">Soutenir le site</a></p>
