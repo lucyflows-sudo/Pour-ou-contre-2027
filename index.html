@@ -208,6 +208,42 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .how summary { cursor: pointer; font-weight: 600; width: fit-content; }
 .howb { display: grid; gap: 10px; margin: 12px 0 0; color: var(--muted); }
 .howb p { margin: 0; }
+.rtw { max-width: 780px; margin: 18px 0 0; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.rtab { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.rtab caption { text-align: left; padding: 10px 10px 4px; font-size: .8rem; color: var(--muted); }
+.rtab th, .rtab td { padding: 8px 4px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.rtab th:first-child, .rtab td:first-child { padding-left: 10px; }
+.rtab th:last-child, .rtab td:last-child { padding-right: 10px; }
+.rtab tbody tr:last-child > * { border-bottom: 0; }
+.rtab thead th { font-size: .75rem; color: var(--muted); font-weight: 600; }
+.rtab abbr { text-decoration: none; }
+.rtab thead th:nth-child(2), .rtab th[scope="row"] { text-align: left; }
+.rtab .rk { text-align: center; color: var(--muted); width: 1.6em; }
+.rj { display: flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; line-height: 1.2; }
+.rj span { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.rj:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rtab .na { color: var(--accent); font-weight: 700; }
+.rtab .nd { font-weight: 700; }
+.rtab .nk { color: var(--muted); white-space: nowrap; }
+.rtab .np { white-space: nowrap; min-width: 3.4em; }
+.mini { display: block; height: 4px; border-radius: 2px; background: var(--soft); margin-top: 3px; overflow: hidden; }
+.mini i { display: block; height: 100%; background: var(--pc, var(--accent)); }
+.rleg { max-width: 780px; margin: 10px 0 0; font-size: .82rem; color: var(--muted); }
+.mvw { margin-top: 18px; }
+.mv { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.mv li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; min-width: 0; overflow-wrap: anywhere; }
+.mv p { margin: 0; }
+.mvt { font-weight: 600; }
+.mva { font-size: .85rem; color: var(--muted); margin-top: 2px !important; }
+.who { font-size: .875rem; margin-top: 6px !important; }
+.who.wu { color: var(--muted); }
+.rdh { margin: 26px 0 0; }
+.cdet { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
+.cdet h4 { margin: 12px 0 0; }
+.cdet .why { margin-top: 6px; padding-top: 0; border-top: 0; }
+.g-d { color: var(--ink); }
+.g-a { color: var(--accent); }
+.unk { margin: 12px 0 0; font-size: .85rem; color: var(--muted); }
 .reset { margin: 18px 0 0; }
 .ex { border-top: 1px solid var(--line); padding-top: 10px; min-width: 0; }
 .ex summary { cursor: pointer; font-weight: 600; width: fit-content; color: var(--accent); }
@@ -3126,22 +3162,52 @@ function scoreAll() {
 }
 
 const KL = { a: "✓ Accord", d: "✕ Désaccord", u: "– Pas de position comparable documentée" };
+const ansTxt = (v) => v === 1 ? "pour" : v === -1 ? "contre" : "—";
 function rowLi(x) {
   const s = x.s;
-  return `<li class="k-${x.k}"><span class="tag">${KL[x.k]}</span><span>${esc(x.p.text)}${s && s[2] ? ` <em>(${esc(s[2])})</em>` : ""}${s ? " " + srcChips(s[1]) : ""}</span><small>Ta réponse : ${state.ans[x.p.id] === 1 ? "pour" : "contre"}</small></li>`;
+  return `<li class="k-${x.k}"><span>${esc(x.p.text)}${s && s[2] ? ` <em>(${esc(s[2])})</em>` : ""}${s ? " " + srcChips(s[1]) : ""}</span><small>Ta réponse : ${ansTxt(state.ans[x.p.id])}${s ? ` · position du candidat : ${ansTxt(s[0])}` : ""}</small></li>`;
 }
 
+/* Rang à égalité : même écart accords moins désaccords, même rang. */
+const rankOf = (rs, r) => rs.findIndex((x) => x.net === r.net) + 1;
+
+/* Tableau récapitulatif : une ligne par candidat, lisible sans défiler. */
+function resTable(rs, n) {
+  return `<div class="rtw"><table class="rtab">
+    <caption>Synthèse sur tes ${pl(n, "réponse")} pour ou contre</caption>
+    <thead><tr><th scope="col"><abbr title="Rang">#</abbr></th><th scope="col">Candidat</th><th scope="col"><abbr title="Accords">✓</abbr></th><th scope="col"><abbr title="Désaccords">✕</abbr></th><th scope="col"><abbr title="Positions connues sur tes réponses">Connues</abbr></th><th scope="col"><abbr title="Part d'accords parmi les positions connues">Accord</abbr></th></tr></thead>
+    <tbody>${rs.map((r) => {
+      const k = r.A + r.D, pc = k ? Math.round(r.A / k * 100) : null;
+      return `<tr style="--pc:${col(r.c)}"><td class="rk">${rankOf(rs, r)}</td><th scope="row"><button class="rj" type="button" data-rj="${r.c.id}">${av(r.c, 26)}<span>${esc(r.c.name)}</span></button></th><td class="na">${r.A}</td><td class="nd">${r.D}</td><td class="nk">${k}/${n}</td><td class="np">${pc === null ? "–" : pc + " %"}${pc === null ? "" : `<span class="mini" aria-hidden="true"><i style="width:${pc}%"></i></span>`}</td></tr>`;
+    }).join("")}</tbody>
+  </table></div>`;
+}
+
+/* Détail d'un candidat : désaccords d'abord, puis accords, puis mesures sans position. */
 function baroRow(r, n) {
   const a = (r.A / n * 100).toFixed(1);
   const d = (r.D / n * 100).toFixed(1);
-  return `<li class="bar-row" style="--pc:${col(r.c)}"><details>
+  const grp = (k, t) => { const xs = r.rows.filter((x) => x.k === k); return xs.length ? `<h4 class="tag g-${k}">${t} (${xs.length})</h4><ul class="why">${xs.map(rowLi).join("")}</ul>` : ""; };
+  const us = r.rows.filter((x) => x.k === "u");
+  return `<li class="bar-row" id="r-${r.c.id}" style="--pc:${col(r.c)}"><details>
     <summary>
       <span class="bn2">${av(r.c, 38)}<span class="bn"><b>${esc(r.c.name)}</b>${pill(r.c)}</span></span>
       <span class="meter" role="img" aria-label="${pl(r.A, "accord")}, ${pl(r.D, "désaccord")}, ${r.U} sans position comparable, sur ${pl(n, "réponse")}"><span class="ma" style="width:${a}%"></span><span class="md" style="width:${d}%"></span></span>
-      <span class="bt"><b>${pl(r.A, "accord")}</b> · ${pl(r.D, "désaccord")} · ${r.U} sans position comparable</span>
+      <span class="bt"><b>${pl(r.D, "désaccord")}</b> · ${pl(r.A, "accord")} · positions connues ${r.A + r.D}/${n}</span>
     </summary>
-    <ul class="why">${r.rows.map(rowLi).join("")}</ul>
+    <div class="cdet">${grp("d", "✕ Désaccords")}${grp("a", "✓ Accords")}${us.length ? `<p class="unk"><b>Pas de position comparable documentée (${us.length}) :</b> ${us.map((x) => esc(x.p.text)).join(" ; ")}.</p>` : ""}</div>
   </details></li>`;
+}
+
+/* Vue par mesure : pour chaque réponse, qui est d'accord et qui ne l'est pas. Mesures les plus clivantes d'abord. */
+function mesView() {
+  const ms = answered().map((p) => {
+    const v = state.ans[p.id];
+    const ag = C.filter((c) => p.st[c.id] && p.st[c.id][0] === v), di = C.filter((c) => p.st[c.id] && p.st[c.id][0] !== v);
+    return { p, v, ag, di, u: C.length - ag.length - di.length };
+  }).sort((x, y) => y.di.length - x.di.length || P.indexOf(x.p) - P.indexOf(y.p));
+  const names = (cs) => cs.length ? cs.map((c) => esc(c.name)).join(", ") : "aucun";
+  return `<ul class="mv">${ms.map((m) => `<li><p class="mvt">${esc(m.p.text)}</p><p class="mva">Ta réponse : <b>${ansTxt(m.v)}</b> · ${TS[m.p.theme] ? esc(TS[m.p.theme]) : ""}</p><p class="who wd"><b>✕ En désaccord (${m.di.length}) :</b> ${names(m.di)}</p><p class="who wa"><b>✓ D'accord (${m.ag.length}) :</b> ${names(m.ag)}</p>${m.u ? `<p class="who wu">Sans position documentée : ${m.u}</p>` : ""}</li>`).join("")}</ul>`;
 }
 
 function resView() {
@@ -3158,11 +3224,16 @@ function resView() {
       <p>Candidats classés d'après tes ${pl(n, "réponse")} : accords moins désaccords, sur les positions documentées. Ce n'est pas une recommandation de vote.${neutral().length ? ` Réponses « sans avis », non comptées : ${neutral().length}.` : ""}</p>
       ${n < 8 ? `<p class="warn">Avec ${pl(n, "réponse")} seulement, le résultat est très fragile. Plus tu réponds, plus il est parlant.</p>` : ""}
     </div>
+    ${resTable(rs, n)}
+    <p class="rleg"><b>✓</b> accords · <b>✕</b> désaccords · <b>Connues</b> : nombre de tes réponses sur lesquelles la position du candidat est documentée · <b>Accord</b> : part d'accords parmi ces positions connues. Un pourcentage calculé sur peu de positions connues est peu significatif. Touche un nom pour voir le détail.</p>
+    <details class="how mvw"><summary>Mesure par mesure : qui est d'accord avec moi, qui ne l'est pas</summary>${mesView()}</details>
+    <h3 class="hh rdh">Détail par candidat</h3>
     <ol class="baro">${rs.map((r) => baroRow(r, n)).join("")}</ol>
     <details class="how">
       <summary>Comment lire ce résultat</summary>
       <div class="howb">
         <p><b>Accord</b> : le candidat porte la mesure que tu soutiens, ou rejette celle que tu refuses. <b>Désaccord</b> : il défend l'inverse. <b>Pas de position comparable documentée</b> : aucune position équivalente n'a été trouvée, ce qui ne veut pas dire qu'il s'y oppose.</p>
+        <p>Le classement suit l'écart entre accords et désaccords ; deux candidats au même écart ont le même rang. La colonne « Accord » donne une autre lecture : la part d'accords sur les seules mesures où la position du candidat est connue. Un candidat peu documenté peut afficher 100 % sur une ou deux positions seulement : la colonne « Connues » permet de le voir.</p>
         <p>Le classement ne tient compte ni de la faisabilité des mesures, ni de leur chiffrage, ni du poids que chaque sujet a pour toi. Il dépend aussi des ${P.length} mesures retenues : d'autres questions donneraient un autre résultat.</p>
         <p>Positions documentées par candidat, sur ${P.length} mesures : ${cover}. Un candidat moins documenté a mécaniquement moins d'accords possibles.</p>
         <p>Fiabilité : faits des fiches appuyés par au moins une source de presse, par candidat : ${fiab}. Certaines positions datent du programme de 2022 ; c'est indiqué dans le détail.</p>
@@ -3171,6 +3242,17 @@ function resView() {
     </details>
     <p class="reset"><button class="btn" id="reset" type="button">Effacer mes réponses</button></p>`;
 }
+
+/* Tableau → détail du candidat, ouvert. */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-rj]");
+  if (!b) return;
+  const li = document.getElementById("r-" + b.dataset.rj);
+  if (!li) return;
+  const d = li.querySelector("details"); d.open = true;
+  tocGo(li);
+  d.querySelector("summary").focus({ preventScroll: true });
+});
 
 function legendHtml() {
   return `<span><a class="src p" href="#" onclick="return false" tabindex="-1">Presse</a> source de presse ou officielle</span>` +
