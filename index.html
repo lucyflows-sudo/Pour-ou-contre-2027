@@ -186,6 +186,7 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .cr-b { display: flex; flex-wrap: wrap; gap: 8px; }
 .cr-ok { margin: 0; font-size: .9em; color: var(--muted, inherit); }
 .opt:focus-visible, .go-res:focus-visible, .bar-row summary:focus-visible, .how summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stick[hidden] { display: none; }
 .stick {
   position: sticky; bottom: 0; margin-top: 24px; z-index: 2;
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -334,6 +335,8 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .vchoice button small { color: var(--muted); font-size: .85rem; line-height: 1.35; }
 .vchoice button.j { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
 .vchoice .badge { justify-self: start; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); }
+.vline { margin: 6px 0 12px; color: var(--muted); font-size: .95rem; }
+.vline button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
 .jnote { font-size: .95rem; }
 .vote-hero .dates { width: 100%; }
@@ -536,6 +539,13 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .toc-tab#toc-tab { top: 38%; }
 .fb-wrap { position: fixed; right: 0; top: calc(38% + 86px); z-index: 6; display: grid; justify-items: end; gap: 4px; }
 .fb-wrap[hidden], .fb[hidden] { display: none; }
+/* Téléphone : les étiquettes latérales recouvraient le texte. La barre et la loupe suffisent ; la note passe en bas du résultat. */
+.avis-line { display: none; }
+@media (max-width: 640px) {
+  .toc-tab#toc-tab, .fb-wrap { display: none !important; }
+  .avis-line { display: block; margin: 22px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+  .avis-line p { margin: 0 0 10px; font-weight: 600; }
+}
 .fb-wrap .fb-tab { position: static; transform: none; background: var(--surface); color: var(--accent); border-color: var(--line); }
 .fb-x { width: 26px; height: 26px; margin-right: 4px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: 1rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow); padding: 0; }
 .fb-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -552,6 +562,7 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .srch-fake svg, .srch-in svg, #srchbtn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; flex: none; }
 .srch-fake:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .srch-fake + .hero { margin-top: 14px; }
+.shsite.solo { margin: 0 0 26px; }
 @media (max-width: 640px) {
   .hero { padding: 18px 16px; gap: 10px; border-radius: 20px; }
   .hero h2 { font-size: 1.5rem; line-height: 1.15; }
@@ -695,6 +706,7 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
     <details class="fold" id="d-limites"><summary><h2>À savoir avant de s'appuyer sur ce site</h2></summary>
     <div class="foldb">
     <ul>
+      <li class="legend" id="legend-li"></li>
       <li>Les programmes sont en construction. Ce sont des engagements de campagne, pas des mesures en vigueur, et beaucoup demanderaient un vote du Parlement ou un référendum.</li>
       <li>Plusieurs informations ne viennent que de comparateurs en ligne (étiquettes en pointillés). Ils peuvent se tromper ou dater, et se contredisent parfois. Vérifiez sur le site du candidat avant de vous fier à une mesure précise. Les sites d'analyse au contenu vague ou contradictoire n'ont pas été retenus.</li>
       <li>Candidats couverts : ceux pour lesquels des positions publiques sourcées ont été trouvées. Dans les fiches, l'ordre est alphabétique. Seul le baromètre classe les candidats, d'après tes propres réponses.</li>
@@ -3325,12 +3337,11 @@ function choixView() {
   const n = responded();
   return `
     <div class="head">
-      <h2>Mes priorités</h2>
-      <div class="seg" role="group" aria-label="Version du baromètre"><button class="chip" data-jeune="0" data-key="j-0" aria-pressed="${!state.jeune}">Version tous publics</button><button class="chip" data-jeune="1" data-key="j-1" aria-pressed="${!!state.jeune}">Version 18-25 ans</button></div>
+      <h2>${P.length} mesures, pour ou contre</h2>
+      <p class="vline">${state.jeune ? 'Version 18-25 ans · <button type="button" data-jeune="0" data-key="j-0">passer à la version tous publics</button>' : 'Version tous publics · <button type="button" data-jeune="1" data-key="j-1">passer à la version 18-25 ans</button>'}</p>
       ${restartBox("haut")}
       ${state.jeune ? `<p class="jnote">Version 18-25 ans : les mêmes ${P.length} mesures, formulées de façon plus explicite, chacune avec un exemple concret et sourcé. Les réponses, les positions des candidats et le calcul du résultat sont identiques à ceux de la version tous publics ; le passage d'une version à l'autre conserve les réponses. Pour un premier vote, les démarches sont rassemblées dans <a href="#vote">Premier vote</a>.</p>` : ""}
-      <p>${P.length} mesures tirées des programmes. Pour chacune, indique si tu es pour ou contre, ou choisis « Sans avis » ; touche à nouveau pour retirer ta réponse. Les mesures passées ou « sans avis » ne comptent pas dans le résultat. Sous chaque mesure, « Comprendre cette mesure » explique en clair ce qu'elle veut dire et ce qu'elle changerait concrètement ; les chiffres officiels et les sources sont en dessous, pour vérifier.</p>
-      <p>Les candidats ne sont volontairement pas nommés à cette étape, pour que tu juges la mesure et non la personne. Ils apparaissent dans le résultat, avec leurs sources.</p>
+      <p>Pour chaque mesure : Pour, Contre ou Sans avis. Les candidats ne sont nommés qu'au résultat, pour juger la mesure et non la personne.</p>
     </div>
     ${jumpRow("Aller à un thème", THEMES.filter((th) => P.some((p) => p.theme === th.id)).map((th) => ["qs-" + th.id, TS[th.id], th.name]))}
     ${THEMES.map((th) => {
@@ -3339,7 +3350,7 @@ function choixView() {
       return ps.length ? `<section class="qsec" id="qs-${th.id}" tabindex="-1" aria-labelledby="q-${th.id}"><h3 id="q-${th.id}" class="hh">${ico(th.id)}${esc(th.name)}</h3>${ps.map(propCard).join("")}${xs.length ? `<h4 class="tag mh">Pour aller plus loin, hors baromètre</h4>${xs.map(outCard).join("")}` : ""}</section>` : "";
     }).join("")}
     ${restartBox("bas")}
-    <div class="stick"><div class="prog" aria-hidden="true"><i id="progi" style="width:${(n / P.length * 100).toFixed(1)}%"></i></div><span id="count">${countText(n)}</span><button class="go-res" data-sub="res">Voir mon résultat</button></div>`;
+    <div class="stick" id="stick"${n ? "" : " hidden"}><div class="prog" aria-hidden="true"><i id="progi" style="width:${(n / P.length * 100).toFixed(1)}%"></i></div><span id="count">${countText(n)}</span><button class="go-res" data-sub="res">Voir mon résultat</button></div>`;
 }
 
 /* Calcul (choix de Lara, 12 décembre 2026) : taux d'accord sur les seules positions comparées
@@ -3443,8 +3454,8 @@ function resView() {
   const fiab = C.map((c) => { const s = solid(c); return `${esc(c.name)} ${s.n}/${s.m}`; }).join(" · ");
   return `
     <div class="head">
-      <h2>Mon baromètre</h2>
-      <p>D'après tes ${pl(n, "réponse")} pour ou contre : pour chaque candidat, la part de ses positions avec lesquelles tu es d'accord, parmi celles qui peuvent être comparées aux tiennes. Ce n'est pas une recommandation de vote.${neutral().length ? ` Réponses « sans avis » : ${neutral().length}, sans effet sur le calcul.` : ""}</p>
+      <h2>Mon résultat</h2>
+      <p>Part des positions de chaque candidat avec lesquelles tu es d'accord. Ce n'est pas une recommandation de vote.</p>
       <div class="rtop">${restartBox("res")}${ok.length ? `<button type="button" class="shr-jump" data-jump="shr" data-key="shr-jump">${SHARE_IC}<span>Partager mon résultat</span></button>` : ""}</div>
       ${n < 8 ? `<p class="warn">Avec ${pl(n, "réponse")} seulement, le résultat est très fragile. Plus tu réponds, plus il est parlant.</p>` : ""}
     </div>
@@ -3467,6 +3478,7 @@ function resView() {
         <p>${C.length} candidats seulement sont couverts ; les autres candidats déclarés ne sont pas dans ce baromètre.</p>
       </div>
     </details>
+    <div class="avis-line"><p>Ce site est-il utile ? Une note de 1 à 5, sans nom ni compte.</p><div class="stars" role="group" aria-label="Note de 1 à 5"><a href="https://tally.so/r/jeBMNa?note=1" target="_blank" rel="noopener" aria-label="1 sur 5">1</a><a href="https://tally.so/r/jeBMNa?note=2" target="_blank" rel="noopener" aria-label="2 sur 5">2</a><a href="https://tally.so/r/jeBMNa?note=3" target="_blank" rel="noopener" aria-label="3 sur 5">3</a><a href="https://tally.so/r/jeBMNa?note=4" target="_blank" rel="noopener" aria-label="4 sur 5">4</a><a href="https://tally.so/r/jeBMNa?note=5" target="_blank" rel="noopener" aria-label="5 sur 5">5</a></div></div>
     ${restartBox("bas")}`;
 }
 
@@ -3676,8 +3688,8 @@ function instBlock() {
   return `
     <section class="hub inst" aria-labelledby="h-inst">
       <h3 id="h-inst">Après l'élection : le président ne décide pas seul</h3>
-      <p>${esc(INST.clair)}</p>
       <details class="how"><summary>Comprendre le rôle du Gouvernement et le vote des lois</summary>
+        <p>${esc(INST.clair)}</p>
         ${INST.parts.map(([t, items]) => `<h4>${esc(t)}</h4><ul>${items.map(([x, src]) => `<li>${esc(x)} ${srcChips(src)}</li>`).join("")}</ul>`).join("")}
         <div class="exs gap"><h4>À savoir</h4><ul>${INST.gaps.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
       </details>
@@ -3698,7 +3710,6 @@ function homeView() {
   const n = responded();
   const ex = P.concat(PX).filter((p) => EX[p.id]);
   return `
-    <button class="srch-fake" type="button" data-srch="1" data-key="e-srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Rechercher un candidat, une mesure, un mot…</span></button>
     <section class="hero">
       <h2>Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.</h2>
       <div class="uses" role="group" aria-label="Ce que permet ce site">
@@ -3707,16 +3718,10 @@ function homeView() {
         <button type="button" data-go="vote" data-key="e-vote0"><span class="n" aria-hidden="true">3</span><b>Préparer son vote</b><small>Inscription avant le 12 mars 2027, procuration, déroulement des deux tours.</small></button>
       </div>
       <p class="hint">Positions de ${C.length} candidats, toutes sourcées. Les candidats ne sont pas nommés pendant les choix. Aucune recommandation de vote.</p>
-      <div class="shsite"><button type="button" class="shr-jump" data-shsite="1" data-key="e-shsite">${SHARE_IC}<span>Partager le site</span></button><span>Et toi, tu veux comprendre ? Fais passer à ton entourage.</span></div>
     </section>
     <section class="hub" aria-labelledby="h-th">
       <h3 id="h-th">Explorer par thème</h3>
       <div class="tiles thband">${THEMES.map((t) => { const k = P.filter((p) => p.theme === t.id).length; return `<button class="tile" data-go="t-${t.id}" data-key="e-t-${t.id}" aria-label="${esc(t.name)}, ${k} mesure${k > 1 ? "s" : ""} au baromètre">${ico(t.id)}<span class="tx"><b><span class="long">${esc(t.name)}</span><span class="short">${esc(TS[t.id])}</span></b><small>${k} mesure${k > 1 ? "s" : ""} au baromètre</small></span></button>`; }).join("")}</div>
-    </section>
-    <section class="hub jeunes" aria-labelledby="h-jeu">
-      <h3 id="h-jeu">18-25 ans, premier vote</h3>
-      <p>Les démarches pour voter en 2027 (inscription, procuration, déroulement des deux tours), et une version du baromètre aux questions plus explicites, illustrées d'exemples tirés de la situation des étudiants, apprentis et jeunes actifs. Chaque fiche comporte en outre un encadré « Pour les 18-25 ans ».</p>
-      <div class="tiles two"><button class="tile" data-go="vote" data-key="e-vote"><span class="tx"><b>Premier vote</b><small>S'inscrire avant le 12 mars 2027, voter, procuration</small></span></button><button class="tile" data-jeune="1" data-key="e-jeune"><span class="tx"><b>Baromètre 18-25 ans</b><small>Les mêmes ${P.length} mesures, avec un exemple concret</small></span></button></div>
     </section>
     ${datesBlock()}
     <section class="hub" aria-labelledby="h-ca">
@@ -3724,18 +3729,15 @@ function homeView() {
       <p class="mxlink"><button class="btn" type="button" data-go="matrice" data-key="e-mx">Voir tous les candidats, thème par thème</button></p>
       <div class="tiles cands">${C.map((c) => `<button class="tile" data-go="c-${c.id}" data-key="e-c-${c.id}" aria-label="${esc(c.name)}, ${esc(pshort(c))}">${av(c, 40)}<span class="tx"><b>${esc(c.name)}</b><small>${esc(pshort(c))}</small></span></button>`).join("")}</div>
     </section>
+    <div class="shsite solo"><button type="button" class="shr-jump" data-shsite="1" data-key="e-shsite">${SHARE_IC}<span>Partager le site</span></button><span>Et toi, tu veux comprendre ? Fais passer à ton entourage.</span></div>
     <section class="hub" aria-labelledby="h-mes">
       <h3 id="h-mes">Comprendre une mesure</h3>
-      <p>Pour chacune des ${ex.length} mesures : ce qu'elle veut dire en clair, ce qu'elle changerait concrètement, puis les chiffres officiels. Un choix ouvre la mesure dans le baromètre.</p>
+      <p>Les ${P.length} mesures du baromètre et ${ex.length - P.length} autres, chacune expliquée en clair avec ses sources.</p>
       <details class="how"><summary>Voir les ${ex.length} mesures, par thème</summary>
         ${THEMES.map((th) => { const ps = ex.filter((p) => p.theme === th.id); return ps.length ? `<h4 class="tag mh">${esc(th.name)}</h4><ul class="mlist">${ps.map((p) => `<li><button class="rowb" data-measure="${p.id}" data-key="m-${p.id}"><span>${esc(p.text)}${OUT.has(p.id) ? " (hors baromètre)" : ""}</span></button></li>`).join("")}</ul>` : ""; }).join("")}
       </details>
     </section>
-    ${instBlock()}
-    <section class="hub" aria-labelledby="h-rep">
-      <h3 id="h-rep">Légende des sources</h3>
-      <p class="legend">${legendHtml()}</p>
-    </section>`;
+    ${instBlock()}`;
 }
 
 function renderBar() {
@@ -3779,7 +3781,7 @@ let tocItems = [];
 function buildToc() {
   const app = document.getElementById("app");
   const row = app.querySelector(".jump");
-  const NAMES = { "h-th": "Découvrir les thèmes", "h-ca": "Découvrir les candidats", "h-mes": "Comprendre une mesure", "h-inst": "Le rôle du président après l'élection", "h-dates": "Les dates clés", "h-rep": "Légende des sources" };
+  const NAMES = { "h-th": "Découvrir les thèmes", "h-ca": "Découvrir les candidats", "h-mes": "Comprendre une mesure", "h-inst": "Le rôle du président après l'élection", "h-dates": "Les dates clés" };
   let items = row ? [...row.querySelectorAll("[data-jump]")].map((b) => [b.dataset.jump, b.getAttribute("aria-label") || b.textContent.trim()])
     : [...app.querySelectorAll("h2[id], h3[id]")].map((h) => [h.id, NAMES[h.id] || (h.childNodes[0] && h.childNodes[0].textContent || h.textContent).trim()]);
   items = items.filter(([id, t]) => t && document.getElementById(id));
@@ -3868,6 +3870,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") fbClose(true); });
 fbInit();
+document.getElementById("legend-li").innerHTML = "Légende des sources : " + legendHtml();
 
 /* Recherche locale : candidats, thèmes, mesures, positions et pages. Tolère accents, majuscules et petites fautes. */
 const norm = (t) => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe").replace(/[^a-z0-9]+/g, " ").trim();
@@ -4072,6 +4075,8 @@ document.addEventListener("click", (e) => {
     if (cnt) cnt.textContent = countText(responded());
     const pg = document.getElementById("progi");
     if (pg) pg.style.width = (responded() / P.length * 100).toFixed(1) + "%";
+    const st = document.getElementById("stick");
+    if (st) st.hidden = !responded();
     const rc = document.querySelector('#strip [data-sub="res"]');
     if (rc) rc.textContent = resLabel();
     return;
