@@ -22,7 +22,7 @@ async function loadData() {
   await p.route(/^https?:/, (r) => r.abort());
   await p.goto("file://" + path.join(ROOT, "index.html"));
   const d = await p.evaluate(() => ({
-    THEMES, S, C, P, PX, EX, EXH, EXJ, VOTE, PC,
+    THEMES, S, C, P, PX, EX, EXH, EXJ, VOTE, PC, CQ: typeof CQ === "undefined" ? {} : CQ,
     ogImage: (document.querySelector('meta[property="og:image"]') || {}).content || "",
   }));
   await b.close();
@@ -30,7 +30,8 @@ async function loadData() {
 }
 
 function render(d) {
-  const { THEMES, S, C, P, PX, EX, EXH, EXJ, VOTE, PC } = d;
+  const { THEMES, S, C, P, PX, EX, EXH, EXJ, VOTE, PC, CQ } = d;
+  const AR = { up: "↑", down: "↓", eq: "=", nc: "?", info: "i" };
   const ALL = [...P.map((x) => ({ ...x, out: false })), ...PX.map((x) => ({ ...x, out: true }))];
   const TH = Object.fromEntries(THEMES.map((t) => [t.id, t]));
   const CB = Object.fromEntries(C.map((c) => [c.id, c]));
@@ -124,7 +125,7 @@ ${ms.length ? `<ul class="pos">${ms.map((m) => `<li><span class="tag ${m.st[c.id
 <p class="eyebrow"><a href="/themes/${t.id}/">${esc(t.name)}</a>${m.out ? " · hors baromètre" : ""}</p>
 <h1>${esc(m.text)}</h1>
 ${h.clair ? `<section class="clair"><h2>En clair</h2><p>${esc(h.clair)}</p></section>` : ""}
-${h.moi && h.moi.length ? `<section><h2>Pour moi, concrètement</h2><ul>${h.moi.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
+${CQ[m.id] ? `<section class="cq"><h2>Ce que cela changerait pour les ménages</h2><p><strong>Être pour :</strong> ${esc(CQ[m.id].pour[0])} ${chips(CQ[m.id].pour[1])}</p><p><strong>Être contre :</strong> ${esc(CQ[m.id].contre[0])} ${chips(CQ[m.id].contre[1])}</p><ul>${CQ[m.id].rows.map(([cat, d, x, s, who, ws]) => `<li>${AR[d] || ""} <strong>${esc(cat)}</strong> : ${esc(x)} ${s ? chips(s) : ""}${who ? `<br><em>Concerne : ${esc(who)}</em>${ws ? " " + chips(ws) : ""}` : ""}</li>`).join("")}</ul></section>` : h.moi && h.moi.length ? `<section><h2>Pour moi, concrètement</h2><ul>${h.moi.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
 ${EXJ[m.id] && EXJ[m.id].length ? `<section class="jeu"><h2>Pour les 18-25 ans</h2><ul>${EXJ[m.id].map(li).join("")}</ul></section>` : ""}
 <section><h2>Qui est pour, qui est contre ?</h2>
 ${pour.length ? `<h3>Pour</h3>${posList(pour)}` : ""}${contre.length ? `<h3>Contre</h3>${posList(contre)}` : ""}
