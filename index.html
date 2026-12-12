@@ -3529,10 +3529,9 @@ const SOUT = {
   neutre: [
     ["Aucune contrepartie.", "Une contribution n'ouvre aucun accès réservé : l'intégralité du site reste gratuite et identique pour tous.", ""],
     ["Aucune influence sur le contenu.", "Les positions recensées, les explications, le calcul du baromètre et l'ordre alphabétique des candidats ne dépendent en rien des contributions reçues.", ""],
-    ["Aucun lien avec la campagne.", "Les contributions ne financent ni candidat, ni parti, ni campagne. Celles qui proviendraient d'un candidat, d'un parti ou d'une équipe de campagne sont refusées.", ""],
+    ["Aucun lien avec la campagne.", "Les contributions ne financent ni candidat, ni parti, ni campagne.", ""],
     ["Pas de réduction d'impôt.", "La réduction d'impôt pour dons est réservée aux dons faits à des associations ou organismes d'intérêt général. Ce site étant édité par un particulier, une contribution n'y ouvre pas droit.", "spdon"]
-  ],
-  bilan: "Le montant total reçu et son emploi seront indiqués sur cette page après le second tour."
+  ]
 };
 function soutView() {
   const don = !!DON_URL;
@@ -3548,7 +3547,7 @@ function soutView() {
       ${card(2, "Aider à le corriger", "Une erreur, une source plus récente, une explication obscure : chaque signalement est examiné, en priorité lorsqu'il s'appuie sur une source. Aucun nom ni compte n'est demandé.", `<a class="sout-b" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Signaler une erreur ou proposer une source</a>`)}
       ${don ? card(3, "Contribuer financièrement", "Une contribution libre, ponctuelle et entièrement facultative, du montant de votre choix, qui sert uniquement à couvrir les frais du site. Le paiement est traité par une plateforme spécialisée : aucune coordonnée bancaire ne transite par ce site.", `<a class="cta sout-cta" href="${esc(DON_URL)}" target="_blank" rel="noopener">Faire une contribution</a>`) : ""}
     </section>
-    ${don ? `<section class="hub inst" aria-labelledby="s-use"><h3 id="s-use">À quoi servent les contributions</h3><ul>${SOUT.usage.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p class="hint">${esc(SOUT.bilan)}</p></section>
+    ${don ? `<section class="hub inst" aria-labelledby="s-use"><h3 id="s-use">À quoi servent les contributions</h3><ul>${SOUT.usage.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>
     <section class="hub inst" aria-labelledby="s-neu"><h3 id="s-neu">Ce qu'une contribution ne change pas</h3><ul>${SOUT.neutre.map(([b, t, s]) => `<li><b>${esc(b)}</b> ${esc(t)} ${s ? srcChips(s) : ""}</li>`).join("")}</ul></section>` : ""}
     <section class="hub" aria-labelledby="s-merci"><h3 id="s-merci">Merci</h3><p>À toutes celles et ceux qui partagent ce site, signalent une erreur${don ? " ou contribuent à son fonctionnement" : ""} : c'est grâce à eux qu'il peut rester exact, indépendant et ouvert à tous.</p></section>`;
 }
