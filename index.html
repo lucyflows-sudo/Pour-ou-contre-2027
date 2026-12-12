@@ -657,6 +657,30 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .shr-jump { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--surface); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
 .shr-jump svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .shr-jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Thème : qui se positionne sur chaque mesure (demande de Lara, 12 déc. 2026). Couleur du site seulement, aucune couleur de parti. */
+#cmp-h { margin: 22px 0 0; }
+.cmpi { color: var(--muted); margin: 4px 0 14px; }
+.cmp { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 14px 16px; margin: 0 0 12px; }
+.cmpq { font-weight: 600; margin: 0 0 10px; line-height: 1.4; }
+.cmpbar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--soft); margin: 0 0 10px; gap: 2px; }
+.cmpbar i { display: block; }
+.cmpbar .y { background: var(--accent); }
+.cmpbar .n { background: var(--muted); }
+.cmpg { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: start; margin: 0 0 8px; }
+.cmpl { font-size: .82rem; font-weight: 700; padding-top: 4px; }
+.cmpl.y { color: var(--accent); }
+.cmpl.n { color: var(--muted); }
+.cmpp { display: flex; flex-wrap: wrap; gap: 6px; }
+.cmpp button { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: .88rem; cursor: pointer; }
+.cmpp button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmpu { font-size: .85rem; color: var(--muted); margin: 6px 0 0; }
+.cmpn { font-size: .85rem; color: var(--muted); margin: 4px 0 18px; }
+details.tdet { margin: 18px 0 0; }
+details.tdet > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; padding: 10px 0; }
+.mxback { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 6; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font: inherit; font-weight: 600; font-size: .95rem; box-shadow: var(--shadow); cursor: pointer; }
+.mxback:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mx thead button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 </style>
 
 <div class="wrap">
@@ -1522,6 +1546,27 @@ function pnRow(list, cur, prefix, label, full) {
   return `<nav class="pn" aria-label="${esc(full)}">${pv ? b(pv, "prev") : "<span></span>"}${nx ? b(nx, "next") : ""}</nav>`;
 }
 
+function cmpBlock(th) {
+  const ps = P.filter((p) => p.theme === th.id);
+  if (!ps.length) return "";
+  const chip = (c) => `<button type="button" data-cmp="${c.id}|${th.id}" aria-label="${esc(c.name)} : voir sa fiche">${av(c, 24)}${esc(sn(c))}</button>`;
+  return `<section aria-labelledby="cmp-h">
+      <h3 id="cmp-h">Qui se positionne, mesure par mesure</h3>
+      <p class="cmpi">Les ${ps.length} mesures de ce thème au baromètre. Toucher un nom ouvre sa fiche.</p>
+      ${ps.map((p) => {
+        const y = C.filter((c) => p.st[c.id] && p.st[c.id][0] > 0), n = C.filter((c) => p.st[c.id] && p.st[c.id][0] < 0), u = C.filter((c) => !p.st[c.id] || !p.st[c.id][0]);
+        return `<article class="cmp">
+        <p class="cmpq">${esc(p.text)}</p>
+        <div class="cmpbar" aria-hidden="true">${y.length ? `<i class="y" style="flex:${y.length}"></i>` : ""}${n.length ? `<i class="n" style="flex:${n.length}"></i>` : ""}${u.length ? `<i style="flex:${u.length}"></i>` : ""}</div>
+        ${y.length ? `<div class="cmpg"><span class="cmpl y">Pour · ${y.length}</span><div class="cmpp">${y.map(chip).join("")}</div></div>` : ""}
+        ${n.length ? `<div class="cmpg"><span class="cmpl n">Contre · ${n.length}</span><div class="cmpp">${n.map(chip).join("")}</div></div>` : ""}
+        ${u.length ? `<p class="cmpu">Position non connue (${u.length}) : ${u.map((c) => esc(sn(c))).join(", ")}</p>` : ""}
+      </article>`; }).join("")}
+      <p class="cmpn">« Position non connue » ne veut pas dire désaccord : aucune position sourcée n'a été trouvée. Les sources de chaque position sont dans les fiches.</p>
+    </section>`;
+}
+const mxBack = () => state.fromMx ? `<button type="button" class="mxback" data-go="matrice" data-key="mx-back">← Vue d'ensemble</button><div aria-hidden="true" style="height:64px"></div>` : "";
+
 function themeView() {
   const th = THEMES.find((t) => t.id === state.theme);
   const shown = C.filter((c) => !state.hidden.has(c.id));
@@ -1531,6 +1576,8 @@ function themeView() {
       <p>${esc(th.ctx)}</p>
       <p class="ask"><b>À vérifier dans chaque programme</b>${esc(th.ask)}</p>
     </div>
+    ${cmpBlock(th)}
+    <details class="tdet" id="tdet" ${state.detOpen || !P.some((p) => p.theme === th.id) ? "open" : ""}><summary>Le détail des programmes, candidat par candidat</summary>
     ${shown.length > 1 ? jumpRow("Aller à un candidat", shown.map((c) => ["cd-" + c.id, sn(c), c.name])) : ""}
     <details class="filter" id="filter" ${state.filterOpen ? "open" : ""}>
       <summary>Candidats affichés (${shown.length} sur ${C.length})</summary>
@@ -1547,7 +1594,8 @@ function themeView() {
           <button class="btn more" data-go="c-${c.id}" data-key="more-${c.id}">Voir la fiche complète</button>
         </article>`).join("")}
     </div>
-    ${pnRow(THEMES, th.id, "t", (x) => TS[x.id], "Thème précédent ou suivant")}`;
+    </details>
+    ${pnRow(THEMES, th.id, "t", (x) => TS[x.id], "Thème précédent ou suivant")}${mxBack()}`;
 }
 
 function solid(c) {
@@ -1573,16 +1621,20 @@ function mxCell(l, v) {
 function matrixView() {
   return `<div class="head"><h2>Les candidats, thème par thème</h2>${MXV === "c" ? `<p class="mxtop">Chaque case indique le nombre de positions du candidat recensées sur ce thème. Plus la case est colorée, plus il s'est prononcé.</p>` : ""}</div>
     <div class="mxw"><table class="mx mx-${MXV}">
-      <thead><tr><th scope="col" aria-label="Candidat"></th>${THEMES.map((t) => `<th scope="col"><span class="vt">${esc(TS[t.id] || t.name)}</span></th>`).join("")}</tr></thead>
+      <thead><tr><th scope="col" aria-label="Candidat"></th>${THEMES.map((t) => `<th scope="col"><button type="button" data-go="t-${t.id}" aria-label="Comparer les candidats : ${esc(t.name)}"><span class="vt">${esc(TS[t.id] || t.name)}</span></button></th>`).join("")}</tr></thead>
       <tbody>${C.map((c) => `<tr><th scope="row"><button class="rj" type="button" data-go="c-${c.id}">${av(c, 24)}<span>${esc(sn(c))}</span></button></th>${THEMES.map((t) => { const l = mxLevel(c, t.id), v = nFacts(c, t.id) + nBaro(c, t.id); return `<td><button type="button" class="mxb" data-mx="${c.id}|${t.id}" aria-label="${esc(c.name)}, ${esc(t.name)} : ${v} position${v > 1 ? "s" : ""}">${mxCell(l, v)}</button></td>`; }).join("")}</tr>`).join("")}</tbody>
     </table></div>
     <p class="mxleg">${MXV === "c" ? `<span>${mxCell(3, "")} 5 et plus</span><span>${mxCell(2, "")} 3 ou 4</span><span>${mxCell(1, "")} 1 ou 2</span><span>${mxCell(0, "")} aucune</span>` : [3, 2, 1, 0].map((l) => `<span>${mxCell(l)} ${MXL[l].replace(" de positions", "").replace(" positions", "").replace("Aucune position", "Aucune")}</span>`).join("")}</p>
     <p class="mxn">Selon les positions sourcées recensées sur ce site, pas selon l'importance que chaque candidat accorde au thème. Toucher une case ouvre la fiche à ce thème.</p>`;
 }
+document.addEventListener("toggle", (e) => { if (e.target.id === "tdet") state.detOpen = e.target.open; }, true);
 document.addEventListener("click", (e) => {
+  const k = e.target.closest("[data-cmp]");
+  if (k) { const [c, t] = k.dataset.cmp.split("|"); pendingJump = "sec-" + t; go("c-" + c); return; }
   const b = e.target.closest("[data-mx]");
   if (!b) return;
   const [c, t] = b.dataset.mx.split("|");
+  state.fromMx = true;
   pendingJump = "sec-" + t;
   go("c-" + c);
 });
@@ -1607,7 +1659,7 @@ function candView() {
           <button class="btn more" data-go="t-${th.id}" data-key="th-${th.id}">Comparer avec les autres candidats</button>
         </section>`).join("")}
     </div>
-    ${pnRow(C, c.id, "c", sn, "Candidat précédent ou suivant")}`;
+    ${pnRow(C, c.id, "c", sn, "Candidat précédent ou suivant")}${mxBack()}`;
 }
 
 /* ---- Baromètre ----
@@ -4037,9 +4089,10 @@ function route() {
   else if (h === "vote") { state.view = "vote"; }
   else if (h.startsWith("t-") && THEMES.some((t) => "t-" + t.id === h)) { state.view = "theme"; state.theme = h.slice(2); }
   else if (h.startsWith("c-") && C.some((c) => "c-" + c.id === h)) { state.view = "cand"; state.cand = h.slice(2); }
-  else if (h === "matrice") { state.view = "cand"; state.cand = "__m"; }
+  else if (h === "matrice") { state.view = "cand"; state.cand = "__m"; state.fromMx = false; }
   else if (h.startsWith("m-") && allMeasures().some((p) => "m-" + p.id === h)) { state.view = "baro"; state.sub = "choix"; pendingMeasure = h.slice(2); }
   else { state.view = "home"; }
+  if (state.view !== "cand" && state.view !== "theme") state.fromMx = false;
   render();
   if (pendingMeasure) {
     const q = document.getElementById("m-" + pendingMeasure);
