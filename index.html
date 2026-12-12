@@ -680,6 +680,27 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .cmpu { font-size: .85rem; color: var(--muted); margin: 6px 0 0; }
 .cmpn { font-size: .85rem; color: var(--muted); margin: 4px 0 18px; }
 details.tdet { margin: 18px 0 0; }
+/* Carte d'une mesure ouverte par-dessus la page (demande de Lara, 12 déc. 2026). */
+html.noscroll { overflow: hidden; }
+.sheet-bg { position: fixed; inset: 0; z-index: 30; background: rgba(10, 14, 20, .5); display: flex; align-items: flex-end; justify-content: center; }
+.sheet-bg[hidden] { display: none; }
+.sheet { --no: #B3261E; width: 100%; max-width: 640px; max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); color: var(--ink); border-radius: 20px 20px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, .25); padding: 0 18px calc(18px + env(safe-area-inset-bottom, 0px)); animation: shUp .22s ease-out; }
+:root[data-theme="dark"] .sheet { --no: #F2A49C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sheet { --no: #F2A49C; } }
+@media (min-width: 700px) { .sheet-bg { align-items: center; } .sheet { border-radius: 20px; } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+@keyframes shUp { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+.sh-top { position: sticky; top: 0; z-index: 1; background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0 8px; }
+.sh-top .tag { margin: 0; }
+.sh-x { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.sh-x:focus-visible, .sh-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet h2 { font-size: 1.2rem; line-height: 1.35; margin: 2px 0 14px; }
+.sheet .cmp { box-shadow: none; margin: 0 0 14px; background: var(--bg); }
+.sheet .cmp h3 { font-size: .95rem; margin: 0 0 10px; }
+.sheet details.ex > summary { display: none; }
+.sheet details.ex { border: 0; padding: 0; margin: 0; }
+.sh-go { display: block; width: 100%; margin: 16px 0 0; padding: 12px 16px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font: inherit; font-weight: 600; cursor: pointer; }
+.sh-note { font-size: .82rem; color: var(--muted); margin: 8px 0 0; text-align: center; }
 .bpos { --no: #B3261E; margin: 4px 0 14px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
 :root[data-theme="dark"] .bpos { --no: #F2A49C; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bpos { --no: #F2A49C; } }
@@ -1623,6 +1644,65 @@ function cmpBlock(th) {
       <p class="cmpn">« Position non connue » ne veut pas dire désaccord : aucune position sourcée n'a été trouvée. Les sources de chaque position sont dans les fiches.</p>
     </section>`;
 }
+/* Carte d'une mesure : qui est pour, qui est contre, puis l'explication. Jamais dans le baromètre, qui reste aveugle. */
+let sheetOpener = null, sheetNav = null;
+function sheetHtml(id) {
+  const p = allMeasures().find((x) => x.id === id);
+  if (!p) return "";
+  const th = THEMES.find((t) => t.id === p.theme);
+  const y = C.filter((c) => p.st[c.id] && p.st[c.id][0] > 0), n = C.filter((c) => p.st[c.id] && p.st[c.id][0] < 0), u = C.filter((c) => !p.st[c.id] || !p.st[c.id][0]);
+  const chip = (c) => `<button type="button" data-shc="${c.id}|${p.theme}" aria-label="${esc(c.name)} : voir sa fiche">${av(c, 24)}${esc(sn(c))}</button>`;
+  return `<div class="sh-top"><p class="tag">${th ? esc(th.name) : ""}${OUT.has(p.id) ? " · hors baromètre" : ""}</p><button type="button" class="sh-x" id="sh-x" aria-label="Fermer">×</button></div>
+    <h2 id="sh-t">${esc(p.text)}</h2>
+    <div class="cmp"><h3>Qui est pour, qui est contre</h3>
+      <div class="cmpbar" aria-hidden="true">${y.length ? `<i class="y" style="flex:${y.length}"></i>` : ""}${n.length ? `<i class="n" style="flex:${n.length}"></i>` : ""}${u.length ? `<i style="flex:${u.length}"></i>` : ""}</div>
+      ${y.length ? `<div class="cmpg"><span class="cmpl y">Pour · ${y.length}</span><div class="cmpp">${y.map(chip).join("")}</div></div>` : ""}
+      ${n.length ? `<div class="cmpg"><span class="cmpl n">Contre · ${n.length}</span><div class="cmpp">${n.map(chip).join("")}</div></div>` : ""}
+      ${u.length ? `<p class="cmpu">Position non connue (${u.length}) : ${u.map((c) => esc(sn(c))).join(", ")}</p>` : ""}
+    </div>
+    ${explainBlock(p.id).replace('<details class="ex">', '<details class="ex" open>')}
+    ${OUT.has(p.id) ? "" : `<button type="button" class="sh-go" data-shgo="${p.id}">Donner mon avis dans le baromètre</button><p class="sh-note">Dans le baromètre, les candidats ne sont pas nommés.</p>`}`;
+}
+function openSheet(id, opener) {
+  const box = document.getElementById("sheet");
+  const html = sheetHtml(id);
+  if (!html) return false;
+  document.getElementById("sheet-in").innerHTML = html;
+  box.hidden = false;
+  document.documentElement.classList.add("noscroll");
+  document.getElementById("sheet-in").scrollTop = 0;
+  sheetOpener = opener || null;
+  if (!(history.state && history.state.sheet)) history.pushState({ sheet: id }, "");
+  document.getElementById("sh-x").focus({ preventScroll: true });
+  return true;
+}
+function hideSheet() {
+  const box = document.getElementById("sheet");
+  if (box.hidden) return;
+  box.hidden = true;
+  document.documentElement.classList.remove("noscroll");
+  if (sheetOpener && document.contains(sheetOpener)) sheetOpener.focus({ preventScroll: true });
+  sheetOpener = null;
+}
+/* Fermer passe par l'historique : le bouton retour du téléphone ferme la carte et laisse la page où elle était. */
+function closeSheet(nav) {
+  sheetNav = nav || null;
+  if (history.state && history.state.sheet) history.back(); else { hideSheet(); if (sheetNav) { const h = sheetNav; sheetNav = null; h(); } }
+}
+window.addEventListener("popstate", () => {
+  hideSheet();
+  if (sheetNav) { const h = sheetNav; sheetNav = null; h(); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("sheet").hidden) closeSheet(); });
+document.addEventListener("click", (e) => {
+  const box = document.getElementById("sheet");
+  if (box.hidden) return;
+  if (e.target === box || e.target.closest("#sh-x")) { closeSheet(); return; }
+  const c = e.target.closest("[data-shc]");
+  if (c) { const [cid, t] = c.dataset.shc.split("|"); closeSheet(() => { pendingJump = "sec-" + t; go("c-" + cid); }); return; }
+  const g = e.target.closest("[data-shgo]");
+  if (g) { const id = g.dataset.shgo; closeSheet(() => { pendingMeasure = id; state.sub = "choix"; go("p"); }); }
+});
 const mxBack = () => state.fromMx ? `<button type="button" class="mxback" data-go="matrice" data-key="mx-back">← Vue d'ensemble</button><div aria-hidden="true" style="height:64px"></div>` : "";
 
 function themeView() {
@@ -3988,6 +4068,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") fbClose(true); });
 fbInit();
+document.body.insertAdjacentHTML("beforeend", '<div class="sheet-bg" id="sheet" hidden><div class="sheet" id="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div></div>');
 document.getElementById("legend-li").innerHTML = "Légende des sources : " + legendHtml();
 
 /* Recherche locale : candidats, thèmes, mesures, positions et pages. Tolère accents, majuscules et petites fautes. */
@@ -4216,6 +4297,7 @@ document.addEventListener("click", (e) => {
     return;
   }
   const mb = e.target.closest("[data-measure]");
+  if (mb && state.view !== "baro" && openSheet(mb.dataset.measure, mb)) return;
   if (mb) {
     pendingMeasure = mb.dataset.measure;
     state.sub = "choix";
