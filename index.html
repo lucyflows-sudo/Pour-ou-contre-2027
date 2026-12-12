@@ -227,7 +227,7 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .rtab .nk { color: var(--muted); white-space: nowrap; }
 .rtab .np { white-space: nowrap; min-width: 3.4em; }
 .mini { display: block; height: 4px; border-radius: 2px; background: var(--soft); margin-top: 3px; overflow: hidden; }
-.mini i { display: block; height: 100%; background: var(--pc, var(--accent)); }
+.mini i { display: block; height: 100%; background: var(--accent); }
 .rlist { max-width: 780px; margin: 18px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
 .rhd { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 8px; padding: 10px 12px 6px; font-size: .75rem; color: var(--muted); font-weight: 600; }
 .rol { list-style: none; margin: 0; padding: 0; }
@@ -3228,7 +3228,7 @@ function candRow(rs, r, n) {
   const grp = (xs, k, t) => xs.length ? `<h4 class="tag g-${k}">${t} (${xs.length})</h4><ul class="why">${xs.map(rowLi).join("")}</ul>` : "";
   const us = r.rows.filter((x) => x.k === "u");
   const sub = `${r.A} ✓ · ${r.D} ✕ sur ${pcmp(r.K)}${r.nv.length ? ` · ${r.nv.length} sans avis` : ""}`;
-  return `<li class="rr${r.ok ? "" : " low"}" id="r-${r.c.id}" style="--pc:${col(r.c)}"><details>
+  return `<li class="rr${r.ok ? "" : " low"}" id="r-${r.c.id}"><details>
     <summary>
       <span class="rk">${rankOf(rs, r)}</span>
       ${av(r.c, 32)}
@@ -3252,7 +3252,7 @@ function themeGrid(rs) {
   const sp = top.map(themeSplit);
   const rowsT = THEMES.map((t, i) => ({ t, cells: sp.map((x) => x[i]) })).filter((x) => answered().some((p) => p.theme === x.t.id));
   return `<section class="tgrid" aria-labelledby="h-tg"><h3 id="h-tg" class="hh">Par thème, les ${top.length > 1 ? top.length + " premiers" : "premier"}</h3>
-    <div class="rtw"><table class="rtab tg"><thead><tr><th scope="col">Thème</th>${top.map((r) => `<th scope="col" style="--pc:${col(r.c)}"><span class="tgh">${av(r.c, 24)}<span>${esc(r.c.name.split(" ").slice(-1)[0])}</span></span></th>`).join("")}</tr></thead>
+    <div class="rtw"><table class="rtab tg"><thead><tr><th scope="col">Thème</th>${top.map((r) => `<th scope="col"><span class="tgh">${av(r.c, 24)}<span>${esc(r.c.name.split(" ").slice(-1)[0])}</span></span></th>`).join("")}</tr></thead>
     <tbody>${rowsT.map((x) => `<tr><th scope="row">${esc(TS[x.t.id] || x.t.name)}</th>${x.cells.map((c) => `<td>${cellPct(c.A, c.D)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
     <p class="rleg">Part d'accords sur les positions comparées dans chaque thème (accords / positions comparées). « – » : aucune position comparée dans ce thème.</p></section>`;
 }
