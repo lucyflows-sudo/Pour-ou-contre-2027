@@ -5,7 +5,7 @@
 <title>Mon baromètre 2027</title>
 <meta name="description" content="Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.">
 <meta property="og:title" content="Mon baromètre 2027">
-<meta property="og:description" content="Élection présidentielle 2027 : décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.">
+<meta property="og:description" content="Et toi, tu veux comprendre ? Les mesures de la présidentielle 2027 expliquées simplement, sources à l'appui. Fais ton baromètre et découvre de quel candidat tu es le plus proche.">
 <link rel="canonical" href="https://monbarometre2027.fr/">
 <meta property="og:url" content="https://monbarometre2027.fr/">
 <meta property="og:type" content="website">
@@ -14,10 +14,10 @@
 <meta property="og:image" content="https://monbarometre2027.fr/apercu-lien.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mon baromètre 2027 : comparer les programmes de la présidentielle, mesure par mesure, sources à l'appui.">
+<meta property="og:image:alt" content="Élection présidentielle 2027. Et toi, tu veux comprendre ? Mon baromètre 2027, monbarometre2027.fr">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mon baromètre 2027">
-<meta name="twitter:description" content="Élection présidentielle 2027 : décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.">
+<meta name="twitter:description" content="Et toi, tu veux comprendre ? Les mesures de la présidentielle 2027 expliquées simplement, sources à l'appui. Fais ton baromètre et découvre de quel candidat tu es le plus proche.">
 <meta name="twitter:image" content="https://monbarometre2027.fr/apercu-lien.png">
 <meta name="claude:search" content="Application en français pour comprendre les programmes des candidats à la présidentielle 2027. On navigue par thème ou par candidat, chaque position avec sa source, et un baromètre pour/contre sur 44 mesures indique le candidat le plus proche de ses convictions. Chaque mesure est expliquée en langage simple, avec son impact concret et les sources officielles. Comparateur de programmes électoraux intitulé Mon baromètre 2027, sans recommandation de vote.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -608,6 +608,9 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .shr-b { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .shr-dl { display: inline-flex; align-items: center; padding: 9px 16px; border: 1.5px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; text-decoration: none; background: var(--surface); }
 .shr-n { font-size: .8125rem !important; }
+.shsite { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; }
+.shsite > span { color: var(--muted); font-size: .875rem; }
+.shsite a { color: var(--accent); font-weight: 600; }
 .rtop { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .rtop .rst { margin-top: 0; }
 .shr-jump { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--surface); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
@@ -3439,6 +3442,20 @@ document.addEventListener("click", async (e) => {
   const inp = st.querySelector("input"); if (inp) { inp.focus(); inp.select(); }
 });
 
+/* « Partager le site » (accueil), accroche choisie par Lara : « Et toi, tu veux comprendre ? ». */
+const SITE_TXT = "Présidentielle 2027 : et toi, tu veux comprendre ? Les mesures des programmes expliquées simplement, sources à l'appui. Fais ton baromètre :";
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-shsite]");
+  if (!b) return;
+  const box = b.closest(".shsite"), data = { title: "Mon baromètre 2027", text: SITE_TXT, url: SITE };
+  gcEvent("partage/site");
+  if (canShare(data)) { try { await navigator.share(data); return; } catch (er) { if (er && er.name === "AbortError") return; } }
+  let ok = false;
+  try { await navigator.clipboard.writeText(SITE_TXT + " " + SITE); ok = true; } catch (er) {}
+  const wa = `<a href="https://wa.me/?text=${encodeURIComponent(SITE_TXT + " " + SITE)}" target="_blank" rel="noopener">Envoyer par WhatsApp</a>`;
+  box.querySelector("span").innerHTML = ok ? `Lien copié, prêt à coller. ${wa}` : `Lien : <b>monbarometre2027.fr</b> ${wa}`;
+});
+
 /* Encart « Partager mon résultat » (page de résultat). */
 function shareResBox(rs) {
   const top = rs.filter((r) => r.ok);
@@ -3627,6 +3644,7 @@ function homeView() {
         <button type="button" data-go="vote" data-key="e-vote0"><span class="n" aria-hidden="true">3</span><b>Préparer son vote</b><small>Inscription avant le 12 mars 2027, procuration, déroulement des deux tours.</small></button>
       </div>
       <p class="hint">Positions de ${C.length} candidats, toutes sourcées. Les candidats ne sont pas nommés pendant les choix. Aucune recommandation de vote.</p>
+      <div class="shsite"><button type="button" class="shr-jump" data-shsite="1" data-key="e-shsite">${SHARE_IC}<span>Partager le site</span></button><span>Et toi, tu veux comprendre ? Fais passer à ton entourage.</span></div>
     </section>
     <section class="hub" aria-labelledby="h-th">
       <h3 id="h-th">Explorer par thème</h3>
