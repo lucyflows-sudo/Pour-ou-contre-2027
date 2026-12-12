@@ -295,6 +295,17 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .jeu { border-left: 3px solid var(--accent); padding-left: 12px; }
 .qx { margin: 6px 0 0; color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
 .qo { margin: 6px 0 0; font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+.pick { margin: 18px 0; padding: 18px 16px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); display: grid; gap: 12px; max-width: 640px; }
+.pick h2 { font-size: 1.35rem; margin: 0; }
+.pick p { margin: 0; color: var(--muted); }
+.vchoice { display: grid; gap: 10px; }
+.vchoice button { font: inherit; cursor: pointer; text-align: left; border-radius: 16px; padding: 16px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); display: grid; gap: 3px; align-content: start; min-height: 48px; }
+.vchoice button:hover { border-color: var(--accent); }
+.vchoice button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.vchoice button b { font-size: 1rem; }
+.vchoice button small { color: var(--muted); font-size: .85rem; line-height: 1.35; }
+.vchoice button.j { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.vchoice .badge { justify-self: start; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
 .jnote { font-size: .95rem; }
 .vote-hero .dates { width: 100%; }
@@ -1793,7 +1804,7 @@ for (let k = P.length - 1; k >= 0; k--) if (OUT.has(P[k].id)) P.splice(k, 1);
 
 const KEY = "prog2027-reponses";
 const JKEY = "prog2027-jeune";
-try { state.jeune = localStorage.getItem(JKEY) === "1"; } catch (e) {}
+try { const j = localStorage.getItem(JKEY); state.jeune = j === "1"; state.jeuneSet = j !== null; } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state.ans)); } catch (e) {} }
 function load() {
   try {
@@ -3159,13 +3170,22 @@ function outCard(p) {
   return `<div class="q hors" id="m-${p.id}"><p class="qt">${esc(p.text)}</p><p class="note">Hors baromètre : cette mesure n'est plus posée comme question, son explication reste disponible.</p>${explainBlock(p.id)}</div>`;
 }
 
+/* Premier lancement du baromètre : choix de la version (choix de Lara, 12 déc. 2026). */
+function pickView() {
+  return `<section class="pick" aria-labelledby="pick-h">
+      <h2 id="pick-h">Quelle version du baromètre ?</h2>
+      <p>Les mesures, les positions des candidats et le calcul sont identiques. Le choix reste modifiable à tout moment, sans perdre les réponses.</p>
+      <div class="vchoice"><button type="button" data-jeune="0" data-key="j-0"><b>Version tous publics</b><small>Les ${P.length} mesures, énoncées telles que les programmes les formulent.</small></button><button type="button" class="j" data-jeune="1" data-key="j-1"><span class="badge">Premier vote</span><b>Version 18-25 ans</b><small>Questions explicitées, chacune illustrée par un exemple sourcé : étudiant, apprenti, jeune actif.</small></button></div>
+    </section>`;
+}
 function choixView() {
+  if (!state.jeuneSet && !pendingMeasure) return pickView();
   const n = responded();
   return `
     <div class="head">
       <h2>Mes priorités</h2>
-      <div class="seg" role="group" aria-label="Version du baromètre"><button class="chip" data-jeune="0" data-key="j-0" aria-pressed="${!state.jeune}">Version standard</button><button class="chip" data-jeune="1" data-key="j-1" aria-pressed="${!!state.jeune}">Version 18-25 ans</button></div>
-      ${state.jeune ? `<p class="jnote">Version 18-25 ans : les mêmes ${P.length} mesures, formulées de façon plus explicite, chacune avec un exemple concret et sourcé. Les réponses, les positions des candidats et le calcul du résultat sont identiques à ceux de la version standard ; le passage d'une version à l'autre conserve les réponses. Pour un premier vote, les démarches sont rassemblées dans <a href="#vote">Premier vote</a>.</p>` : ""}
+      <div class="seg" role="group" aria-label="Version du baromètre"><button class="chip" data-jeune="0" data-key="j-0" aria-pressed="${!state.jeune}">Version tous publics</button><button class="chip" data-jeune="1" data-key="j-1" aria-pressed="${!!state.jeune}">Version 18-25 ans</button></div>
+      ${state.jeune ? `<p class="jnote">Version 18-25 ans : les mêmes ${P.length} mesures, formulées de façon plus explicite, chacune avec un exemple concret et sourcé. Les réponses, les positions des candidats et le calcul du résultat sont identiques à ceux de la version tous publics ; le passage d'une version à l'autre conserve les réponses. Pour un premier vote, les démarches sont rassemblées dans <a href="#vote">Premier vote</a>.</p>` : ""}
       <p>${P.length} mesures tirées des programmes. Pour chacune, indique si tu es pour ou contre, ou choisis « Sans avis » ; touche à nouveau pour retirer ta réponse. Les mesures passées ou « sans avis » ne comptent pas dans le résultat. Sous chaque mesure, « Comprendre cette mesure » explique en clair ce qu'elle veut dire et ce qu'elle changerait concrètement ; les chiffres officiels et les sources sont en dessous, pour vérifier.</p>
       <p>Les candidats ne sont volontairement pas nommés à cette étape, pour que tu juges la mesure et non la personne. Ils apparaissent dans le résultat, avec leurs sources.</p>
     </div>
@@ -3646,7 +3666,7 @@ function srchPick(i) {
   const a = r.e.act;
   srchClose();
   if (a.measure) { pendingMeasure = a.measure; state.sub = "choix"; go("p"); return; }
-  if (a.jeune) { state.jeune = true; try { localStorage.setItem(JKEY, "1"); } catch (e) {} state.sub = "choix"; go("p"); return; }
+  if (a.jeune) { state.jeune = true; state.jeuneSet = true; try { localStorage.setItem(JKEY, "1"); } catch (e) {} state.sub = "choix"; go("p"); return; }
   if (a.go) { if (a.jump) pendingJump = a.jump; go(a.go); return; }
   if (a.jump) tocGo(document.getElementById(a.jump));
 }
@@ -3743,6 +3763,7 @@ document.addEventListener("click", (e) => {
   const jm = e.target.closest("[data-jeune]");
   if (jm) {
     state.jeune = jm.dataset.jeune === "1";
+    state.jeuneSet = true;
     try { localStorage.setItem(JKEY, state.jeune ? "1" : "0"); } catch (e) {}
     lastFocus = state.view === "baro" ? jm.dataset.key : null;
     state.sub = "choix";

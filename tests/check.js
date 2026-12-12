@@ -9,6 +9,11 @@ const { chromium } = require('playwright');
     p.on('console', m => { if (m.type()==='error') errs.push('console:'+m.text()); });
     await p.goto('file://' + process.cwd() + '/../index.html#p');
     await p.waitForTimeout(500);
+    // Premier lancement : carte « Quelle version du baromètre ? », puis choix « tous publics ».
+    const pick = await p.evaluate(() => ({ pick: document.querySelectorAll('.pick .vchoice button').length, overflow: document.documentElement.scrollWidth > innerWidth }));
+    console.log(scheme, 'pick', JSON.stringify(pick));
+    if (pick.pick !== 2 || pick.overflow) errs.push('carte de choix de version absente ou en débordement');
+    await p.click('.pick [data-jeune="0"]'); await p.waitForTimeout(300);
     const r = await p.evaluate(() => {
       const ids = P.map(x=>x.id);
       const noEX = ids.filter(i=>!EX[i]), noEXH = ids.filter(i=>!EXH[i]);
