@@ -68,6 +68,13 @@ Si la page est republiée comme artefact : un seul fichier HTML, polices Google 
 - Artefact claude.ai (copie privée) : https://claude.ai/artifact/2NfxiRXDZ7Jut7Ye9iBLA5
 - Après chaque modification : lancer le contrôle, pousser sur `main`, puis republier l'artefact si on le garde à jour.
 
+## Référencement (12 décembre 2026, demande de Lara)
+- Le site reste une application d'une page, mais `tools/seo/build.js` génère à partir des données de `index.html` des pages statiques lisibles par Google : `/candidats/<id>/`, `/mesures/<id>/` (44 + 8 hors baromètre), `/themes/<id>/`, `/premier-vote/` (FAQ structurée `FAQPage`), `/plan-du-site/`, plus les index `/candidats/`, `/mesures/`, `/themes/`, et `sitemap.xml`, `robots.txt`. Style commun : `seo.css`. Fil d'Ariane `BreadcrumbList` sur chaque page.
+- Ne jamais modifier ces dossiers à la main : relancer `node tools/seo/build.js` (Playwright requis). Le workflow `.github/workflows/pages-seo.yml` le fait tout seul à chaque poussée de `index.html` sur `main`.
+- Pied de page de `index.html` : ligne « Toutes les pages » (`.seo-nav`, liens absolus vers monbarometre2027.fr, donc valables aussi dans l'artefact).
+- Les aperçus de lien (`og:image`) sont gérés à part ; le script recopie l'`og:image` de `index.html` s'il existe.
+- Google Search Console : à faire par Lara (propriété de domaine, validation DNS chez OVH, puis envoi de `sitemap.xml`).
+
 ## Vérification
 `tests/check.js` (Playwright, chromium) ouvre la page à 400×800 en clair et en sombre, puis contrôle : 44 fiches présentes, aucune source manquante dans `S`, pas de texte `undefined` ou `[object`, pas de débordement horizontal, aucune erreur de page. Lancer : `cd tests && node check.js` (le script lit `../index.html` et écrit une capture `home30.png` dans le dossier courant). Une erreur réseau sur les polices Google en environnement sans internet est normale.
 
