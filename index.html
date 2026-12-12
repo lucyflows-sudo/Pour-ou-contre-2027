@@ -3461,62 +3461,90 @@ function wrapLines(ctx, text, max) {
 }
 function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 const loadImg = (src) => new Promise((res) => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
-async function drawResult() {
-  const rs = scoreAll(), top = rs.filter((r) => r.ok).slice(0, 3), n = answered().length;
+async function drawResult(v) {
+  v = v || STORY_V;
+  const rs = scoreAll(), top = rs.filter((r) => r.ok).slice(0, 3);
   try { await Promise.all(["800", "700", "600", "500"].map((w) => document.fonts.load(`${w} 40px Inter`))); } catch (e) {}
   const W = 1080, H = 1920, cv = document.createElement("canvas");
   cv.width = W; cv.height = H;
   const x = cv.getContext("2d"), F = (w, s) => `${w} ${s}px Inter, "Segoe UI", system-ui, sans-serif`;
-  const INK = "#16212C", MUT = "#56626E", ACC = "#5A3E9B", LINE = "#C9D7E4";
-  x.fillStyle = "#E6EFF7"; x.fillRect(0, 0, W, H);
-  x.fillStyle = ACC; x.fillRect(0, 0, W, 14);
-  x.textBaseline = "alphabetic";
-  x.font = F(800, 40); const bt = "ÉLECTION PRÉSIDENTIELLE 2027", bw = x.measureText(bt).width + 64;
-  x.fillStyle = ACC; rrect(x, 90, 120, bw, 84, 42); x.fill();
-  x.fillStyle = "#FFFFFF"; x.fillText(bt, 122, 176);
-  x.fillStyle = INK; x.font = F(800, 84); x.fillText("Mon baromètre 2027", 90, 310);
-  x.fillStyle = INK; x.font = F(700, 54);
-  let y = 430;
-  wrapLines(x, top.length > 1 ? "Présidentielle : les candidats les plus proches de mes réponses" : "Présidentielle : le candidat le plus proche de mes réponses", 900).forEach((l) => { x.fillText(l, 90, y); y += 68; });
-  x.fillStyle = MUT; x.font = F(500, 34);
-  x.fillText(`D'après mes ${n} réponse${n > 1 ? "s" : ""} pour ou contre, sur ${P.length} mesures`, 90, y + 10);
-  y += 70;
+  const INK = "#16212C", MUT = "#56626E", ACC = "#5A3E9B";
   const imgs = await Promise.all(top.map((r) => loadImg(PH[r.c.id])));
-  const CH = 230, GAP = 26;
-  top.forEach((r, i) => {
-    const cy = y + i * (CH + GAP);
-    x.save(); x.shadowColor = "rgba(15,23,42,.12)"; x.shadowBlur = 30; x.shadowOffsetY = 10;
-    x.fillStyle = "#FFFFFF"; rrect(x, 90, cy, 900, CH, 36); x.fill(); x.restore();
-    x.strokeStyle = LINE; x.lineWidth = 2; rrect(x, 90, cy, 900, CH, 36); x.stroke();
-    x.fillStyle = ACC; x.font = F(800, 64); x.textAlign = "center"; x.fillText(String(rankOf(rs, r)), 165, cy + 138); x.textAlign = "left";
-    const px = 220, pyc = cy + CH / 2, R = 70;
-    x.save(); x.beginPath(); x.arc(px + R, pyc, R, 0, Math.PI * 2); x.closePath(); x.clip();
-    if (imgs[i]) x.drawImage(imgs[i], px, pyc - R, R * 2, R * 2);
-    else { x.fillStyle = "#D8E4EF"; x.fillRect(px, pyc - R, R * 2, R * 2); x.fillStyle = INK; x.font = F(700, 52); x.textAlign = "center"; x.fillText(ini(r.c), px + R, pyc + 18); x.textAlign = "left"; }
+  const face = (i, cx, cy, R, ring) => {
+    x.save(); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.closePath(); x.clip();
+    if (imgs[i]) x.drawImage(imgs[i], cx - R, cy - R, R * 2, R * 2);
+    else { x.fillStyle = "#D8E4EF"; x.fillRect(cx - R, cy - R, R * 2, R * 2); x.fillStyle = INK; x.font = F(700, R * .7); x.textAlign = "center"; x.fillText(ini(top[i].c), cx, cy + R * .25); }
     x.restore();
-    x.strokeStyle = "#FFFFFF"; x.lineWidth = 6; x.beginPath(); x.arc(px + R, pyc, R, 0, Math.PI * 2); x.stroke();
-    const tx = 390, tw = 560;
-    x.fillStyle = INK; x.font = F(700, 50);
-    let nm = r.c.name; while (x.measureText(nm).width > tw && nm.length > 4) nm = nm.slice(0, -2) + "…";
-    x.fillText(nm, tx, cy + 84);
-    x.fillStyle = ACC; x.font = F(800, 46); const pv = pct(r.rate); x.fillText(pv, tx, cy + 146);
-    const pw = x.measureText(pv).width;
-    x.fillStyle = MUT; x.font = F(500, 30); x.fillText(` d'accord · ${r.A} sur ${r.K}`, tx + pw + 6, cy + 144);
-    x.fillStyle = "#D8E4EF"; rrect(x, tx, cy + 172, tw, 16, 8); x.fill();
-    x.fillStyle = ACC; rrect(x, tx, cy + 172, Math.max(16, tw * r.rate), 16, 8); x.fill();
-  });
-  y += top.length * (CH + GAP) + 14;
-  x.fillStyle = "#FFFFFF"; rrect(x, 90, y, 900, 140, 28); x.fill();
-  x.strokeStyle = LINE; x.lineWidth = 2; rrect(x, 90, y, 900, 140, 28); x.stroke();
-  x.fillStyle = INK; x.font = F(600, 32);
-  wrapLines(x, "Un indicateur de proximité, pas une recommandation de vote. Chaque position est sourcée sur le site.", 820).forEach((l, i) => x.fillText(l, 130, y + 60 + i * 44));
-  x.fillStyle = MUT; x.font = F(600, 34); x.textAlign = "center";
-  x.fillText("Comparer les programmes de la présidentielle :", W / 2, H - 236);
-  x.fillStyle = ACC; rrect(x, 150, H - 196, 780, 110, 55); x.fill();
-  x.fillStyle = "#FFFFFF"; x.font = F(800, 52); x.fillText("monbarometre2027.fr", W / 2, H - 123);
+    x.strokeStyle = ring; x.lineWidth = Math.max(6, R / 14); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.stroke();
+  };
+  const fit = (t, w, max, min, wt) => { let s = max; x.font = F(wt, s); while (x.measureText(t).width > w && s > min) { s -= 2; x.font = F(wt, s); } return s; };
+  const badge = (t, cx, y, bg, fg) => { x.font = F(800, 34); const bw = x.measureText(t).width + 64; x.fillStyle = bg; rrect(x, cx - bw / 2, y, bw, 76, 38); x.fill(); x.fillStyle = fg; x.textAlign = "center"; x.fillText(t, cx, y + 51); };
+  x.textBaseline = "alphabetic";
+  if (v === "a") {
+    /* Variante A : claire, accroche, trois lignes larges. */
+    x.fillStyle = "#E6EFF7"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#DCD3F2"; x.beginPath(); x.arc(W - 40, 120, 330, 0, Math.PI * 2); x.fill();
+    x.fillStyle = "#D2E0EE"; x.beginPath(); x.arc(-60, H - 380, 300, 0, Math.PI * 2); x.fill();
+    badge("PRÉSIDENTIELLE 2027", W / 2, 150, ACC, "#FFFFFF");
+    x.textAlign = "center"; x.fillStyle = INK; x.font = F(800, 64);
+    let y = 340;
+    wrapLines(x, "J'ai décrypté les programmes, mesure par mesure.", 900).forEach((l) => { x.fillText(l, W / 2, y); y += 78; });
+    x.fillStyle = ACC; x.font = F(800, 64);
+    wrapLines(x, "Voici de qui je suis le plus proche.", 900).forEach((l) => { x.fillText(l, W / 2, y + 10); y += 78; });
+    y += 70;
+    const RH = 210, G = 28;
+    top.forEach((r, i) => {
+      const cy = y + i * (RH + G);
+      x.save(); x.shadowColor = "rgba(15,23,42,.14)"; x.shadowBlur = 40; x.shadowOffsetY = 14;
+      x.fillStyle = "#FFFFFF"; rrect(x, 80, cy, 920, RH, RH / 2); x.fill(); x.restore();
+      face(i, 80 + RH / 2, cy + RH / 2, 82, "#FFFFFF");
+      x.textAlign = "right"; x.fillStyle = ACC; x.font = F(800, 80); const pv = pct(r.rate); x.fillText(pv, 945, cy + RH / 2 + 28);
+      const nw = 945 - x.measureText(pv).width - 40 - 300;
+      x.textAlign = "left"; x.fillStyle = INK; x.font = F(700, 44);
+      const ls = x.measureText(r.c.name).width > nw ? wrapLines(x, r.c.name, nw) : [r.c.name];
+      if (ls.length > 2) { fit(r.c.name, nw, 44, 28, 700); ls.splice(0, ls.length, r.c.name); }
+      ls.forEach((l, k) => x.fillText(l, 300, cy + RH / 2 + 16 - (ls.length - 1) * 26 + k * 52));
+    });
+    x.textAlign = "center";
+    x.fillStyle = MUT; x.font = F(600, 36); x.fillText("Et vous, de qui êtes-vous proche ?", W / 2, H - 290);
+    x.fillStyle = ACC; rrect(x, 150, H - 250, 780, 110, 55); x.fill();
+    x.fillStyle = "#FFFFFF"; x.font = F(800, 52); x.fillText("monbarometre2027.fr", W / 2, H - 177);
+    x.fillStyle = MUT; x.font = F(500, 28); x.fillText("Indicateur de proximité, pas une recommandation de vote", W / 2, H - 80);
+  } else {
+    /* Variante B : fond violet, podium. */
+    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#6A4DB3"); g.addColorStop(1, "#2B1D59");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = "rgba(255,255,255,.06)"; x.beginPath(); x.arc(W - 60, 260, 360, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.arc(80, H - 520, 260, 0, Math.PI * 2); x.fill();
+    badge("PRÉSIDENTIELLE 2027", W / 2, 150, "#FFFFFF", ACC);
+    x.textAlign = "center"; x.fillStyle = "#FFFFFF"; x.font = F(800, 80);
+    let y = 340;
+    wrapLines(x, "Avant de voter, j'ai voulu comprendre.", 900).forEach((l) => { x.fillText(l, W / 2, y); y += 92; });
+    x.fillStyle = "rgba(255,255,255,.82)"; x.font = F(500, 42);
+    wrapLines(x, "J'ai décrypté les programmes, mesure par mesure. Mon résultat :", 860).forEach((l) => { x.fillText(l, W / 2, y + 6); y += 56; });
+    y += 60;
+    const n = top.length;
+    if (n) {
+      face(0, W / 2, y + 140, 140, "#FFFFFF");
+      x.fillStyle = "#FFFFFF"; fit(top[0].c.name, 900, 60, 40, 800); x.fillText(top[0].c.name, W / 2, y + 355);
+      x.font = F(800, 116); x.fillText(pct(top[0].rate), W / 2, y + 475);
+    }
+    const y2 = y + 535, cols = n === 3 ? [W / 4 + 20, 3 * W / 4 - 20] : [W / 2];
+    top.slice(1).forEach((r, k) => {
+      const cx = cols[k];
+      face(k + 1, cx, y2 + 85, 85, "rgba(255,255,255,.85)");
+      x.fillStyle = "#FFFFFF"; fit(r.c.name, 440, 42, 28, 700); x.fillText(r.c.name, cx, y2 + 225);
+      x.fillStyle = "rgba(255,255,255,.92)"; x.font = F(800, 68); x.fillText(pct(r.rate), cx, y2 + 305);
+    });
+    x.fillStyle = "rgba(255,255,255,.82)"; x.font = F(600, 36); x.fillText("Et vous, de qui êtes-vous proche ?", W / 2, H - 290);
+    x.fillStyle = "#FFFFFF"; rrect(x, 150, H - 250, 780, 110, 55); x.fill();
+    x.fillStyle = ACC; x.font = F(800, 52); x.fillText("monbarometre2027.fr", W / 2, H - 177);
+    x.fillStyle = "rgba(255,255,255,.75)"; x.font = F(500, 28); x.fillText("Indicateur de proximité, pas une recommandation de vote", W / 2, H - 80);
+  }
   x.textAlign = "left";
   return new Promise((res) => cv.toBlob((b) => res(b), "image/png"));
 }
+let STORY_V = "a";
 let shrUrl = null;
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-shr]");
