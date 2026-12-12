@@ -105,7 +105,8 @@ Si la page est republiée comme artefact : un seul fichier HTML, polices Google 
 - Règles de vote de l'UE (majorité qualifiée, unanimité) : écrites de mémoire, sans source cliquable (le site officiel n'était pas accessible).
 - Plusieurs sources sont des think-tanks ou des juristes (taxe Zucman, blocage des prix, proportionnelle) : pastilles en pointillés.
 - Positions de certains candidats datent du programme de 2022 : c'est indiqué dans le détail.
-- Seuls 15 candidats sont couverts. Les fiches Villepin et Batho reposent surtout sur des comparateurs (Votons 2027, Poligraph, Parlons Politique).
+- Seuls 15 candidats sont couverts. La fiche Batho repose encore surtout sur des comparateurs (France-Vote, Votons 2027, Poligraph) : son site ne détaille pas encore de programme.
+- 12 décembre 2026 (demande de Lara) : sources secondaires remplacées par des sources de première main quand elles existent (sites de campagne, discours d'Orléans de Marine Le Pen, scrutins de l'Assemblée nationale, presse). Une position n'a été remplacée que si la source primaire dit la même chose ; sinon la formulation est corrigée. Restent en pointillés 75 positions du baromètre sur 197 et 52 faits de fiche sur 214. Teddy Riner reste sans position.
 
 ## Pistes non réalisées
 - Pour chaque mesure : arguments des partisans et des opposants, sourcés et équilibrés.
