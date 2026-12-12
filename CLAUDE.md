@@ -45,6 +45,11 @@ Repères par nom (les numéros de ligne bougent) :
 - Accueil (choix de Lara, 12 déc.) : thèmes en bandeau de pastilles « Explorer par thème » (`.thband`) juste sous l'en-tête, puis encart 18-25 ans, dates clés, candidats.
 - Accueil sur téléphone (≤ 640 px) : paragraphe 18-25 ans masqué, dates en une carte, thèmes en noms courts (`TS`), candidats en bandeau horizontal (`.tiles.cands`).
 - Mesure d'audience GoatCounter (compte de Lara : https://monbarometre2027.goatcounter.com) : script injecté seulement si le domaine est celui du site publié (`GC_HOSTS`), jamais dans l'artefact ni en local ; chaque route `#…` compte comme une page (`gcCount()`). Rubrique « Données personnelles » mise à jour en conséquence (le texte de l'artefact, sans GoatCounter, n'a pas cette phrase).
+- Partage (demande de Lara, 12 déc. 2026, pour toucher les 18-25 ans) : tout est fabriqué dans le navigateur, rien n'est envoyé ni enregistré ; le lien partagé est toujours `SITE` (https://monbarometre2027.fr/), même depuis l'artefact.
+  - Mesure : bouton rond `.shm` (`shareMBtn()`) en haut à droite de chaque carte (`.qrow`), partage natif (`navigator.share`) sinon lien copié + lien WhatsApp. Lien profond `#m-<id>` : `route()` ouvre le baromètre sur la mesure, explication dépliée, sans la carte de choix de version.
+  - Résultat : encart `#shr` (`shareResBox()`), bouton d'accès « Partager mon résultat » en haut du résultat. `drawResult()` dessine une image story 1080 × 1920 (canvas, Inter, couleurs du site, aucune couleur de parti) : 3 premiers classés avec photo, taux, « pas une recommandation de vote », adresse du site. Partage natif du fichier ou téléchargement.
+  - GoatCounter : événements anonymes `partage/mesure/<id>`, `partage/resultat/image|envoi|telechargement` (sans contenu de réponse).
+  - Aperçu de lien : `apercu-lien.png` (1200 × 630, à la racine) dans `og:image` et `twitter:image`, `twitter:card` summary_large_image. L'image mentionne « 44 mesures » et « 15 candidats » : à refaire si ces nombres changent.
 - Mode clair/sombre : tokens CSS sur `:root`, blocs sombres via `prefers-color-scheme` et `[data-theme="dark"]`, bouton `#themebtn`.
 
 ## Version 18-25 ans et premier vote (11 décembre 2026)

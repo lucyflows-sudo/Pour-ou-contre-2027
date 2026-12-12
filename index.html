@@ -10,6 +10,15 @@
 <meta property="og:url" content="https://monbarometre2027.fr/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Mon baromètre 2027">
+<meta property="og:image" content="https://monbarometre2027.fr/apercu-lien.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mon baromètre 2027 : comparer les programmes de la présidentielle, mesure par mesure, sources à l'appui.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mon baromètre 2027">
+<meta name="twitter:description" content="Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.">
+<meta name="twitter:image" content="https://monbarometre2027.fr/apercu-lien.png">
 <meta name="claude:search" content="Application en français pour comprendre les programmes des candidats à la présidentielle 2027. On navigue par thème ou par candidat, chaque position avec sa source, et un baromètre pour/contre sur 44 mesures indique le candidat le plus proche de ses convictions. Chaque mesure est expliquée en langage simple, avec son impact concret et les sources officielles. Comparateur de programmes électoraux intitulé Mon baromètre 2027, sans recommandation de vote.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -361,7 +370,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .jump::-webkit-scrollbar { display: none; }
 .jump > span { flex: none; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-right: 4px; }
 .chip.sm { padding: 4px 10px; font-size: .85rem; }
-.card[id], .q[id], .qsec[id], footer[id] { scroll-margin-top: calc(var(--barh, 104px) + 10px); }
+.card[id], .q[id], .qsec[id], footer[id], .shr[id] { scroll-margin-top: calc(var(--barh, 104px) + 10px); }
 [tabindex="-1"]:focus { outline: none; }
 .entry { display: grid; gap: 10px; margin: 20px 0 0; max-width: 780px; }
 .ecard { text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; display: grid; gap: 2px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
@@ -578,6 +587,32 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
   .thband .tile { flex: none; scroll-snap-align: start; }
   .thband .tile .ico { width: 28px; height: 28px; }
 }
+/* Partage : bouton discret sur chaque mesure, encart du résultat. */
+.qrow { display: flex; align-items: flex-start; gap: 10px; }
+.qrow > div { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.shm { flex: none; width: 40px; height: 40px; margin: -6px -6px 0 0; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); cursor: pointer; }
+.shm svg, .shr-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.shm:hover { border-color: var(--accent); }
+.shm:focus-visible, .shr-go:focus-visible, .shr-dl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shm-st { margin: 0; font-size: .875rem; color: var(--muted); }
+.shm-st a { color: var(--accent); font-weight: 600; }
+.shm-url { font: inherit; font-size: .8125rem; width: min(100%, 300px); padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.shr { margin: 22px 0 0; max-width: 780px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r, 10px); background: var(--surface); box-shadow: var(--shadow); display: grid; gap: 10px; }
+.shr h3 { margin: 0; font-size: 1.0625rem; }
+.shr p { margin: 0; color: var(--muted); font-size: .9375rem; }
+.shr-go { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font: inherit; font-weight: 600; cursor: pointer; }
+.shr-go[disabled] { opacity: .7; cursor: progress; }
+.shr-out { display: grid; gap: 10px; justify-items: start; }
+.shr-out[hidden] { display: none; }
+.shr-out img { width: min(240px, 70vw); height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.shr-b { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.shr-dl { display: inline-flex; align-items: center; padding: 9px 16px; border: 1.5px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; text-decoration: none; background: var(--surface); }
+.shr-n { font-size: .8125rem !important; }
+.rtop { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.rtop .rst { margin-top: 0; }
+.shr-jump { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--surface); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.shr-jump svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.shr-jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 
 <div class="wrap">
@@ -3175,7 +3210,7 @@ function explainBlock(id) {
 function propCard(p) {
   const a = state.ans[p.id];
   return `<div class="q" id="m-${p.id}">
-    ${state.jeune && QJ[p.id] ? `<p class="qt" id="qt-${p.id}">${esc(QJ[p.id][0])}</p><p class="qx">${esc(QJ[p.id][1])} ${srcChips(QJ[p.id][2])}</p><p class="qo">Formulation d'origine : ${esc(p.text)}</p>` : `<p class="qt" id="qt-${p.id}">${esc(p.text)}</p>`}
+    <div class="qrow"><div>${state.jeune && QJ[p.id] ? `<p class="qt" id="qt-${p.id}">${esc(QJ[p.id][0])}</p><p class="qx">${esc(QJ[p.id][1])} ${srcChips(QJ[p.id][2])}</p><p class="qo">Formulation d'origine : ${esc(p.text)}</p>` : `<p class="qt" id="qt-${p.id}">${esc(p.text)}</p>`}</div>${shareMBtn(p)}</div>
     <div class="qa" role="group" aria-labelledby="qt-${p.id}">
       <button class="opt" data-ans="${p.id}" data-v="1" data-key="a-${p.id}-pour" aria-pressed="${a === 1}">Pour</button>
       <button class="opt" data-ans="${p.id}" data-v="-1" data-key="a-${p.id}-contre" aria-pressed="${a === -1}">Contre</button>
@@ -3187,7 +3222,7 @@ function propCard(p) {
 
 /* Mesure retirée du baromètre : explication seule, sans réponse à donner. */
 function outCard(p) {
-  return `<div class="q hors" id="m-${p.id}"><p class="qt">${esc(p.text)}</p><p class="note">Hors baromètre : cette mesure n'est plus posée comme question, son explication reste disponible.</p>${explainBlock(p.id)}</div>`;
+  return `<div class="q hors" id="m-${p.id}"><div class="qrow"><div><p class="qt">${esc(p.text)}</p><p class="note">Hors baromètre : cette mesure n'est plus posée comme question, son explication reste disponible.</p></div>${shareMBtn(p)}</div>${explainBlock(p.id)}</div>`;
 }
 
 /* Premier lancement du baromètre : choix de la version (choix de Lara, 12 déc. 2026). */
@@ -3344,7 +3379,7 @@ function resView() {
     <div class="head">
       <h2>Mon baromètre</h2>
       <p>D'après tes ${pl(n, "réponse")} pour ou contre : pour chaque candidat, la part de ses positions avec lesquelles tu es d'accord, parmi celles qui peuvent être comparées aux tiennes. Ce n'est pas une recommandation de vote.${neutral().length ? ` Réponses « sans avis » : ${neutral().length}, sans effet sur le calcul.` : ""}</p>
-      ${restartBox("res")}
+      <div class="rtop">${restartBox("res")}${ok.length ? `<button type="button" class="shr-jump" data-jump="shr" data-key="shr-jump">${SHARE_IC}<span>Partager mon résultat</span></button>` : ""}</div>
       ${n < 8 ? `<p class="warn">Avec ${pl(n, "réponse")} seulement, le résultat est très fragile. Plus tu réponds, plus il est parlant.</p>` : ""}
     </div>
     <div class="rlist">
@@ -3352,6 +3387,7 @@ function resView() {
       <ol class="rol">${ok.map((r) => candRow(rs, r, n)).join("")}</ol>
       ${low.length ? `<p class="rsub">Non classés : moins de ${pcmp(m)} avec tes réponses</p><ol class="rol">${low.map((r) => candRow(rs, r, n)).join("")}</ol>` : ""}
     </div>
+    ${shareResBox(rs)}
     ${themeGrid(rs)}
     <details class="how mvw"><summary>Mesure par mesure : qui est d'accord avec moi, qui ne l'est pas</summary>${mesView()}</details>
     <details class="how">
@@ -3367,6 +3403,144 @@ function resView() {
     </details>
     ${restartBox("bas")}`;
 }
+
+/* Partage (demande de Lara, 12 déc. 2026) : image du résultat au format story, lien vers une mesure.
+   Tout est fabriqué dans le navigateur ; rien n'est envoyé ni enregistré. Lien partagé : toujours le site publié. */
+const SITE = "https://monbarometre2027.fr/";
+const SHARE_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+const gcEvent = (path) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title: path, event: true }); } catch (e) {} };
+const canShare = (d) => { try { return !!(navigator.share && (!navigator.canShare || navigator.canShare(d))); } catch (e) { return false; } };
+const allMeasures = () => P.concat(typeof PX !== "undefined" ? PX : []);
+
+function shareMBtn(p) {
+  return `<button type="button" class="shm" data-shm="${p.id}" data-key="shm-${p.id}" aria-label="Partager cette mesure" title="Partager cette mesure">${SHARE_IC}</button>`;
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-shm]");
+  if (!b) return;
+  const id = b.dataset.shm, p = allMeasures().find((x) => x.id === id);
+  if (!p) return;
+  const q = state.jeune && QJ[id] ? QJ[id][0] : p.text;
+  const url = SITE + "#m-" + id;
+  const data = { title: "Mon baromètre 2027", text: `« ${q} »\nCe que la mesure changerait concrètement, expliqué en clair et sources à l'appui :`, url };
+  const card = b.closest(".q");
+  let st = card.querySelector(".shm-st");
+  if (!st) { st = document.createElement("p"); st.className = "shm-st"; st.setAttribute("role", "status"); card.querySelector(".qrow").after(st); }
+  gcEvent("partage/mesure/" + id);
+  if (canShare(data)) {
+    try { await navigator.share(data); st.textContent = ""; st.hidden = true; return; } catch (er) { if (er && er.name === "AbortError") { st.hidden = true; return; } }
+  }
+  let ok = false;
+  try { await navigator.clipboard.writeText(data.text + " " + url); ok = true; } catch (er) {}
+  st.hidden = false;
+  st.innerHTML = ok
+    ? `Lien copié : il suffit de le coller dans une conversation. <a href="https://wa.me/?text=${encodeURIComponent(data.text + " " + url)}" target="_blank" rel="noopener">Envoyer par WhatsApp</a>`
+    : `Lien à copier : <input class="shm-url" readonly value="${esc(url)}" aria-label="Lien vers cette mesure"> <a href="https://wa.me/?text=${encodeURIComponent(data.text + " " + url)}" target="_blank" rel="noopener">Envoyer par WhatsApp</a>`;
+  const inp = st.querySelector("input"); if (inp) { inp.focus(); inp.select(); }
+});
+
+/* Encart « Partager mon résultat » (page de résultat). */
+function shareResBox(rs) {
+  const top = rs.filter((r) => r.ok);
+  if (!top.length) return "";
+  return `<section class="shr" id="shr" tabindex="-1" aria-labelledby="h-shr">
+    <h3 id="h-shr">Partager mon résultat</h3>
+    <p>Une image au format story (Instagram, TikTok, Snapchat, WhatsApp) avec les ${Math.min(3, top.length) > 1 ? Math.min(3, top.length) + " candidats les plus proches" : "candidat le plus proche"} de tes réponses et l'adresse du site. Elle est fabriquée sur cet appareil : rien n'est envoyé ni enregistré, et la partager reste un choix personnel.</p>
+    <button type="button" class="shr-go" data-shr="make" data-key="shr-make">${SHARE_IC}<span>Créer l'image</span></button>
+    <div class="shr-out" id="shr-out" hidden></div>
+  </section>`;
+}
+
+/* Dessin de l'image (1080 × 1920), couleurs du site, sans couleur de parti. */
+function wrapLines(ctx, text, max) {
+  const words = text.split(" "), lines = [];
+  let cur = "";
+  words.forEach((w) => { const t = cur ? cur + " " + w : w; if (ctx.measureText(t).width > max && cur) { lines.push(cur); cur = w; } else cur = t; });
+  if (cur) lines.push(cur);
+  return lines;
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+const loadImg = (src) => new Promise((res) => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+async function drawResult() {
+  const rs = scoreAll(), top = rs.filter((r) => r.ok).slice(0, 3), n = answered().length;
+  try { await Promise.all(["800", "700", "600", "500"].map((w) => document.fonts.load(`${w} 40px Inter`))); } catch (e) {}
+  const W = 1080, H = 1920, cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const x = cv.getContext("2d"), F = (w, s) => `${w} ${s}px Inter, "Segoe UI", system-ui, sans-serif`;
+  const INK = "#16212C", MUT = "#56626E", ACC = "#5A3E9B", LINE = "#C9D7E4";
+  x.fillStyle = "#E6EFF7"; x.fillRect(0, 0, W, H);
+  x.fillStyle = ACC; x.fillRect(0, 0, W, 14);
+  x.textBaseline = "alphabetic";
+  x.fillStyle = MUT; x.font = F(600, 32); x.fillText("PRÉSIDENTIELLE 2027", 90, 190);
+  x.fillStyle = INK; x.font = F(800, 84); x.fillText("Mon baromètre 2027", 90, 290);
+  x.fillStyle = INK; x.font = F(700, 54);
+  let y = 420;
+  wrapLines(x, top.length > 1 ? "Les candidats les plus proches de mes réponses" : "Le candidat le plus proche de mes réponses", 900).forEach((l) => { x.fillText(l, 90, y); y += 68; });
+  x.fillStyle = MUT; x.font = F(500, 34);
+  x.fillText(`D'après mes ${n} réponse${n > 1 ? "s" : ""} pour ou contre, sur ${P.length} mesures`, 90, y + 10);
+  y += 70;
+  const imgs = await Promise.all(top.map((r) => loadImg(PH[r.c.id])));
+  const CH = 230, GAP = 26;
+  top.forEach((r, i) => {
+    const cy = y + i * (CH + GAP);
+    x.save(); x.shadowColor = "rgba(15,23,42,.12)"; x.shadowBlur = 30; x.shadowOffsetY = 10;
+    x.fillStyle = "#FFFFFF"; rrect(x, 90, cy, 900, CH, 36); x.fill(); x.restore();
+    x.strokeStyle = LINE; x.lineWidth = 2; rrect(x, 90, cy, 900, CH, 36); x.stroke();
+    x.fillStyle = ACC; x.font = F(800, 64); x.textAlign = "center"; x.fillText(String(rankOf(rs, r)), 165, cy + 138); x.textAlign = "left";
+    const px = 220, pyc = cy + CH / 2, R = 70;
+    x.save(); x.beginPath(); x.arc(px + R, pyc, R, 0, Math.PI * 2); x.closePath(); x.clip();
+    if (imgs[i]) x.drawImage(imgs[i], px, pyc - R, R * 2, R * 2);
+    else { x.fillStyle = "#D8E4EF"; x.fillRect(px, pyc - R, R * 2, R * 2); x.fillStyle = INK; x.font = F(700, 52); x.textAlign = "center"; x.fillText(ini(r.c), px + R, pyc + 18); x.textAlign = "left"; }
+    x.restore();
+    x.strokeStyle = "#FFFFFF"; x.lineWidth = 6; x.beginPath(); x.arc(px + R, pyc, R, 0, Math.PI * 2); x.stroke();
+    const tx = 390, tw = 560;
+    x.fillStyle = INK; x.font = F(700, 50);
+    let nm = r.c.name; while (x.measureText(nm).width > tw && nm.length > 4) nm = nm.slice(0, -2) + "…";
+    x.fillText(nm, tx, cy + 84);
+    x.fillStyle = ACC; x.font = F(800, 46); const pv = pct(r.rate); x.fillText(pv, tx, cy + 146);
+    const pw = x.measureText(pv).width;
+    x.fillStyle = MUT; x.font = F(500, 30); x.fillText(` d'accord · ${r.A} sur ${r.K}`, tx + pw + 6, cy + 144);
+    x.fillStyle = "#D8E4EF"; rrect(x, tx, cy + 172, tw, 16, 8); x.fill();
+    x.fillStyle = ACC; rrect(x, tx, cy + 172, Math.max(16, tw * r.rate), 16, 8); x.fill();
+  });
+  y += top.length * (CH + GAP) + 14;
+  x.fillStyle = "#FFFFFF"; rrect(x, 90, y, 900, 140, 28); x.fill();
+  x.strokeStyle = LINE; x.lineWidth = 2; rrect(x, 90, y, 900, 140, 28); x.stroke();
+  x.fillStyle = INK; x.font = F(600, 32);
+  wrapLines(x, "Un indicateur de proximité, pas une recommandation de vote. Chaque position est sourcée sur le site.", 820).forEach((l, i) => x.fillText(l, 130, y + 60 + i * 44));
+  x.fillStyle = MUT; x.font = F(600, 34); x.textAlign = "center";
+  x.fillText("Comparer les programmes, mesure par mesure :", W / 2, H - 236);
+  x.fillStyle = ACC; rrect(x, 150, H - 196, 780, 110, 55); x.fill();
+  x.fillStyle = "#FFFFFF"; x.font = F(800, 52); x.fillText("monbarometre2027.fr", W / 2, H - 123);
+  x.textAlign = "left";
+  return new Promise((res) => cv.toBlob((b) => res(b), "image/png"));
+}
+let shrUrl = null;
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-shr]");
+  if (!b) return;
+  const out = document.getElementById("shr-out");
+  if (b.dataset.shr === "make") {
+    b.disabled = true; b.querySelector("span").textContent = "Création de l'image…";
+    const blob = await drawResult();
+    b.disabled = false; b.querySelector("span").textContent = "Recréer l'image";
+    if (!blob) { out.hidden = false; out.innerHTML = `<p>L'image n'a pas pu être créée sur cet appareil.</p>`; return; }
+    if (shrUrl) URL.revokeObjectURL(shrUrl);
+    shrUrl = URL.createObjectURL(blob);
+    out.shrFile = new File([blob], "mon-barometre-2027.png", { type: "image/png" });
+    const sd = { files: [out.shrFile] };
+    out.hidden = false;
+    out.innerHTML = `<img src="${shrUrl}" alt="Aperçu de l'image à partager : les candidats les plus proches de mes réponses, avec l'adresse monbarometre2027.fr">
+      <div class="shr-b">${canShare(sd) ? `<button type="button" class="shr-go" data-shr="send">${SHARE_IC}<span>Partager l'image</span></button>` : ""}<a class="shr-dl" href="${shrUrl}" download="mon-barometre-2027.png" data-shr="dl">Télécharger l'image</a></div>
+      <p class="shr-n">Sur téléphone, un appui long sur l'image permet aussi de l'enregistrer. Pour la story, ajouter l'adresse du site en autocollant « Lien » la rend cliquable.</p>`;
+    gcEvent("partage/resultat/image");
+    return;
+  }
+  if (b.dataset.shr === "send" && out.shrFile) {
+    try { await navigator.share({ files: [out.shrFile], title: "Mon baromètre 2027", text: "Mon baromètre 2027 : " + SITE }); gcEvent("partage/resultat/envoi"); } catch (er) {}
+  }
+  if (b.dataset.shr === "dl") gcEvent("partage/resultat/telechargement");
+});
 
 /* Tableau → détail du candidat, ouvert. */
 document.addEventListener("click", (e) => {
@@ -3774,6 +3948,7 @@ function route() {
   else if (h === "vote") { state.view = "vote"; }
   else if (h.startsWith("t-") && THEMES.some((t) => "t-" + t.id === h)) { state.view = "theme"; state.theme = h.slice(2); }
   else if (h.startsWith("c-") && C.some((c) => "c-" + c.id === h)) { state.view = "cand"; state.cand = h.slice(2); }
+  else if (h.startsWith("m-") && allMeasures().some((p) => "m-" + p.id === h)) { state.view = "baro"; state.sub = "choix"; pendingMeasure = h.slice(2); }
   else { state.view = "home"; }
   render();
   if (pendingMeasure) {
