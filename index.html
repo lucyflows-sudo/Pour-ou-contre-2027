@@ -3461,8 +3461,7 @@ function wrapLines(ctx, text, max) {
 }
 function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 const loadImg = (src) => new Promise((res) => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
-async function drawResult(cta) {
-  cta = cta || STORY_CTA;
+async function drawResult() {
   const rs = scoreAll(), top = rs.filter((r) => r.ok).slice(0, 3);
   try { await Promise.all(["800", "700", "600", "500"].map((w) => document.fonts.load(`${w} 40px Inter`))); } catch (e) {}
   const W = 1080, H = 1920, cv = document.createElement("canvas");
@@ -3507,7 +3506,7 @@ async function drawResult(cta) {
       x.fillStyle = "rgba(255,255,255,.92)"; x.font = F(800, 64); x.fillText(pct(r.rate), cx, y2 + 285);
     });
     /* Appel final, au tutoiement (demande de Lara) : question, bouton-accroche, adresse. */
-    const [q, punch] = STORY_CTAS[cta];
+    const q = "Et toi, tu veux comprendre ?", punch = "Fais ton baromètre →";
     x.fillStyle = "#FFFFFF"; x.font = F(800, 52); x.fillText(q, W / 2, H - 375);
     x.font = F(800, 50); const pw = Math.min(900, x.measureText(punch).width + 120);
     x.fillStyle = "#FFFFFF"; rrect(x, (W - pw) / 2, H - 320, pw, 112, 56); x.fill();
@@ -3518,12 +3517,6 @@ async function drawResult(cta) {
   x.textAlign = "left";
   return new Promise((res) => cv.toBlob((b) => res(b), "image/png"));
 }
-const STORY_CTAS = {
-  1: ["Et toi, tu veux comprendre ?", "Fais ton baromètre →"],
-  2: ["Et toi, de qui es-tu le plus proche ?", "Fais ton baromètre →"],
-  3: ["À ton tour de te faire un avis.", "Fais ton baromètre →"]
-};
-let STORY_CTA = 1;
 let shrUrl = null;
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-shr]");
