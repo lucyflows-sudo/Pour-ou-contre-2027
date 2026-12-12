@@ -680,6 +680,19 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .cmpu { font-size: .85rem; color: var(--muted); margin: 6px 0 0; }
 .cmpn { font-size: .85rem; color: var(--muted); margin: 4px 0 18px; }
 details.tdet { margin: 18px 0 0; }
+.bpos { --no: #B3261E; margin: 4px 0 14px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
+:root[data-theme="dark"] .bpos { --no: #F2A49C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bpos { --no: #F2A49C; } }
+.bpos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.bpos button { display: grid; grid-template-columns: 78px 1fr; gap: 8px; align-items: start; width: 100%; text-align: left; padding: 6px 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: .92rem; line-height: 1.4; cursor: pointer; }
+.bpos button span { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.bpos button b { font-size: .82rem; }
+.bpos .y b { color: var(--accent); }
+.bpos .n b { color: var(--no); }
+.bpos p { margin: 6px 0 0; font-size: .85rem; color: var(--muted); }
+.cmpq button { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.cmpq button::after { content: " Comprendre →"; font-weight: 500; font-size: .85rem; color: var(--accent); white-space: nowrap; }
+.bpos button:focus-visible, .cmpq button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 details.tdet > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; padding: 10px 0; }
 .mxback { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 6; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font: inherit; font-weight: 600; font-size: .95rem; box-shadow: var(--shadow); cursor: pointer; }
 .mxback:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -736,8 +749,8 @@ details.tdet > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; 
       <li class="legend" id="legend-li"></li>
       <li>Les programmes sont en construction. Ce sont des engagements de campagne, pas des mesures en vigueur, et beaucoup demanderaient un vote du Parlement ou un référendum.</li>
       <li>Plusieurs informations ne viennent que de comparateurs en ligne (étiquettes en pointillés). Ils peuvent se tromper ou dater, et se contredisent parfois. Vérifiez sur le site du candidat avant de vous fier à une mesure précise. Les sites d'analyse au contenu vague ou contradictoire n'ont pas été retenus.</li>
-      <li>Candidats couverts : ceux pour lesquels des positions publiques sourcées ont été trouvées. Dans les fiches, l'ordre est alphabétique. Seul le baromètre classe les candidats, d'après tes propres réponses.</li>
-      <li>Baromètre : « pas de position comparable documentée » ne veut pas dire désaccord, car une position peut exister sans avoir été trouvée. Le résultat ne mesure ni la faisabilité, ni le chiffrage, ni l'importance que chaque sujet a pour toi, et il dépend du choix des mesures proposées.</li>
+      <li>Candidats couverts : ceux pour lesquels des positions publiques sourcées ont été trouvées. Dans les fiches, l'ordre est alphabétique. Seul le baromètre classe les candidats, d'après vos propres réponses.</li>
+      <li>Baromètre : « pas de position comparable documentée » ne veut pas dire désaccord, car une position peut exister sans avoir été trouvée. Le résultat ne mesure ni la faisabilité, ni le chiffrage, ni l'importance que chaque sujet a pour vous, et il dépend du choix des mesures proposées.</li>
       <li>Candidats déclarés non couverts ici : Nathalie Arthaud, François Asselineau, Juan Branco, Nicolas Dupont-Aignan, Anasse Kazib, Florian Philippot, et d'autres. Xavier Bertrand a dit « Je serai candidat » le 27 août 2026, mais sa candidature n'est pas encore présentée comme officielle. Bernard Cazeneuve : un comparateur signale un retrait le 2 décembre 2026, non confirmé par la presse à ce jour. La liste officielle sera arrêtée par le Conseil constitutionnel après validation des 500 parrainages.</li>
       <li>Candidatures retirées : François Ruffin le 21 novembre 2026, sans soutenir d'autre candidat <a class="src p" href="https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de" target="_blank" rel="noopener">LCP</a> ; Karim Bouamrane le 3 décembre 2026, pour soutenir Raphaël Glucksmann <a class="src p" href="https://www.boursorama.com/actualite-economique/actualites/bouamrane-se-retire-de-la-presidentielle-et-soutient-glucksmann-97d41ef40052fc45174ac22f4b81a2ae" target="_blank" rel="noopener">Boursorama</a>. Leurs positions ne figurent plus dans les fiches ni dans le baromètre.</li>
     </ul>
@@ -1555,11 +1568,11 @@ function cmpBlock(th) {
   const chip = (c) => `<button type="button" data-cmp="${c.id}|${th.id}" aria-label="${esc(c.name)} : voir sa fiche">${av(c, 24)}${esc(sn(c))}</button>`;
   return `<section aria-labelledby="cmp-h">
       <h3 id="cmp-h">Qui se positionne, mesure par mesure</h3>
-      <p class="cmpi">Les ${ps.length} mesures de ce thème au baromètre. Toucher un nom ouvre sa fiche.</p>
+      <p class="cmpi">Les ${ps.length} mesures de ce thème au baromètre. Toucher une mesure l'explique ; toucher un nom ouvre la fiche.</p>
       ${ps.map((p) => {
         const y = C.filter((c) => p.st[c.id] && p.st[c.id][0] > 0), n = C.filter((c) => p.st[c.id] && p.st[c.id][0] < 0), u = C.filter((c) => !p.st[c.id] || !p.st[c.id][0]);
         return `<article class="cmp">
-        <p class="cmpq">${esc(p.text)}</p>
+        <p class="cmpq"><button type="button" data-measure="${p.id}">${esc(p.text)}</button></p>
         <div class="cmpbar" aria-hidden="true">${y.length ? `<i class="y" style="flex:${y.length}"></i>` : ""}${n.length ? `<i class="n" style="flex:${n.length}"></i>` : ""}${u.length ? `<i style="flex:${u.length}"></i>` : ""}</div>
         ${y.length ? `<div class="cmpg"><span class="cmpl y">Pour · ${y.length}</span><div class="cmpp">${y.map(chip).join("")}</div></div>` : ""}
         ${n.length ? `<div class="cmpg"><span class="cmpl n">Contre · ${n.length}</span><div class="cmpp">${n.map(chip).join("")}</div></div>` : ""}
@@ -1642,6 +1655,15 @@ document.addEventListener("click", (e) => {
   go("c-" + c);
 });
 
+/* Fiche : positions du candidat sur les mesures du baromètre du thème (demande de Lara, 12 déc. 2026). */
+function baroPos(c, th) {
+  const ps = P.filter((p) => p.theme === th.id);
+  if (!ps.length) return "";
+  const k = ps.filter((p) => p.st[c.id] && p.st[c.id][0]);
+  const u = ps.length - k.length;
+  return `<div class="bpos">${k.length ? `<ul>${k.map((p) => { const y = p.st[c.id][0] > 0; return `<li><button type="button" class="${y ? "y" : "n"}" data-measure="${p.id}" aria-label="${y ? "Pour" : "Contre"} : ${esc(p.text)}. Comprendre cette mesure"><b aria-hidden="true">${y ? "✓ Pour" : "✕ Contre"}</b><span>${esc(p.text)}</span></button></li>`; }).join("")}</ul>` : ""}${u ? `<p>${k.length ? `Position non connue sur ${u} autre${u > 1 ? "s" : ""} mesure${u > 1 ? "s" : ""} du baromètre.` : `Aucune position connue sur les ${ps.length} mesures du baromètre de ce thème.`}</p>` : ""}</div>`;
+}
+
 function candView() {
   if (state.cand === "__m") return matrixView();
   const c = C.find((x) => x.id === state.cand);
@@ -1658,6 +1680,7 @@ function candView() {
       ${THEMES.map((th) => `
         <section class="card" id="sec-${th.id}" tabindex="-1" aria-labelledby="s-${th.id}">
           <h3 id="s-${th.id}" class="hh">${ico(th.id)}${esc(th.name)}</h3>
+          ${baroPos(c, th)}
           ${facts(c, th)}
           <button class="btn more" data-go="t-${th.id}" data-key="th-${th.id}">Comparer avec les autres candidats</button>
         </section>`).join("")}
@@ -3439,7 +3462,7 @@ const KL = { a: "✓ Accord", d: "✕ Désaccord", u: "– Pas de position compa
 const ansTxt = (v) => v === 1 ? "pour" : v === -1 ? "contre" : v === 0 ? "sans avis" : "—";
 function rowLi(x) {
   const s = x.s;
-  return `<li class="k-${x.k}"><span>${esc(x.p.text)}${s && s[2] ? ` <em>(${esc(s[2])})</em>` : ""}${s ? " " + srcChips(s[1]) : ""}</span><small>Ta réponse : ${ansTxt(state.ans[x.p.id])}${s ? ` · position du candidat : ${ansTxt(s[0])}` : ""}</small></li>`;
+  return `<li class="k-${x.k}"><span>${esc(x.p.text)}${s && s[2] ? ` <em>(${esc(s[2])})</em>` : ""}${s ? " " + srcChips(s[1]) : ""}</span><small>Votre réponse : ${ansTxt(state.ans[x.p.id])}${s ? ` · position du candidat : ${ansTxt(s[0])}` : ""}</small></li>`;
 }
 
 /* Accord par thème pour un candidat : [thème, accords, désaccords]. */
@@ -3468,7 +3491,7 @@ function candRow(rs, r, n) {
       ${ths.length ? `<h4 class="tag">Par thème</h4><table class="tht"><tbody>${ths.map((x) => `<tr><th scope="row">${esc(TS[x.t.id] || x.t.name)}</th><td class="na">${x.A} ✓</td><td class="nd">${x.D} ✕</td><td class="tb2"><span class="mini"><i style="width:${(x.A / (x.A + x.D) * 100).toFixed(1)}%"></i></span></td></tr>`).join("")}</tbody></table>` : ""}
       ${grp(r.rows.filter((x) => x.k === "d"), "d", "✕ Désaccords")}
       ${grp(r.rows.filter((x) => x.k === "a"), "a", "✓ Accords")}
-      ${grp(r.nv, "n", "○ Ses mesures où tu es sans avis, non comptées")}
+      ${grp(r.nv, "n", "○ Ses mesures où vous êtes sans avis, non comptées")}
       ${us.length ? `<p class="unk"><b>Pas de position comparable documentée (${us.length}) :</b> ${us.map((x) => esc(x.p.text)).join(" ; ")}.</p>` : ""}
     </div>
   </details></li>`;
@@ -3494,13 +3517,13 @@ function mesView() {
     return { p, v, ag, di, u: C.length - ag.length - di.length };
   }).sort((x, y) => y.di.length - x.di.length || P.indexOf(x.p) - P.indexOf(y.p));
   const names = (cs) => cs.length ? cs.map((c) => esc(c.name)).join(", ") : "aucun";
-  return `<ul class="mv">${ms.map((m) => `<li><p class="mvt">${esc(m.p.text)}</p><p class="mva">Ta réponse : <b>${ansTxt(m.v)}</b> · ${TS[m.p.theme] ? esc(TS[m.p.theme]) : ""}</p><p class="who wd"><b>✕ En désaccord (${m.di.length}) :</b> ${names(m.di)}</p><p class="who wa"><b>✓ D'accord (${m.ag.length}) :</b> ${names(m.ag)}</p>${m.u ? `<p class="who wu">Sans position documentée : ${m.u}</p>` : ""}</li>`).join("")}</ul>`;
+  return `<ul class="mv">${ms.map((m) => `<li><p class="mvt">${esc(m.p.text)}</p><p class="mva">Votre réponse : <b>${ansTxt(m.v)}</b> · ${TS[m.p.theme] ? esc(TS[m.p.theme]) : ""}</p><p class="who wd"><b>✕ En désaccord (${m.di.length}) :</b> ${names(m.di)}</p><p class="who wa"><b>✓ D'accord (${m.ag.length}) :</b> ${names(m.ag)}</p>${m.u ? `<p class="who wu">Sans position documentée : ${m.u}</p>` : ""}</li>`).join("")}</ul>`;
 }
 
 function resView() {
   const n = answered().length;
   if (!n) {
-    return `<div class="head"><h2>Mon résultat</h2><p>${neutral().length ? "Tu n'as répondu « sans avis » qu'à des mesures : elles ne comptent pas dans le calcul. Retourne dans « Mes choix » et indique pour ou contre sur quelques mesures." : "Tu n'as pas encore répondu. Retourne dans « Mes choix » et réponds à quelques mesures."}</p>${restartBox("res")}</div>`;
+    return `<div class="head"><h2>Mon résultat</h2><p>${neutral().length ? "Vous n'avez répondu « sans avis » qu'à des mesures : elles ne comptent pas dans le calcul. Revenez à « Mes choix » et indiquez pour ou contre sur quelques mesures." : "Vous n'avez pas encore répondu. Revenez à « Mes choix » et répondez à quelques mesures."}</p>${restartBox("res")}</div>`;
   }
   const rs = scoreAll();
   const ok = rs.filter((r) => r.ok), low = rs.filter((r) => !r.ok);
@@ -3510,24 +3533,23 @@ function resView() {
   return `
     <div class="head">
       <h2>Mon résultat</h2>
-      <p>Part des positions de chaque candidat avec lesquelles tu es d'accord. Ce n'est pas une recommandation de vote.</p>
+      <p>Part des positions de chaque candidat avec lesquelles vous êtes d'accord. Ce n'est pas une recommandation de vote.</p>
       <div class="rtop">${restartBox("res")}${ok.length ? `<button type="button" class="shr-jump" data-jump="shr" data-key="shr-jump">${SHARE_IC}<span>Partager mon résultat</span></button>` : ""}</div>
-      ${n < 8 ? `<p class="warn">Avec ${pl(n, "réponse")} seulement, le résultat est très fragile. Plus tu réponds, plus il est parlant.</p>` : ""}
+      ${n < 8 ? `<p class="warn">Avec ${pl(n, "réponse")} seulement, le résultat est très fragile. Plus vous répondez, plus il est parlant.</p>` : ""}
     </div>
     <div class="rlist">
-      <div class="rhd" aria-hidden="true"><span>#</span><span>Candidat · touche pour voir pourquoi</span><span>Accord</span></div>
+      <div class="rhd" aria-hidden="true"><span>#</span><span>Candidat · toucher pour voir pourquoi</span><span>Accord</span></div>
       <ol class="rol">${ok.map((r) => candRow(rs, r, n)).join("")}</ol>
-      ${low.length ? `<p class="rsub">Non classés : moins de ${pcmp(m)} avec tes réponses</p><ol class="rol">${low.map((r) => candRow(rs, r, n)).join("")}</ol>` : ""}
+      ${low.length ? `<p class="rsub">Non classés : moins de ${pcmp(m)} avec vos réponses</p><ol class="rol">${low.map((r) => candRow(rs, r, n)).join("")}</ol>` : ""}
     </div>
     ${shareResBox(rs)}
-    ${themeGrid(rs)}
     <details class="how mvw"><summary>Mesure par mesure : qui est d'accord avec moi, qui ne l'est pas</summary>${mesView()}</details>
     <details class="how">
       <summary>Comment lire ce résultat</summary>
       <div class="howb">
-        <p><b>Accord</b> : le candidat porte la mesure que tu soutiens, ou rejette celle que tu refuses. <b>Désaccord</b> : il défend l'inverse. Une <b>position comparée</b> est une mesure où tu as répondu pour ou contre et où la position du candidat est documentée.</p>
-        <p><b>Calcul</b> : le pourcentage est la part d'accords parmi les positions comparées. Les réponses « sans avis » et les mesures sans position documentée ne sont comptées ni pour ni contre : un candidat dont tu as laissé des mesures « sans avis » n'est donc pas désavantagé. Pour être classé, un candidat doit avoir au moins ${pcmp(m)} avec tes réponses ; sinon, un pourcentage calculé sur une ou deux mesures serait trompeur. Même pourcentage, même rang.</p>
-        <p>Le classement ne tient compte ni de la faisabilité des mesures, ni de leur chiffrage, ni du poids que chaque sujet a pour toi. Il dépend aussi des ${P.length} mesures retenues : d'autres questions donneraient un autre résultat.</p>
+        <p><b>Accord</b> : le candidat porte la mesure que vous soutenez, ou rejette celle que vous refusez. <b>Désaccord</b> : il défend l'inverse. Une <b>position comparée</b> est une mesure où vous avez répondu pour ou contre et où la position du candidat est documentée.</p>
+        <p><b>Calcul</b> : le pourcentage est la part d'accords parmi les positions comparées. Les réponses « sans avis » et les mesures sans position documentée ne sont comptées ni pour ni contre : un candidat dont vous avez laissé des mesures « sans avis » n'est donc pas désavantagé. Pour être classé, un candidat doit avoir au moins ${pcmp(m)} avec vos réponses ; sinon, un pourcentage calculé sur une ou deux mesures serait trompeur. Même pourcentage, même rang.</p>
+        <p>Le classement ne tient compte ni de la faisabilité des mesures, ni de leur chiffrage, ni du poids que chaque sujet a pour vous. Il dépend aussi des ${P.length} mesures retenues : d'autres questions donneraient un autre résultat.</p>
         <p>Positions documentées par candidat, sur ${P.length} mesures : ${cover}.</p>
         <p>Fiabilité : faits des fiches appuyés par au moins une source de presse, par candidat : ${fiab}. Certaines positions datent du programme de 2022 ; c'est indiqué dans le détail.</p>
         <p>${C.length} candidats seulement sont couverts ; les autres candidats déclarés ne sont pas dans ce baromètre.</p>
@@ -3592,7 +3614,7 @@ function shareResBox(rs) {
   if (!top.length) return "";
   return `<section class="shr" id="shr" tabindex="-1" aria-labelledby="h-shr">
     <h3 id="h-shr">Partager mon résultat</h3>
-    <p>Une image au format story (Instagram, TikTok, Snapchat, WhatsApp) avec les ${Math.min(3, top.length) > 1 ? Math.min(3, top.length) + " candidats les plus proches" : "candidat le plus proche"} de tes réponses et l'adresse du site. Elle est fabriquée sur cet appareil : rien n'est envoyé ni enregistré, et la partager reste un choix personnel.</p>
+    <p>Une image au format story (Instagram, TikTok, Snapchat, WhatsApp) avec les ${Math.min(3, top.length) > 1 ? Math.min(3, top.length) + " candidats les plus proches" : "candidat le plus proche"} de vos réponses et l'adresse du site. Elle est fabriquée sur cet appareil : rien n'est envoyé ni enregistré, et la partager reste un choix personnel.</p>
     <button type="button" class="shr-go" data-shr="make" data-key="shr-make">${SHARE_IC}<span>Créer l'image</span></button>
     <div class="shr-out" id="shr-out" hidden></div>
   </section>`;
