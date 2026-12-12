@@ -3517,6 +3517,8 @@ async function drawResult() {
   x.textAlign = "left";
   return new Promise((res) => cv.toBlob((b) => res(b), "image/png"));
 }
+/* Dans un cadre (copie claude.ai), le téléchargement est bloqué : seul l'appui long reste. */
+const inFrame = () => { try { return window.self !== window.top; } catch (e) { return true; } };
 let shrUrl = null;
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-shr]");
@@ -3533,7 +3535,7 @@ document.addEventListener("click", async (e) => {
     const sd = { files: [out.shrFile] };
     out.hidden = false;
     out.innerHTML = `<img src="${shrUrl}" alt="Aperçu de l'image à partager : les candidats les plus proches de mes réponses, avec l'adresse monbarometre2027.fr">
-      <div class="shr-b">${canShare(sd) ? `<button type="button" class="shr-go" data-shr="send">${SHARE_IC}<span>Partager l'image</span></button>` : ""}<a class="shr-dl" href="${shrUrl}" download="mon-barometre-2027.png" data-shr="dl">Télécharger l'image</a></div>
+      <div class="shr-b">${canShare(sd) ? `<button type="button" class="shr-go" data-shr="send">${SHARE_IC}<span>Partager l'image</span></button>` : ""}${inFrame() ? "" : `<a class="shr-dl" href="${shrUrl}" download="mon-barometre-2027.png" data-shr="dl">Télécharger l'image</a>`}</div>
       <p class="shr-n">Sur téléphone, un appui long sur l'image permet aussi de l'enregistrer. Pour la story, ajouter l'adresse du site en autocollant « Lien » la rend cliquable.</p>`;
     gcEvent("partage/resultat/image");
     return;
