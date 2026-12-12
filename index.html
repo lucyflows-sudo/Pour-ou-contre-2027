@@ -454,6 +454,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .mxs.l1 { background: color-mix(in srgb, var(--accent) 28%, var(--soft)); }
 .mxs.l2 { background: color-mix(in srgb, var(--accent) 60%, var(--soft)); }
 .mxs.l3 { background: var(--accent); }
+.mx-c .mxs { display: grid; place-items: center; width: 26px; height: 26px; font-size: .78rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mx-c .mxs.l0 { color: var(--muted); font-weight: 500; }
+.mx-c .mxs.l2, .mx-c .mxs.l3 { color: #fff; }
+[data-theme="dark"] .mx-c .mxs.l2, [data-theme="dark"] .mx-c .mxs.l3 { color: #11161C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mx-c .mxs.l2, :root:not([data-theme="light"]) .mx-c .mxs.l3 { color: #11161C; } }
+.mxtop { margin: 6px 0 0; font-size: .9rem; }
 .mxleg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; font-size: .8rem; color: var(--muted); align-items: center; }
 .mxleg span { display: inline-flex; align-items: center; gap: 6px; }
 .mxleg .mxs { width: 16px; height: 16px; border-radius: 4px; }
@@ -1545,19 +1551,20 @@ const nFacts = (c, t) => (c.t[t] || []).filter((f) => f[1]).length;
 const nBaro = (c, t) => P.filter((p) => p.theme === t && p.st[c.id]).length;
 const mxLevel = (c, t) => { const v = nFacts(c, t) + nBaro(c, t); return v >= 5 ? 3 : v >= 3 ? 2 : v >= 1 ? 1 : 0; };
 const MXL = ["Aucune position", "Peu de positions", "Plusieurs positions", "Beaucoup de positions"];
-let MXV = "a";
-function mxCell(l) {
+let MXV = "c";
+function mxCell(l, v) {
+  if (MXV === "c") return `<span class="mxs l${l}" aria-hidden="true">${v === undefined ? "" : v}</span>`;
   return MXV === "a"
     ? `<span class="mxd l${l}" aria-hidden="true">${l ? "<i></i>".repeat(l) : "–"}</span>`
     : `<span class="mxs l${l}" aria-hidden="true"></span>`;
 }
 function matrixView() {
-  return `<div class="head"><h2>Les candidats, thème par thème</h2></div>
+  return `<div class="head"><h2>Les candidats, thème par thème</h2>${MXV === "c" ? `<p class="mxtop">Chaque case indique le nombre de positions du candidat recensées sur ce thème. Plus la case est colorée, plus il s'est prononcé.</p>` : ""}</div>
     <div class="mxw"><table class="mx mx-${MXV}">
       <thead><tr><th scope="col" aria-label="Candidat"></th>${THEMES.map((t) => `<th scope="col"><span class="vt">${esc(TS[t.id] || t.name)}</span></th>`).join("")}</tr></thead>
-      <tbody>${C.map((c) => `<tr><th scope="row"><button class="rj" type="button" data-go="c-${c.id}">${av(c, 24)}<span>${esc(sn(c))}</span></button></th>${THEMES.map((t) => { const l = mxLevel(c, t.id); return `<td><button type="button" class="mxb" data-mx="${c.id}|${t.id}" aria-label="${esc(c.name)}, ${esc(t.name)} : ${MXL[l].toLowerCase()}">${mxCell(l)}</button></td>`; }).join("")}</tr>`).join("")}</tbody>
+      <tbody>${C.map((c) => `<tr><th scope="row"><button class="rj" type="button" data-go="c-${c.id}">${av(c, 24)}<span>${esc(sn(c))}</span></button></th>${THEMES.map((t) => { const l = mxLevel(c, t.id), v = nFacts(c, t.id) + nBaro(c, t.id); return `<td><button type="button" class="mxb" data-mx="${c.id}|${t.id}" aria-label="${esc(c.name)}, ${esc(t.name)} : ${v} position${v > 1 ? "s" : ""}">${mxCell(l, v)}</button></td>`; }).join("")}</tr>`).join("")}</tbody>
     </table></div>
-    <p class="mxleg">${[3, 2, 1, 0].map((l) => `<span>${mxCell(l)} ${MXL[l].replace(" de positions", "").replace(" positions", "").replace("Aucune position", "Aucune")}</span>`).join("")}</p>
+    <p class="mxleg">${MXV === "c" ? `<span>${mxCell(3, "")} 5 et plus</span><span>${mxCell(2, "")} 3 ou 4</span><span>${mxCell(1, "")} 1 ou 2</span><span>${mxCell(0, "")} aucune</span>` : [3, 2, 1, 0].map((l) => `<span>${mxCell(l)} ${MXL[l].replace(" de positions", "").replace(" positions", "").replace("Aucune position", "Aucune")}</span>`).join("")}</p>
     <p class="mxn">Selon les positions sourcées recensées sur ce site, pas selon l'importance que chaque candidat accorde au thème. Toucher une case ouvre la fiche à ce thème.</p>`;
 }
 document.addEventListener("click", (e) => {
