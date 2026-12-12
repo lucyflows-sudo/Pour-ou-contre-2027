@@ -569,9 +569,13 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .toc-tab#toc-tab { top: 38%; }
 .fb-wrap { position: fixed; right: 0; top: calc(38% + 86px); z-index: 6; display: grid; justify-items: end; gap: 4px; }
 .fb-wrap[hidden], .fb[hidden] { display: none; }
-/* Téléphone : les étiquettes latérales recouvraient le texte. « Mon avis » passe dans l'en-tête (bouton .avisbtn). */
+/* Téléphone (Lara, 12 déc. soir) : étiquettes « Sommaire » et « Mon avis » gardées sur le côté, plus fines, et le contenu laisse une marge à droite pour qu'elles ne recouvrent jamais le texte. */
 @media (max-width: 640px) {
-  .toc-tab#toc-tab, .fb-wrap { display: none !important; }
+  #app, footer { margin-right: 14px; }
+  .toc-tab { padding: 9px 3px 9px 4px; gap: 5px; font-size: .68rem; letter-spacing: .03em; border-radius: 10px 0 0 10px; }
+  .toc-tab svg { width: 13px; height: 13px; }
+  .fb-wrap { top: calc(38% + 66px); }
+  .fb-x { display: none; }
 }
 /* « Mon avis » remis en avant (Lara, 12 déc.) : bouton dans l'en-tête sur téléphone, encart sur l'accueil, note en bas du résultat partout. */
 .avisbtn { display: none; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 11px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; }
