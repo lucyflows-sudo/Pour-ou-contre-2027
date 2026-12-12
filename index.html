@@ -459,6 +459,19 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
   .jeunes > p { display: none; }
   .tiles.two .tile small { font-size: .76rem; }
 }
+
+/* Thèmes en bandeau de pastilles sous l'en-tête */
+.tiles.thband { display: flex; flex-wrap: wrap; gap: 8px; }
+.thband .tile { width: auto; padding: 7px 14px 7px 7px; border-radius: 999px; }
+.thband .tile small { display: none; }
+.thband .tile .ico { width: 30px; height: 30px; border-radius: 50%; }
+.thband .tile .ico svg { width: 17px; height: 17px; }
+@media (max-width: 640px) {
+  .tiles.thband { flex-wrap: nowrap; overflow-x: auto; margin: 6px -16px 0; padding: 4px 16px 8px; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+  .tiles.thband::-webkit-scrollbar { display: none; }
+  .thband .tile { flex: none; scroll-snap-align: start; }
+  .thband .tile .ico { width: 28px; height: 28px; }
+}
 </style>
 
 <div class="wrap">
@@ -2825,16 +2838,16 @@ function homeView() {
       <button class="cta" data-go="p" data-key="e-p">${n ? "Reprendre mon baromètre" : "Faire mon baromètre"}</button>
       <p class="hint">${n ? esc(countText(n)) + "." : P.length + " mesures, pour ou contre. Les candidats ne sont pas nommés pendant les choix."}</p>
     </section>
+    <section class="hub" aria-labelledby="h-th">
+      <h3 id="h-th">Explorer par thème</h3>
+      <div class="tiles thband">${THEMES.map((t) => { const k = P.filter((p) => p.theme === t.id).length; return `<button class="tile" data-go="t-${t.id}" data-key="e-t-${t.id}" aria-label="${esc(t.name)}, ${k} mesure${k > 1 ? "s" : ""} au baromètre">${ico(t.id)}<span class="tx"><b><span class="long">${esc(t.name)}</span><span class="short">${esc(TS[t.id])}</span></b><small>${k} mesure${k > 1 ? "s" : ""} au baromètre</small></span></button>`; }).join("")}</div>
+    </section>
     <section class="hub jeunes" aria-labelledby="h-jeu">
       <h3 id="h-jeu">18-25 ans, premier vote</h3>
       <p>Les démarches pour voter en 2027 (inscription, procuration, déroulement des deux tours), et une version du baromètre aux questions plus explicites, illustrées d'exemples tirés de la situation des étudiants, apprentis et jeunes actifs. Chaque fiche comporte en outre un encadré « Pour les 18-25 ans ».</p>
       <div class="tiles two"><button class="tile" data-go="vote" data-key="e-vote"><span class="tx"><b>Premier vote</b><small>S'inscrire avant le 12 mars 2027, voter, procuration</small></span></button><button class="tile" data-jeune="1" data-key="e-jeune"><span class="tx"><b>Baromètre 18-25 ans</b><small>Les mêmes ${P.length} mesures, avec un exemple concret</small></span></button></div>
     </section>
     ${datesBlock()}
-    <section class="hub" aria-labelledby="h-th">
-      <h3 id="h-th">Huit thèmes</h3>
-      <div class="tiles">${THEMES.map((t) => { const k = P.filter((p) => p.theme === t.id).length; return `<button class="tile" data-go="t-${t.id}" data-key="e-t-${t.id}">${ico(t.id)}<span class="tx"><b><span class="long">${esc(t.name)}</span><span class="short">${esc(TS[t.id])}</span></b><small>${k} mesure${k > 1 ? "s" : ""} au baromètre</small></span></button>`; }).join("")}</div>
-    </section>
     <section class="hub" aria-labelledby="h-ca">
       <h3 id="h-ca">${C.length} candidats <small>par ordre alphabétique</small></h3>
       <div class="tiles cands">${C.map((c) => `<button class="tile" data-go="c-${c.id}" data-key="e-c-${c.id}" aria-label="${esc(c.name)}, ${esc(pshort(c))}">${av(c, 40)}<span class="tx"><b>${esc(c.name)}</b><small>${esc(pshort(c))}</small></span></button>`).join("")}</div>
