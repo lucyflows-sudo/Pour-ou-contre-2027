@@ -594,6 +594,18 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .srch-fake:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .srch-fake + .hero { margin-top: 14px; }
 .shsite.solo { margin: 0 0 26px; }
+.sout { gap: 12px; }
+.sout-c { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 16px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); }
+.sout-c .n { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); }
+.sout-c h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.sout-c p { margin: 0 0 12px; }
+.sout-c > div { min-width: 0; }
+.sout-b { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 600; text-decoration: none; }
+.sout-cta { display: inline-flex; align-items: center; text-decoration: none; }
+.sout-hero p + p { margin-top: 8px; }
+.sout-a { color: var(--accent); font-weight: 600; font-size: .875rem; }
+.sout-line { margin: 14px 0 0; font-size: .875rem; color: var(--muted); }
+.sout-line a { color: var(--accent); font-weight: 600; }
 @media (max-width: 640px) {
   .hero { padding: 18px 16px; gap: 10px; border-radius: 20px; }
   .hero h2 { font-size: 1.5rem; line-height: 1.15; }
@@ -812,7 +824,7 @@ details.tdet > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; 
     <details class="fold apropos" id="a-propos"><summary><h2 id="a-propos-titre">À propos et mentions légales</h2></summary>
     <div class="foldb">
       <p><strong>Qui a fait ce site ?</strong> Ce site est une initiative citoyenne, indépendante et personnelle. Il part d'un constat : les programmes électoraux sont souvent difficiles d'accès, et leurs conséquences concrètes rarement expliquées. Il cherche à éclairer, mesure par mesure, ce que chaque proposition pourrait apporter au pays et changer dans la vie de chacun, afin d'aborder le scrutin de 2027 en connaissance de cause. Sa conception a bénéficié de l'appui d'outils d'intelligence artificielle. Chaque information renvoie à sa source ; malgré le soin apporté aux vérifications, des erreurs peuvent subsister.</p>
-      <p><strong>Indépendance.</strong> Ce site n'entretient aucun lien avec un parti, un candidat, un média ou une organisation, et ne reçoit aucun financement. Il ne formule aucune consigne de vote : le baromètre se borne à indiquer de quelles positions publiques on se rapproche.</p>
+      <p><strong>Indépendance.</strong> Ce site n'entretient aucun lien avec un parti, un candidat, un média ou une organisation, et ne reçoit aucun financement<span id="indep-don"></span>. Il ne formule aucune consigne de vote : le baromètre se borne à indiquer de quelles positions publiques on se rapproche.</p>
       <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'affiche aucune publicité. Sa fréquentation est mesurée avec GoatCounter, un outil sans cookie qui ne conserve ni l'adresse IP ni aucune donnée permettant d'identifier un visiteur : seuls des totaux anonymes sont gardés (pages vues, site de provenance, type d'appareil, et nombre de réponses « J'ai compris » ou « Je n'ai pas compris » données sous chaque explication). Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, et la police de caractères est fournie par Google Fonts.</p>
       <p><strong>Signaler une erreur ou proposer une amélioration.</strong> Un formulaire en ligne permet de le faire sans créer de compte ni donner son nom. Les propositions accompagnées d'une source sont examinées en priorité.</p>
       <p><a href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Ouvrir le formulaire de suggestions</a> · <button class="btn" type="button" id="fb-reopen">Afficher l'étiquette « Mon avis »</button></p>
@@ -821,6 +833,7 @@ details.tdet > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; 
       <p id="credits-photo"><strong>Crédits photo.</strong> Gabriel Attal : info.gouv.fr ; Delphine Batho : Wikimedia Commons ; Olivier Becht : info.gouv.fr ; Raphaël Glucksmann : Wikimedia Commons ; Marine Le Pen : Wikimedia Commons ; David Lisnard : Revue Politique ; Jean-Luc Mélenchon : Hans Lucas ; Édouard Philippe : Wikimedia Commons ; Natacha Polony : Le Parisien ; Bruno Retailleau : Sénat ; Teddy Riner : RTL ; Fabien Roussel : La Croix ; Marine Tondelier : franceinfo ; Dominique de Villepin : Wikimedia Commons ; Éric Zemmour : Wikimedia Commons. Photos recadrées et réduites pour ce site.</p>
       <p><strong>Hébergeur.</strong> GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
     </div></details>
+    <p class="sout-line"><a href="#soutenir">Soutenir le site</a> : le faire connaître, le corriger<span id="sout-don-txt"></span>.</p>
     <p class="seo-nav">Toutes les pages : <a href="https://monbarometre2027.fr/candidats/">Candidats</a> · <a href="https://monbarometre2027.fr/themes/">Thèmes</a> · <a href="https://monbarometre2027.fr/mesures/">Mesures expliquées</a> · <a href="https://monbarometre2027.fr/premier-vote/">Premier vote</a> · <a href="https://monbarometre2027.fr/plan-du-site/">Plan du site</a></p>
   </footer>
 </div>
@@ -3485,6 +3498,52 @@ function voteView() {
     </section>`;
 }
 
+/* Page « Soutenir le site » (#soutenir, demande de Lara du 12 déc. 2026).
+   Aucun nom affiché. Le volet financier n'apparaît que lorsque DON_URL est renseigné
+   (page de contribution créée par l'éditrice) ; sans lui, la page ne propose que le partage et les signalements. */
+const DON_URL = "";
+S.spdon = ["Service-public.gouv.fr", "https://www.service-public.gouv.fr/particuliers/vosdroits/F426", "p"];
+const SOUT = {
+  intro: "Mon baromètre 2027 est gratuit, sans publicité ni compte à créer, et le restera. Il est conçu et tenu à jour à titre bénévole par un particulier, sans le concours d'aucune organisation.",
+  introDon: "Chacun peut contribuer à le faire vivre, à sa mesure : en le faisant connaître, en aidant à le corriger ou, pour qui le souhaite, par une contribution financière libre.",
+  introSans: "Chacun peut contribuer à le faire vivre, à sa mesure : en le faisant connaître ou en aidant à le corriger.",
+  usage: [
+    "Le nom de domaine monbarometre2027.fr, à renouveler chaque année. L'hébergement, assuré par GitHub Pages, est aujourd'hui gratuit.",
+    "Les outils indispensables au fonctionnement du site, lorsque leur offre gratuite ne suffit plus : formulaire de suggestions, mesure d'audience anonyme.",
+    "Le temps consacré à la vérification des sources et à la mise à jour des fiches, jusqu'au second tour."
+  ],
+  neutre: [
+    ["Aucune contrepartie.", "Une contribution n'ouvre aucun accès réservé : l'intégralité du site reste gratuite et identique pour tous.", ""],
+    ["Aucune influence sur le contenu.", "Les positions recensées, les explications, le calcul du baromètre et l'ordre alphabétique des candidats ne dépendent en rien des contributions reçues.", ""],
+    ["Aucun lien avec la campagne.", "Les contributions ne financent ni candidat, ni parti, ni campagne. Celles qui proviendraient d'un candidat, d'un parti ou d'une équipe de campagne sont refusées.", ""],
+    ["Pas de réduction d'impôt.", "La réduction d'impôt pour dons est réservée aux dons faits à des associations ou organismes d'intérêt général. Ce site étant édité par un particulier, une contribution n'y ouvre pas droit.", "spdon"]
+  ],
+  bilan: "Le montant total reçu et son emploi seront indiqués sur cette page après le second tour."
+};
+function soutView() {
+  const don = !!DON_URL;
+  const card = (n, t, p, btn) => `<div class="sout-c"><span class="n" aria-hidden="true">${n}</span><div><h3>${esc(t)}</h3><p>${esc(p)}</p>${btn}</div></div>`;
+  return `
+    <section class="hero sout-hero">
+      <h2 id="s-top">Soutenir le site</h2>
+      <p>${esc(SOUT.intro)}</p>
+      <p>${esc(don ? SOUT.introDon : SOUT.introSans)}</p>
+    </section>
+    <section class="hub sout" aria-label="Trois façons de soutenir le site">
+      ${card(1, "Le faire connaître", "Le site ne dispose d'aucun budget de communication : il ne se diffuse que de proche en proche. Un partage auprès d'amis, d'une classe ou d'une association compte davantage que tout le reste.", `<button type="button" class="shr-jump" data-shsite="1" data-key="s-share">${SHARE_IC}<span>Partager le site</span></button>`)}
+      ${card(2, "Aider à le corriger", "Une erreur, une source plus récente, une explication obscure : chaque signalement est examiné, en priorité lorsqu'il s'appuie sur une source. Aucun nom ni compte n'est demandé.", `<a class="sout-b" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Signaler une erreur ou proposer une source</a>`)}
+      ${don ? card(3, "Contribuer financièrement", "Une contribution libre, ponctuelle et entièrement facultative, du montant de votre choix. Le paiement est traité par une plateforme spécialisée : aucune coordonnée bancaire ne transite par ce site.", `<a class="cta sout-cta" href="${esc(DON_URL)}" target="_blank" rel="noopener">Faire une contribution</a>`) : ""}
+    </section>
+    ${don ? `<section class="hub inst" aria-labelledby="s-use"><h3 id="s-use">À quoi servent les contributions</h3><ul>${SOUT.usage.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p class="hint">${esc(SOUT.bilan)}</p></section>
+    <section class="hub inst" aria-labelledby="s-neu"><h3 id="s-neu">Ce qu'une contribution ne change pas</h3><ul>${SOUT.neutre.map(([b, t, s]) => `<li><b>${esc(b)}</b> ${esc(t)} ${s ? srcChips(s) : ""}</li>`).join("")}</ul></section>` : ""}
+    <section class="hub" aria-labelledby="s-merci"><h3 id="s-merci">Merci</h3><p>À toutes celles et ceux qui partagent ce site, signalent une erreur${don ? " ou contribuent à son fonctionnement" : ""} : c'est grâce à eux qu'il peut rester exact, indépendant et ouvert à tous.</p></section>`;
+}
+if (DON_URL) {
+  const a = document.getElementById("indep-don"), b = document.getElementById("sout-don-txt");
+  if (a) a.textContent = " de leur part ; il n'accepte que des contributions libres de lecteurs, sans contrepartie (voir « Soutenir le site »)";
+  if (b) b.textContent = " ou y contribuer";
+}
+
 /* Retour « J'ai compris / Je n'ai pas compris » sous chaque explication.
    Sur le site publié, chaque retour est compté comme un événement GoatCounter anonyme
    (compris/<id> ou incompris/<id>) ; un seul retour par mesure et par navigateur.
@@ -4437,7 +4496,7 @@ function homeView() {
       <p class="mxlink"><button class="btn" type="button" data-go="matrice" data-key="e-mx">Voir tous les candidats, thème par thème</button></p>
       <div class="tiles cands">${C.map((c) => `<button class="tile" data-go="c-${c.id}" data-key="e-c-${c.id}" aria-label="${esc(c.name)}, ${esc(pshort(c))}">${av(c, 40)}<span class="tx"><b>${esc(c.name)}</b><small>${esc(pshort(c))}</small></span></button>`).join("")}</div>
     </section>
-    <div class="shsite solo"><button type="button" class="shr-jump" data-shsite="1" data-key="e-shsite">${SHARE_IC}<span>Partager le site</span></button><span>Et toi, tu veux comprendre ? Fais passer à ton entourage.</span></div>
+    <div class="shsite solo"><button type="button" class="shr-jump" data-shsite="1" data-key="e-shsite">${SHARE_IC}<span>Partager le site</span></button><span>Et toi, tu veux comprendre ? Fais passer à ton entourage.</span><a class="sout-a" href="#soutenir" data-key="e-sout">Soutenir le site</a></div>
     <section class="hub" aria-labelledby="h-mes">
       <h3 id="h-mes">Comprendre une mesure</h3>
       <p>Les ${P.length} mesures du baromètre et ${ex.length - P.length} autres, chacune expliquée en clair avec ses sources.</p>
@@ -4475,7 +4534,7 @@ function renderBar() {
 
 function render() {
   renderBar();
-  document.getElementById("app").innerHTML = state.view === "home" ? homeView() : state.view === "vote" ? voteView() : state.view === "theme" ? themeView() : state.view === "cand" ? candView() : (state.sub === "res" ? resView() : choixView());
+  document.getElementById("app").innerHTML = state.view === "home" ? homeView() : state.view === "vote" ? voteView() : state.view === "sout" ? soutView() : state.view === "theme" ? themeView() : state.view === "cand" ? candView() : (state.sub === "res" ? resView() : choixView());
   if (lastFocus) {
     const el = document.querySelector(`[data-key="${lastFocus}"]`);
     if (el) el.focus({ preventScroll: true });
@@ -4607,6 +4666,7 @@ function buildIndex() {
   const pages = [["Faire mon baromètre", "44 mesures, pour ou contre", "barometre questionnaire quiz test", { go: "p" }],
     ["Baromètre 18-25 ans", "Questions plus explicites, avec des exemples", "jeunes etudiants apprentis primo votant", { jeune: 1 }],
     ["Premier vote", "S'inscrire, voter, procuration", "inscription listes electorales voter procuration bureau de vote premier vote jeunes", { go: "vote" }],
+    ["Soutenir le site", "Le faire connaître, le corriger, y contribuer", "soutenir soutien don dons contribuer contribution aider participer financer", { go: "soutenir" }],
     ["Les dates clés", "Parrainages, premier et second tour", "dates calendrier tour avril mai parrainages", { go: "accueil", jump: "h-dates" }],
     ["Limites de ce site", "À savoir avant de s'appuyer sur ce site", "limites sources fiabilite", { jump: "limites" }],
     ["À propos et mentions légales", "Qui a fait ce site, données personnelles", "a propos contact mentions legales editeur hebergeur", { jump: "a-propos" }]];
@@ -4747,6 +4807,7 @@ function route(fresh) {
   const backY = fresh !== true && history.state && typeof history.state.y === "number" ? history.state.y : null;
   if (h === "p") { state.view = "baro"; }
   else if (h === "vote") { state.view = "vote"; }
+  else if (h === "soutenir") { state.view = "sout"; }
   else if (h.startsWith("t-") && THEMES.some((t) => "t-" + t.id === h)) { state.view = "theme"; state.theme = h.slice(2); }
   else if (h.startsWith("c-") && C.some((c) => "c-" + c.id === h)) { state.view = "cand"; state.cand = h.slice(2); }
   else if (h === "matrice") { state.view = "cand"; state.cand = "__m"; state.fromMx = false; }
