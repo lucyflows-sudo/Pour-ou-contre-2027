@@ -4739,13 +4739,6 @@ function homeView() {
       </div>
       <p class="hint">Positions de ${C.length} candidats, toutes sourcées. Les candidats ne sont pas nommés pendant les choix. Aucune recommandation de vote.</p>
     </section>
-    <section class="avis-home" aria-labelledby="h-avis">
-      <h3 id="h-avis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Y voyez-vous plus clair ?</h3>
-      <p>Notez votre visite de 1 à 5, anonymement. Vos remarques guideront les prochaines améliorations.</p>
-      <div class="stars" role="group" aria-label="Note de 1 à 5"><a href="https://tally.so/r/jeBMNa?note=1" target="_blank" rel="noopener" aria-label="1 sur 5">1</a><a href="https://tally.so/r/jeBMNa?note=2" target="_blank" rel="noopener" aria-label="2 sur 5">2</a><a href="https://tally.so/r/jeBMNa?note=3" target="_blank" rel="noopener" aria-label="3 sur 5">3</a><a href="https://tally.so/r/jeBMNa?note=4" target="_blank" rel="noopener" aria-label="4 sur 5">4</a><a href="https://tally.so/r/jeBMNa?note=5" target="_blank" rel="noopener" aria-label="5 sur 5">5</a></div>
-      <a class="fb-link" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou une correction</a>
-      <p class="sout-cta-line">Vos retours sont ce qui fait progresser ce site. <a href="#soutenir" data-key="e-sout">Soutenir le site</a></p>
-    </section>
     <section class="hub" aria-labelledby="h-th">
       <h3 id="h-th">Explorer par thème</h3>
       <div class="tiles thband">${THEMES.map((t) => { const k = P.filter((p) => p.theme === t.id).length; return `<button class="tile" data-go="t-${t.id}" data-key="e-t-${t.id}" aria-label="${esc(t.name)}, ${k} mesure${k > 1 ? "s" : ""} au baromètre">${ico(t.id)}<span class="tx"><b><span class="long">${esc(t.name)}</span><span class="short">${esc(TS[t.id])}</span></b><small>${k} mesure${k > 1 ? "s" : ""} au baromètre</small></span></button>`; }).join("")}</div>
@@ -4763,6 +4756,7 @@ function homeView() {
         ${THEMES.map((th) => { const ps = ex.filter((p) => p.theme === th.id); return ps.length ? `<h4 class="tag mh">${esc(th.name)}</h4><ul class="mlist">${ps.map((p) => `<li><button class="rowb" data-measure="${p.id}" data-key="m-${p.id}"><span>${esc(p.text)}${OUT.has(p.id) ? " (hors baromètre)" : ""}</span></button></li>`).join("")}</ul>` : ""; }).join("")}
       </details>
     </section>
+    <p class="sout-cta-line">Vos retours sont ce qui fait progresser ce site. <a href="#soutenir" data-key="e-sout">Soutenir le site</a></p>
     ${instBlock()}`;
 }
 
