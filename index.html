@@ -279,6 +279,14 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .g-a { color: var(--accent); }
 .unk { margin: 12px 0 0; font-size: .85rem; color: var(--muted); }
 .reset { margin: 18px 0 0; }
+.rst { margin: 14px 0 0; max-width: 780px; }
+.rst [hidden] { display: none !important; }
+.rst .rst-go { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--surface); color: var(--accent); font-weight: 600; text-decoration: none; }
+.rst-ok { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow); }
+.rst-ok p { margin: 0 0 10px; font-weight: 600; }
+.rst-b { display: flex; flex-wrap: wrap; gap: 8px; }
+.rst-b .btn { padding: 8px 16px; border: 1.5px solid var(--accent); border-radius: 999px; text-decoration: none; font-weight: 600; background: var(--surface); }
+.rst-b .rst-yes { background: var(--accent); color: #fff; }
 .ex { border-top: 1px solid var(--line); padding-top: 10px; min-width: 0; }
 .ex summary { cursor: pointer; font-weight: 600; width: fit-content; color: var(--accent); }
 .ex summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -3189,6 +3197,27 @@ function pickView() {
       <div class="vchoice"><button type="button" data-jeune="0" data-key="j-0"><b>Version tous publics</b><small>Les ${P.length} mesures, énoncées telles que les programmes les formulent.</small></button><button type="button" class="j" data-jeune="1" data-key="j-1"><span class="badge">Premier vote</span><b>Version 18-25 ans</b><small>Questions explicitées, chacune illustrée par un exemple sourcé : étudiant, apprenti, jeune actif.</small></button></div>
     </section>`;
 }
+/* « Recommencer le baromètre » : en haut des questions et du résultat, et en bas ; confirmation dans la page, sans fenêtre. */
+function restartBox(where) {
+  const n = responded();
+  if (!n) return "";
+  return `<div class="rst rst-${where}"><button class="btn rst-go" type="button" data-restart="ask" data-key="rst-${where}"><span aria-hidden="true">↺</span> Recommencer le baromètre</button><div class="rst-ok" hidden role="alert"><p>Effacer ${n > 1 ? "les " + n + " réponses enregistrées" : "la réponse enregistrée"} et repartir de la première question ?</p><div class="rst-b"><button class="btn rst-yes" type="button" data-restart="yes">Oui, tout effacer</button><button class="btn" type="button" data-restart="no">Annuler</button></div></div></div>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-restart]");
+  if (!b) return;
+  const box = b.closest(".rst"), ok = box.querySelector(".rst-ok"), go = box.querySelector(".rst-go");
+  if (b.dataset.restart === "ask") { ok.hidden = false; go.hidden = true; ok.querySelector(".rst-yes").focus({ preventScroll: true }); const r = ok.getBoundingClientRect(); if (r.bottom > innerHeight - 110) scrollBy({ top: r.bottom - innerHeight + 120 }); return; }
+  if (b.dataset.restart === "no") { ok.hidden = true; go.hidden = false; go.focus(); return; }
+  state.ans = {};
+  save();
+  state.sub = "choix";
+  lastFocus = "sub-choix";
+  render();
+  window.scrollTo({ top: 0 });
+  toContent();
+});
+
 function choixView() {
   if (!state.jeuneSet && !pendingMeasure) return pickView();
   const n = responded();
@@ -3196,6 +3225,7 @@ function choixView() {
     <div class="head">
       <h2>Mes priorités</h2>
       <div class="seg" role="group" aria-label="Version du baromètre"><button class="chip" data-jeune="0" data-key="j-0" aria-pressed="${!state.jeune}">Version tous publics</button><button class="chip" data-jeune="1" data-key="j-1" aria-pressed="${!!state.jeune}">Version 18-25 ans</button></div>
+      ${restartBox("haut")}
       ${state.jeune ? `<p class="jnote">Version 18-25 ans : les mêmes ${P.length} mesures, formulées de façon plus explicite, chacune avec un exemple concret et sourcé. Les réponses, les positions des candidats et le calcul du résultat sont identiques à ceux de la version tous publics ; le passage d'une version à l'autre conserve les réponses. Pour un premier vote, les démarches sont rassemblées dans <a href="#vote">Premier vote</a>.</p>` : ""}
       <p>${P.length} mesures tirées des programmes. Pour chacune, indique si tu es pour ou contre, ou choisis « Sans avis » ; touche à nouveau pour retirer ta réponse. Les mesures passées ou « sans avis » ne comptent pas dans le résultat. Sous chaque mesure, « Comprendre cette mesure » explique en clair ce qu'elle veut dire et ce qu'elle changerait concrètement ; les chiffres officiels et les sources sont en dessous, pour vérifier.</p>
       <p>Les candidats ne sont volontairement pas nommés à cette étape, pour que tu juges la mesure et non la personne. Ils apparaissent dans le résultat, avec leurs sources.</p>
@@ -3206,7 +3236,7 @@ function choixView() {
       const xs = PX.filter((p) => p.theme === th.id);
       return ps.length ? `<section class="qsec" id="qs-${th.id}" tabindex="-1" aria-labelledby="q-${th.id}"><h3 id="q-${th.id}" class="hh">${ico(th.id)}${esc(th.name)}</h3>${ps.map(propCard).join("")}${xs.length ? `<h4 class="tag mh">Pour aller plus loin, hors baromètre</h4>${xs.map(outCard).join("")}` : ""}</section>` : "";
     }).join("")}
-    <p class="reset"><button class="btn" id="reset" type="button">Effacer mes réponses</button></p>
+    ${restartBox("bas")}
     <div class="stick"><div class="prog" aria-hidden="true"><i id="progi" style="width:${(n / P.length * 100).toFixed(1)}%"></i></div><span id="count">${countText(n)}</span><button class="go-res" data-sub="res">Voir mon résultat</button></div>`;
 }
 
@@ -3302,7 +3332,7 @@ function mesView() {
 function resView() {
   const n = answered().length;
   if (!n) {
-    return `<div class="head"><h2>Mon résultat</h2><p>${neutral().length ? "Tu n'as répondu « sans avis » qu'à des mesures : elles ne comptent pas dans le calcul. Retourne dans « Mes choix » et indique pour ou contre sur quelques mesures." : "Tu n'as pas encore répondu. Retourne dans « Mes choix » et réponds à quelques mesures."}</p></div>`;
+    return `<div class="head"><h2>Mon résultat</h2><p>${neutral().length ? "Tu n'as répondu « sans avis » qu'à des mesures : elles ne comptent pas dans le calcul. Retourne dans « Mes choix » et indique pour ou contre sur quelques mesures." : "Tu n'as pas encore répondu. Retourne dans « Mes choix » et réponds à quelques mesures."}</p>${restartBox("res")}</div>`;
   }
   const rs = scoreAll();
   const ok = rs.filter((r) => r.ok), low = rs.filter((r) => !r.ok);
@@ -3313,6 +3343,7 @@ function resView() {
     <div class="head">
       <h2>Mon baromètre</h2>
       <p>D'après tes ${pl(n, "réponse")} pour ou contre : pour chaque candidat, la part de ses positions avec lesquelles tu es d'accord, parmi celles qui peuvent être comparées aux tiennes. Ce n'est pas une recommandation de vote.${neutral().length ? ` Réponses « sans avis » : ${neutral().length}, sans effet sur le calcul.` : ""}</p>
+      ${restartBox("res")}
       ${n < 8 ? `<p class="warn">Avec ${pl(n, "réponse")} seulement, le résultat est très fragile. Plus tu réponds, plus il est parlant.</p>` : ""}
     </div>
     <div class="rlist">
@@ -3333,7 +3364,7 @@ function resView() {
         <p>${C.length} candidats seulement sont couverts ; les autres candidats déclarés ne sont pas dans ce baromètre.</p>
       </div>
     </details>
-    <p class="reset"><button class="btn" id="reset" type="button">Effacer mes réponses</button></p>`;
+    ${restartBox("bas")}`;
 }
 
 /* Tableau → détail du candidat, ouvert. */
@@ -3810,13 +3841,6 @@ document.addEventListener("click", (e) => {
     lastFocus = "sub-" + state.sub;
     render();
     toContent();
-    return;
-  }
-  if (e.target.id === "reset") {
-    state.ans = {};
-    save();
-    lastFocus = "sub-" + state.sub;
-    render();
     return;
   }
   const tab = e.target.closest("[data-view]");
