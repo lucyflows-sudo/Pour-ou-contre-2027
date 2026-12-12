@@ -437,6 +437,26 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .cand-hero .row { display: flex; align-items: center; gap: 16px; }
 .cand-hero p { color: var(--ink); }
 .cand-hero .note { color: var(--muted); }
+.pf { border-top: 1px solid var(--line); padding-top: 10px; }
+.pf summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.pft { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.pft th, .pft td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.pft thead th { font-size: .75rem; color: var(--muted); font-weight: 600; }
+.pft th[scope="row"] { font-weight: 500; }
+.pft .pfq, .pft thead th:last-child { text-align: right; white-space: nowrap; color: var(--muted); }
+.pfb { display: flex; align-items: center; gap: 8px; }
+.pfb .mini { flex: 1; margin: 0; height: 6px; border-radius: 3px; }
+.pfb b { min-width: 1.2em; text-align: right; }
+.cand-hero .pfn, .pfn { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
+.pf .btn { margin-top: 10px; }
+.pfall { margin-top: 4px; }
+.pfg th, .pfg td { padding: 5px 1px; text-align: center; }
+.pfg th:last-child, .pfg td:last-child { padding-right: 8px; }
+.pfg th[scope="row"] { text-align: left; padding-left: 8px; font-size: .8rem; }
+.pfg thead .ico { width: 23px; height: 23px; border-radius: 7px; }
+.pfg thead .ico svg { width: 15px; height: 15px; }
+.pfc.hi { color: #fff; }
+.pfc { display: inline-grid; place-items: center; width: 23px; height: 24px; border-radius: 6px; font-size: .75rem; font-weight: 600; background: color-mix(in srgb, var(--accent) calc(var(--a) * 85%), var(--soft)); color: var(--ink); }
 
 .hero { margin: 22px 0 0; padding: 24px 20px; border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 17%, var(--surface)), var(--surface) 78%); box-shadow: var(--shadow); max-width: 780px; display: grid; gap: 12px; justify-items: start; }
 .hero h2 { font-size: clamp(1.85rem, 7.4vw, 2.7rem); line-height: 1.08; letter-spacing: -.02em; }
@@ -1514,6 +1534,40 @@ function solid(c) {
   return { n, m: f.length };
 }
 
+/* Profil par thème (demande de Lara, 12 décembre 2026) : critère objectif et vérifiable,
+   le nombre de positions sourcées recensées dans la fiche pour chaque thème, et le nombre de questions
+   du baromètre où sa position est documentée. Ce n'est pas le poids que le candidat accorde au thème. */
+const nFacts = (c, t) => (c.t[t] || []).filter((f) => f[1]).length;
+const nBaro = (c, t) => P.filter((p) => p.theme === t && p.st[c.id]).length;
+const PFMAX = () => Math.max(1, ...C.flatMap((c) => THEMES.map((t) => nFacts(c, t.id))));
+const PF_NOTE = "Ce profil compte les positions sourcées recensées sur ce site pour chaque thème, ainsi que les questions du baromètre où la position du candidat est documentée. Il reflète l'état de la documentation disponible, et non le poids que le candidat accorde lui-même à chaque thème : un programme complet peut aborder d'autres sujets, et un candidat peu documenté paraît moins engagé qu'il ne l'est.";
+function profileBlock(c) {
+  const mx = PFMAX();
+  const rows = THEMES.map((t) => ({ t, f: nFacts(c, t.id), b: nBaro(c, t.id), q: P.filter((p) => p.theme === t.id).length }));
+  return `<details class="pf"><summary>Profil par thème : où ses positions sont les plus documentées</summary>
+    <table class="pft"><thead><tr><th scope="col">Thème</th><th scope="col">Positions recensées</th><th scope="col"><abbr title="Questions du baromètre où sa position est documentée">Baromètre</abbr></th></tr></thead><tbody>
+    ${rows.map((r) => `<tr><th scope="row"><button class="rj" type="button" data-pfj="sec-${r.t.id}">${esc(TS[r.t.id] || r.t.name)}</button></th><td><span class="pfb"><span class="mini" aria-hidden="true"><i style="width:${(r.f / mx * 100).toFixed(1)}%"></i></span><b>${r.f}</b></span></td><td class="pfq">${r.b}/${r.q}</td></tr>`).join("")}
+    </tbody></table>
+    <p class="pfn">${esc(PF_NOTE)}</p>
+    <button class="btn" type="button" data-pfall="1">Comparer les ${C.length} candidats par thème</button>
+    <div class="pfall" hidden></div>
+  </details>`;
+}
+/* Vue comparative : une ligne par candidat (ordre alphabétique), une colonne par thème ; nombre de positions recensées. */
+function profileGrid() {
+  const mx = PFMAX();
+  return `<div class="rtw"><table class="rtab pfg"><caption>Positions sourcées recensées, par candidat et par thème</caption><thead><tr><th scope="col">Candidat</th>${THEMES.map((t) => `<th scope="col"><abbr title="${esc(t.name)}">${ico(t.id)}</abbr></th>`).join("")}</tr></thead><tbody>
+    ${C.map((c) => `<tr><th scope="row"><button class="rj" type="button" data-go="c-${c.id}">${esc(c.name.split(" ").slice(-1)[0] === "Pen" ? "Le Pen" : c.name.split(" ").slice(-1)[0] === "Villepin" ? "de Villepin" : c.name.split(" ").slice(-1)[0])}</button></th>${THEMES.map((t) => { const f = nFacts(c, t.id); return `<td><span class="pfc${f / mx > .55 ? " hi" : ""}" style="--a:${(f / mx).toFixed(2)}" aria-label="${esc(t.name)} : ${f}">${f}</span></td>`; }).join("")}</tr>`).join("")}
+    </tbody></table></div>
+    <p class="pfn">Colonnes, dans l'ordre : ${THEMES.map((t) => esc(TS[t.id] || t.name)).join(", ")}. Plus la case est foncée, plus le site recense de positions sourcées. Toucher un nom ouvre la fiche.</p>`;
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-pfall]");
+  if (a) { const box = a.parentElement.querySelector(".pfall"); if (box.hidden) { box.innerHTML = profileGrid(); box.hidden = false; a.textContent = "Masquer la comparaison"; } else { box.hidden = true; a.textContent = `Comparer les ${C.length} candidats par thème`; } return; }
+  const j = e.target.closest("[data-pfj]");
+  if (j) tocGo(document.getElementById(j.dataset.pfj));
+});
+
 function candView() {
   const c = C.find((x) => x.id === state.cand);
   const sd = solid(c);
@@ -1522,6 +1576,7 @@ function candView() {
       <div class="row">${av(c, 68)}<div class="who"><h2>${esc(c.name)}</h2>${pill(c)}${c.party !== pshort(c) ? `<span class="party">${esc(c.party)}</span>` : ""}</div></div>
       <p>${esc(c.status)} ${c.sources ? srcChips(c.sources.join(",")) : ""}</p>
       <p class="note">Solidité : ${sd.n} fait${sd.n > 1 ? "s" : ""} sur ${sd.m} appuyé${sd.n > 1 ? "s" : ""} par au moins une source de presse ; les autres ne reposent que sur des comparateurs. Données recoupées le ${esc(c.maj || "8 novembre 2026")}.</p>
+      ${profileBlock(c)}
     </div>
     ${jumpRow("Aller à un thème", THEMES.map((th) => ["sec-" + th.id, TS[th.id], th.name]))}
     <div class="sections">
