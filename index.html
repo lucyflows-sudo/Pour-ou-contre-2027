@@ -295,6 +295,17 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .jeu { border-left: 3px solid var(--accent); padding-left: 12px; }
 .qx { margin: 6px 0 0; color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
 .qo { margin: 6px 0 0; font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+.uses { display: grid; gap: 8px; width: 100%; }
+.uses button { font: inherit; cursor: pointer; text-align: left; display: grid; grid-template-columns: 40px 1fr; gap: 2px 12px; align-items: center; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); min-height: 48px; }
+.uses button:hover { border-color: var(--accent); }
+.uses button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.uses .n { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); }
+.uses b { font-size: 1rem; }
+.uses small { color: var(--muted); font-size: .85rem; line-height: 1.3; }
+.uses button.main { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); box-shadow: 0 8px 20px -10px var(--accent); }
+.uses button.main small { color: color-mix(in srgb, var(--accent-fg) 85%, transparent); }
+.uses button.main .n { background: color-mix(in srgb, var(--accent-fg) 20%, transparent); color: var(--accent-fg); }
+@media (min-width: 720px) { .uses { grid-template-columns: repeat(3, 1fr); } .uses button { align-items: center; align-content: start; gap: 8px 12px; } .uses .n { grid-row: auto; } .uses small { grid-column: 1 / -1; } }
 .pick { margin: 18px 0; padding: 18px 16px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); display: grid; gap: 12px; max-width: 640px; }
 .pick h2 { font-size: 1.35rem; margin: 0; }
 .pick p { margin: 0; color: var(--muted); }
@@ -3400,9 +3411,12 @@ function homeView() {
     <button class="srch-fake" type="button" data-srch="1" data-key="e-srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Rechercher un candidat, une mesure, un mot…</span></button>
     <section class="hero">
       <h2>Décrypter les programmes, mesure par mesure, et découvrir de quel candidat on se sent le plus proche.</h2>
-      <p>Les positions de ${C.length} candidats sur huit thèmes, chacune avec sa source. Pour chaque mesure du baromètre : ce qu'elle veut dire en clair, ce qu'elle changerait concrètement pour moi, puis les chiffres officiels. Aucune recommandation de vote.</p>
-      <button class="cta" data-go="p" data-key="e-p">${n ? "Reprendre mon baromètre" : "Faire mon baromètre"}</button>
-      <p class="hint">${n ? esc(countText(n)) + "." : P.length + " mesures, pour ou contre. Les candidats ne sont pas nommés pendant les choix."}</p>
+      <div class="uses" role="group" aria-label="Ce que permet ce site">
+        <button class="main" type="button" data-go="p" data-key="e-p"><span class="n" aria-hidden="true">1</span><b>${n ? "Reprendre mon baromètre" : "Faire le baromètre"}</b><small>${n ? esc(countText(n)) + "." : P.length + " mesures, pour ou contre : voir de quel candidat on se sent le plus proche."}</small></button>
+        <button type="button" data-uses="h-mes" data-key="e-mes"><span class="n" aria-hidden="true">2</span><b>Comprendre les mesures</b><small>Chacune expliquée en clair, avec ce qu'elle changerait et ses sources.</small></button>
+        <button type="button" data-go="vote" data-key="e-vote0"><span class="n" aria-hidden="true">3</span><b>Préparer son vote</b><small>Inscription avant le 12 mars 2027, procuration, déroulement des deux tours.</small></button>
+      </div>
+      <p class="hint">Positions de ${C.length} candidats, toutes sourcées. Les candidats ne sont pas nommés pendant les choix. Aucune recommandation de vote.</p>
     </section>
     <section class="hub" aria-labelledby="h-th">
       <h3 id="h-th">Explorer par thème</h3>
@@ -3527,6 +3541,14 @@ document.addEventListener("click", (e) => {
   const tab = e.target.closest("#toc-tab");
   if (tab) { if (document.getElementById("toc").hidden) openToc(); else closeToc(true); return; }
   if (e.target.closest("#toc-close")) { closeToc(true); return; }
+  const us = e.target.closest("[data-uses]");
+  if (us) {
+    const h = document.getElementById(us.dataset.uses);
+    const d = h && h.parentElement.querySelector("details");
+    if (d) d.open = true;
+    tocGo(h);
+    return;
+  }
   const it = e.target.closest("[data-toc]");
   if (it) {
     closeToc(false);
