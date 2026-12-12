@@ -2389,7 +2389,7 @@ Object.assign(S, {
   psrf: ["Public Sénat, regroupement familial", "https://www.publicsenat.fr/actualites/politique/loi-immigration-comment-le-senat-veut-limiter-le-regroupement-familial", "p"],
   qoq: ["Assemblée nationale, question 6440 (OQTF)", "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE6440.pdf", "p"],
   ccr: ["Public Sénat (Cour des comptes, coût d'un retour à 62 ans, 5 mars 2025)", "https://www.publicsenat.fr/actualites/emploi/retraites-si-vous-abrogez-la-reforme-de-2023-cest-10-milliards-deuros-de-plus-quil-faut-trouver-souligne-pierre-moscovici", "p"],
-  psm: ["Public Sénat (coût de la suspension de la réforme, 23 octobre 2025)", "https://www.publicsenat.fr/actualites/economie/suspension-de-la-reforme-des-retraites-lestimation-du-cout-encore-incertaine-selon-amelie-de-montchalin", "p"],
+  psus: ["Public Sénat (coût de la suspension de la réforme, 23 octobre 2025)", "https://www.publicsenat.fr/actualites/economie/suspension-de-la-reforme-des-retraites-lestimation-du-cout-encore-incertaine-selon-amelie-de-montchalin", "p"],
   nzu: ["NosParlementaires, taxe Zucman", "https://nosparlementaires.fr/actualites/impot-plancher-2-ultrariches-taxe-zucman-parlement", "c"],
   unedic: ["France Travail, durée d'indemnisation (avril 2025)", "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2025/06/10/Dure-dindemnisation_uid_6847e575cd5df.pdf", "p"],
   insir: ["Insee, note de conjoncture (impôt sur le revenu)", "https://www.insee.fr/fr/statistiques/fichier/8684409/ndc-dec-2025-ecl-IRPP.pdf", "p"],
@@ -3477,6 +3477,368 @@ document.addEventListener("click", (e) => {
 // rows : [catégorie, sens ("up" hausse, "down" baisse, "eq" inchangé, "nc" non chiffré), texte, sources].
 // Ton neutre : aucune couleur de jugement ; « non chiffré » plutôt qu'une extrapolation.
 const CQ = {
+  "ret-capi": {
+    pour: ["Qu'une partie de la retraite vienne d'une épargne placée sur les marchés financiers, en plus de la répartition.", "cor25"],
+    contre: ["Garder un système fondé sur la répartition : les cotisations des actifs paient directement les pensions.", "cor25"],
+    rows: [
+      ["Cotisations des actifs", "up", "Pendant la transition : payer à la fois les pensions actuelles et sa propre épargne, sauf si l'État ou les retraités prennent une part de la charge.", "cor25"],
+      ["Montant de la pension", "nc", "Plus haut si les marchés montent, plus bas s'ils chutent ; le risque est porté par chacun. Montant non chiffré ici.", "cor25"],
+      ["Budget de l'État", "nc", "Part concernée, caractère obligatoire ou volontaire et coût : non chiffrés ici.", ""]
+    ]
+  },
+  "ret-65": {
+    pour: ["Porter l'âge légal à 65 ans ou plus, au-delà des 64 ans de la réforme de 2023.", "sps"],
+    contre: ["S'en tenir à 64 ans au plus (ou revenir en arrière).", "sps"],
+    rows: [
+      ["Âge de départ", "up", "Au moins un an plus tard que la loi actuelle, hors départs anticipés (calcul indicatif : 65 − 64).", "sps"],
+      ["Départs anticipés", "eq", "Carrières longues, handicap, inaptitude : des départs plus tôt resteraient possibles selon les projets, par exemple entre 60 et 64 ans dans celui d'Édouard Philippe.", "eu,jdn"],
+      ["Pensions, déficit", "nc", "Effet sur le montant des pensions et sur les comptes des retraites : non chiffré ici.", ""]
+    ]
+  },
+  "ret-duree": {
+    pour: ["Supprimer l'âge légal unique : chacun part quand il le souhaite, avec une pension qui en dépend.", "cap,sa"],
+    contre: ["Garder deux conditions : un âge légal minimal et une durée de cotisation pour le taux plein.", "sps"],
+    rows: [
+      ["Âge de départ", "info", "Libre : plus tôt ou plus tard selon le choix de chacun.", "cap,fh16"],
+      ["Montant de la pension", "down", "Plus basse en cas de départ tôt (décote), plus haute en cas de départ tard (surcote).", "cap,sa"],
+      ["Niveau des décotes", "nc", "Âge plancher éventuel et montant des décotes : non chiffrés ici.", ""]
+    ]
+  },
+  "ret-min": {
+    pour: ["Garantir une pension d'au moins 1 000 € par mois à chaque retraité.", "ei,neEC"],
+    contre: ["Garder le minimum actuel : l'Aspa, sous condition de ressources, jusqu'à 1 043,59 € brut par mois pour une personne seule.", "spaspa"],
+    rows: [
+      ["Petites retraites", "up", "Un montant garanti pour les retraités aux faibles revenus ; conditions selon le projet (avec ou sans condition de ressources).", "spaspa"],
+      ["Héritiers", "nc", "Aujourd'hui, l'Aspa peut être récupérée sur la succession au-delà de 108 586 € ; le sort de cette règle dépend du projet.", "spaspa"],
+      ["Budget de l'État", "nc", "Coût non chiffré ici.", ""]
+    ]
+  },
+  "ret-pen": {
+    pour: ["Élargir les départs anticipés pour les salariés exposés à des métiers pénibles.", "spc2p"],
+    contre: ["Garder le compte pénibilité actuel : 6 facteurs de risque, 4 points par an et par facteur.", "spc2p"],
+    rows: [
+      ["Âge de départ", "down", "Plus tôt pour les salariés exposés : par exemple entre 60 et 64 ans dans le projet d'Édouard Philippe.", "eu,jdn"],
+      ["Métiers concernés", "nc", "La liste des métiers et l'âge exact dépendent du projet.", ""],
+      ["Budget des retraites", "nc", "Coût non chiffré ici.", ""]
+    ]
+  },
+  "san-100": {
+    pour: ["Que l'Assurance maladie rembourse à 100 % les soins prescrits.", "cns"],
+    contre: ["Garder le partage actuel entre Sécurité sociale, mutuelles et patients.", "cns"],
+    rows: [
+      ["Pouvoir d'achat", "up", "Le reste à charge (292 € par personne et par an en moyenne) tomberait vers zéro pour les soins concernés.", "cns"],
+      ["Mutuelle", "nc", "Elle rembourse aujourd'hui 475 € par personne et par an ; son rôle diminuerait, l'effet sur son prix n'est pas chiffré.", "cns"],
+      ["Cotisations, impôts", "up", "La charge passerait à la Sécurité sociale, donc aux cotisations, aux impôts ou à des économies ailleurs. Montant non chiffré ici.", "cns"]
+    ]
+  },
+  "san-hop": {
+    pour: ["Recruter beaucoup plus de soignants dans les hôpitaux publics.", "es24"],
+    contre: ["Ne pas lancer de recrutement massif, au vu des comptes des hôpitaux.", "es24"],
+    rows: [
+      ["Services publics", "up", "Plus de personnel dans les hôpitaux, si les recrutements réussissent ; l'effet sur l'attente n'est pas mesuré.", "es24"],
+      ["Dépenses publiques", "up", "Plus de salaires pour des hôpitaux déjà en déficit (2,9 Md€ en 2024). Coût non chiffré ici.", "es24"],
+      ["Emploi", "up", "Plus de postes ouverts dans ces métiers ; nombre non chiffré ici.", ""]
+    ]
+  },
+  "san-cs": {
+    pour: ["Ouvrir plus de centres de santé et de maisons de santé où les soignants exercent ensemble.", "btsan"],
+    contre: ["Ne pas en faire une priorité nationale.", "btsan"],
+    rows: [
+      ["Accès aux soins", "up", "Plus de chances de trouver un médecin près de chez soi, surtout là où il en manque ; effet non mesuré.", ""],
+      ["Repère", "info", "1 740 maisons de santé et 455 centres de santé en 2021 (chiffres anciens).", "btsan"],
+      ["Dépenses publiques", "nc", "Aides à l'installation et nombre de structures : non chiffrés ici.", ""]
+    ]
+  },
+  "san-ars": {
+    pour: ["Supprimer les agences régionales de santé, qui organisent les soins dans chaque région.", "bars11"],
+    contre: ["Garder les ARS.", "bars11"],
+    rows: [
+      ["Dépenses publiques", "nc", "Économies attendues non chiffrées ; dernier repère : 1,14 Md€ de fonctionnement et 9 330 agents (2011).", "bars11"],
+      ["Services publics", "nc", "Qui reprend leurs missions (autorisations, crédits) : non précisé par les programmes consultés.", ""],
+      ["Impôts", "eq", "Pas d'effet direct sur l'impôt des foyers.", ""]
+    ]
+  },
+  "san-inst": {
+    pour: ["Limiter l'installation des médecins là où ils sont déjà nombreux.", "egoGA"],
+    contre: ["Laisser les médecins libres de s'installer où ils veulent.", "egoGA"],
+    rows: [
+      ["Accès aux soins", "nc", "Dans les zones qui manquent de médecins : l'espoir de délais plus courts, sans effet chiffré ici.", ""],
+      ["Médecins", "down", "Moins de liberté dans le choix du lieu d'installation.", "egoGA"],
+      ["Impôts, budget", "eq", "Pas d'effet direct sur l'impôt des foyers.", ""]
+    ]
+  },
+  "san-am": {
+    pour: ["Garder la loi de 2026 qui crée un droit à l'aide à mourir, sous conditions strictes.", "senAM"],
+    contre: ["L'abroger, ou soumettre la question à référendum.", "kohAM"],
+    rows: [
+      ["Personnes en fin de vie", "eq", "Le droit actuel resterait en place (dès 18 ans, maladie grave et incurable, souffrances insupportables).", "senAM"],
+      ["Impôts, budget", "eq", "Pas d'effet sur l'impôt ou le pouvoir d'achat.", ""]
+    ]
+  },
+  "edu-sal": {
+    pour: ["Augmenter nettement le salaire des enseignants.", "depp"],
+    contre: ["Ne pas engager de hausse générale au-delà des mesures en cours.", "depp"],
+    rows: [
+      ["Enseignants", "up", "Hausse des 2 920 € nets moyens (2 280 € pour un débutant) ; de combien dépend du projet.", "depp"],
+      ["Budget de l'État", "up", "Coût non chiffré ; repère : 64,5 Md€ hors pensions pour l'enseignement scolaire en 2026.", "sen26"],
+      ["Élèves", "nc", "Effet attendu : plus de candidats au métier ; non mesuré ici.", ""]
+    ]
+  },
+  "edu-rec": {
+    pour: ["Recruter plus d'enseignants et de personnels.", "sen26"],
+    contre: ["Suivre la baisse du nombre d'élèves : le budget 2026 prévoit 4 018 postes d'enseignants en moins.", "sen26"],
+    rows: [
+      ["Élèves", "nc", "Classes moins chargées ou plus de remplaçants ; effet non mesuré ici.", ""],
+      ["Budget de l'État", "up", "Nombre de postes et coût non chiffrés ici.", ""],
+      ["Repère", "info", "Environ 660 000 élèves de moins attendus d'ici 2029.", "sen26"]
+    ]
+  },
+  "edu-rs": {
+    pour: ["Interdire l'inscription sur les réseaux sociaux avant 15 ans.", "lcprs"],
+    contre: ["Ne pas imposer d'interdiction générale (le Conseil constitutionnel a censuré celle de 2026).", "ccrs"],
+    rows: [
+      ["Moins de 15 ans", "down", "Plus de compte sur les réseaux sociaux.", "lcprs"],
+      ["Tous les utilisateurs", "nc", "Une vérification d'âge pourrait concerner tout le monde ; ses garanties restent à définir.", "ccrs"],
+      ["Impôts, budget", "eq", "Pas d'effet sur l'impôt ou le pouvoir d'achat.", ""]
+    ]
+  },
+  "jeu-civ": {
+    pour: ["Rendre obligatoire un service civique ou une conscription pour toute une classe d'âge.", "sc"],
+    contre: ["Garder un service civique volontaire (6 à 12 mois, 620 € par mois).", "sc"],
+    rows: [
+      ["Jeunes", "up", "Une période obligatoire pour tous ; durée et contenu selon le projet.", ""],
+      ["Budget de l'État", "up", "Bien plus que les 135 000 places visées en 2026 ; coût non chiffré ici.", "sc"],
+      ["Études, emploi", "nc", "Effet sur les études et le premier emploi : non précisé.", ""]
+    ]
+  },
+  "jeu-16": {
+    pour: ["Permettre de voter dès 16 ans.", "eurVO"],
+    contre: ["Garder le droit de vote à 18 ans.", "senL2"],
+    rows: [
+      ["16-17 ans", "up", "Le droit de voter aux élections.", "eurVO"],
+      ["Impôts, budget", "eq", "Pas d'effet sur l'impôt ou le pouvoir d'achat.", ""]
+    ]
+  },
+  "edu-tenue": {
+    pour: ["Imposer une tenue commune à tous les élèves.", "bdtU"],
+    contre: ["Laisser le choix aux établissements (l'essai national a pris fin en 2026).", "bdtU"],
+    rows: [
+      ["Familles", "nc", "Une tenue à acheter ; pendant l'essai, l'État payait la moitié, jusqu'à 100 € par tenue. Partage du coût non chiffré ici.", "bdtU"],
+      ["Élèves", "nc", "L'évaluation de 2026 relève peu d'effets sur le comportement et les résultats.", "bdtU"],
+      ["Budget public", "nc", "Coût total non chiffré ici.", ""]
+    ]
+  },
+  "sec-pp": {
+    pour: ["Imposer une peine minimale pour certaines infractions, comme de 2007 à 2014.", "pp262"],
+    contre: ["Laisser le juge fixer chaque peine selon la situation (individualisation).", "pp262"],
+    rows: [
+      ["Personnes condamnées", "up", "Des peines plus lourdes dans certains cas ; le juge pourrait y déroger en motivant.", "pp262"],
+      ["Prisons", "nc", "Effet sur le nombre de détenus : non évalué.", ""],
+      ["Impôts, budget", "nc", "Coût non chiffré ici.", ""]
+    ]
+  },
+  "sec-min": {
+    pour: ["Ne plus diviser par deux la peine maximale des mineurs récidivistes de 13 à 17 ans.", "psm"],
+    contre: ["Garder la règle actuelle : au plus la moitié de la peine d'un adulte.", "psm"],
+    rows: [
+      ["Mineurs récidivistes", "up", "Peine maximale égale à celle d'un adulte ; par exemple 10 ans au lieu de 5 (calcul indicatif).", "psm"],
+      ["Adultes", "eq", "Pas d'effet direct.", "psm"],
+      ["Prisons, budget", "nc", "Non chiffré ici.", ""]
+    ]
+  },
+  "sec-prox": {
+    pour: ["Remettre des policiers qui patrouillent dans les quartiers et connaissent les habitants.", "cdc11"],
+    contre: ["Garder l'organisation actuelle des forces de l'ordre.", "cdc11"],
+    rows: [
+      ["Quartiers", "up", "Plus de présence visible d'agents ; effet sur la délinquance non mesuré.", ""],
+      ["Dépenses publiques", "nc", "Nombre de postes et coût non chiffrés ici.", ""]
+    ]
+  },
+  "sec-mo": {
+    pour: ["Mieux encadrer les contrôles d'identité, par exemple en gardant une trace de chacun.", "ddd"],
+    contre: ["Garder les règles actuelles des contrôles et du maintien de l'ordre.", "ddd"],
+    rows: [
+      ["Personnes contrôlées", "up", "Contrôle fondé sur l'un des 25 critères de discrimination interdit par la loi, et trace de chaque contrôle.", "ddd"],
+      ["Policiers", "up", "Plus d'obligations de traçabilité.", "ddd"],
+      ["Impôts, budget", "nc", "Coût non chiffré ici.", ""]
+    ]
+  },
+  "sec-pri": {
+    pour: ["Construire 20 000 à 30 000 nouvelles places de prison.", "kohPR"],
+    contre: ["Limiter le nombre de détenus par place plutôt que construire (régulation carcérale).", "kohPR"],
+    rows: [
+      ["Détenus", "down", "Moins de surpopulation : 143,3 % aujourd'hui, 178 % en maison d'arrêt.", "senPR"],
+      ["Budget de l'État", "up", "Coût de construction non chiffré ; un détenu coûte en moyenne 45 990 € par an.", "senPR"],
+      ["Délais", "nc", "Le plan de 2017 n'atteindra que 63 % de son objectif en 2030.", "senPR"]
+    ]
+  },
+  "sec-pm": {
+    pour: ["Donner plus de pouvoirs aux polices municipales et faciliter leur armement.", "kohPM"],
+    contre: ["Garder la règle actuelle : armement décidé par le maire avec l'accord du préfet.", "cncdh"],
+    rows: [
+      ["Communes", "up", "Agents aux pouvoirs élargis (relevés d'identité, amendes) ; près de 80 % déjà armés.", "kohPM,cncdh"],
+      ["Impôts locaux", "nc", "Coût pour les communes : non chiffré ici.", ""],
+      ["Délinquance", "nc", "Effet non chiffré ici.", ""]
+    ]
+  },
+  "imm-pn": {
+    pour: ["Inscrire dans la Constitution une priorité aux Français pour certaines aides.", "lcprn"],
+    contre: ["Garder l'égalité d'accès actuelle, que le Conseil constitutionnel protège.", "lcprn"],
+    rows: [
+      ["Étrangers en règle", "down", "Certaines aides refusées ou conditionnées ; lesquelles dépend du projet.", "lcprn"],
+      ["Français", "up", "Accès prioritaire à des aides dont la liste n'est pas définie.", ""],
+      ["Budget de l'État", "nc", "Économies non chiffrées ici.", ""]
+    ]
+  },
+  "imm-ds": {
+    pour: ["Supprimer le droit du sol, ou qu'il ne soit plus automatique.", "mayo"],
+    contre: ["Garder le droit actuel : un enfant né en France de parents étrangers peut devenir français à 18 ans.", "mayo"],
+    rows: [
+      ["Jeunes nés en France", "down", "Plus de nationalité de plein droit à 18 ans ; une autre procédure selon le projet.", "mayo"],
+      ["Impôts, budget", "eq", "Pas d'effet direct sur l'impôt ou le pouvoir d'achat.", ""]
+    ]
+  },
+  "imm-quota": {
+    pour: ["Plafonner le nombre de titres de séjour ou restreindre le regroupement familial.", "psi"],
+    contre: ["Garder les règles actuelles (384 230 premiers titres en 2025).", "psi"],
+    rows: [
+      ["Titres de séjour", "down", "Exemple : un plafond de 200 000 titres serait environ 48 % sous le niveau de 2025 (calcul indicatif).", "psi"],
+      ["Étudiants, entreprises", "down", "Moins de titres pour étudier ou travailler, s'ils entrent dans le plafond ; recruter à l'étranger plus difficile.", "psi"],
+      ["Budget, emploi", "nc", "Effets non chiffrés ici.", ""]
+    ]
+  },
+  "imm-reg": {
+    pour: ["Donner un titre de séjour aux travailleurs sans papiers.", "psi"],
+    contre: ["Garder les régularisations au cas par cas (28 610 en 2025).", "psi"],
+    rows: [
+      ["Travailleurs concernés", "up", "Un statut légal, un contrat déclaré et les droits qui vont avec.", ""],
+      ["Sécurité sociale", "nc", "Plus de cotisations et plus de prestations ; solde non chiffré ici.", ""],
+      ["Nombre de personnes", "nc", "Non établi par les sources officielles.", ""]
+    ]
+  },
+  "imm-exp": {
+    pour: ["Expulser systématiquement les étrangers délinquants ou sous obligation de quitter la France.", "qoq"],
+    contre: ["Garder les règles actuelles : 21 601 éloignements pour 129 833 obligations de quitter la France en 2024.", "qoq"],
+    rows: [
+      ["Éloignements", "up", "Plus d'expulsions, sous réserve de l'accord des pays d'origine.", "lcprn"],
+      ["Personnes en règle", "eq", "Pas d'effet direct.", ""],
+      ["Budget de l'État", "nc", "Coût (rétention, transports) non chiffré ici.", ""]
+    ]
+  },
+  "eco-smic": {
+    pour: ["Augmenter fortement le SMIC, par exemple à 1 700 € nets par mois.", "dre"],
+    contre: ["Garder les revalorisations habituelles (1 443 € nets par mois en 2026).", "dre"],
+    rows: [
+      ["Salariés au SMIC", "up", "Environ 18 % de plus dans l'exemple de 1 700 € (calcul indicatif), mais la prime d'activité baisse et l'impôt peut augmenter.", "dre,gex24"],
+      ["Employeurs", "up", "Coût du travail en hausse : ce sont eux qui paient d'abord le salaire.", "gex24"],
+      ["Budget de l'État", "up", "Allègements de cotisations plus coûteux : 4 à 19 Md€ selon les études pour un scénario 2024.", "jj,imt"],
+      ["Emploi", "down", "230 000 à 380 000 emplois perdus selon l'Institut Montaigne (scénario 2024) ; seule estimation de l'emploi trouvée ici.", "imt"]
+    ]
+  },
+  "eco-dep": {
+    pour: ["Réduire fortement les dépenses publiques (80 à 200 Md€ selon les projets).", "ei"],
+    contre: ["Ne pas réduire fortement les dépenses ; réduire le déficit autrement ou plus lentement.", "ins"],
+    rows: [
+      ["Déficit public", "down", "Repère : passer de 5,1 % à 3 % du PIB demande environ 2,1 points de PIB d'économies (calcul indicatif).", "ins"],
+      ["Services publics, aides", "down", "Chaque économie touche un service, une aide ou des postes ; lesquels dépend du projet.", ""],
+      ["Impôts", "nc", "Effet sur les impôts futurs : dépend du projet.", ""]
+    ]
+  },
+  "eco-chom": {
+    pour: ["Durcir les règles de l'assurance chômage ou du RSA.", "unedic,ftRSA"],
+    contre: ["Garder les règles actuelles : 6 mois travaillés sur 24 pour ouvrir un droit, 15 heures d'activité au RSA.", "unedic,ftRSA"],
+    rows: [
+      ["Chômeurs, allocataires", "down", "Indemnisation plus courte ou plus difficile à obtenir (aujourd'hui 18 mois au plus avant 55 ans).", "unedic"],
+      ["Dépenses publiques", "down", "Économies non chiffrées ici.", ""],
+      ["Emploi", "nc", "Effet sur le retour à l'emploi : non chiffré ici.", ""]
+    ]
+  },
+  "eco-imp": {
+    pour: ["Baisser les impôts des ménages, des familles ou des entreprises.", "insir"],
+    contre: ["Ne pas baisser les impôts tant que le déficit reste élevé (5,1 % du PIB).", "ins"],
+    rows: [
+      ["Pouvoir d'achat", "up", "Pour les foyers imposables ; un jeune à petit revenu paie souvent peu ou pas d'impôt sur le revenu.", "insir"],
+      ["Recettes de l'État", "down", "Repère : la réforme du barème a coûté 5,4 Md€ en 2020-2021.", "insir"],
+      ["Services publics", "nc", "Économies ou autres recettes à trouver ; non chiffrées ici.", "ins"]
+    ]
+  },
+  "eco-carb": {
+    pour: ["Baisser les taxes sur les carburants et l'énergie, par exemple de 40 centimes par litre.", "zmPR"],
+    contre: ["Garder les taxes actuelles.", "dgen"],
+    rows: [
+      ["Pouvoir d'achat", "up", "Plein moins cher pour les automobilistes ; montant selon le projet.", "zmPR"],
+      ["Recettes de l'État", "down", "Moins de recettes, à compenser ; montant non chiffré ici.", ""],
+      ["Climat", "nc", "Effet sur la consommation et les émissions : non chiffré ici.", ""]
+    ]
+  },
+  "eg-nuc": {
+    pour: ["Fermer progressivement les centrales nucléaires, en une vingtaine d'années.", "ref"],
+    contre: ["Garder et renouveler le parc nucléaire (six EPR2 prévus).", "vpn"],
+    rows: [
+      ["Électricité", "down", "Remplacer plus des deux tiers de la production (68,1 % en 2025).", "rte"],
+      ["Facture", "nc", "Effet sur le prix de l'électricité : non chiffré ici.", ""],
+      ["Climat", "nc", "Dépend de ce qui remplace le nucléaire ; l'électricité est déjà bas carbone à 95,2 %.", "rte"]
+    ]
+  },
+  "eg-enr": {
+    pour: ["Accélérer fortement le solaire, l'éolien et les autres renouvelables.", "ppe"],
+    contre: ["S'en tenir au rythme actuel, ou le ralentir.", "ppe"],
+    rows: [
+      ["Paysage local", "up", "Plus d'éoliennes et de panneaux solaires, dont 15 GW d'éolien en mer visés en 2035.", "ppe"],
+      ["Électricité", "up", "Part des renouvelables au-dessus des 27 % de 2025.", "rte"],
+      ["Facture", "nc", "Effet sur la facture : non chiffré ici.", ""]
+    ]
+  },
+  "eg-plan": {
+    pour: ["Financer par l'État un grand plan de rénovation et de transition, à hauteur de dizaines de milliards par an.", "ps23"],
+    contre: ["Ne pas engager un tel effort public.", "ps23"],
+    rows: [
+      ["Ménages", "up", "Plus d'aides pour rénover un logement ou changer de véhicule.", "ps23"],
+      ["Budget de l'État", "up", "Besoin estimé à 66 Md€ par an d'investissements en plus, dont environ la moitié pour l'État.", "ps23"],
+      ["Impôts, dette", "nc", "Financé par l'impôt ou l'emprunt ; partage non chiffré ici.", ""]
+    ]
+  },
+  "eg-co2": {
+    pour: ["Augmenter la taxe carbone ou taxer le carbone des produits importés.", "cdco2,cpTO"],
+    contre: ["Garder la taxe carbone gelée à 44,6 € par tonne depuis 2018.", "cdco2"],
+    rows: [
+      ["Pouvoir d'achat", "down", "Carburant, fioul et gaz plus chers ; montant non chiffré ici.", "cdco2"],
+      ["Ménages modestes", "nc", "Compensation possible si les recettes leur sont rendues, selon le projet.", "ppVI"],
+      ["Recettes de l'État", "up", "Montant non chiffré ici.", ""]
+    ]
+  },
+  "ins-6r": {
+    pour: ["Remplacer la Constitution de 1958 par une nouvelle.", "vpr"],
+    contre: ["Garder la Ve République, révisée 25 fois depuis 1958.", "vpr"],
+    rows: [
+      ["Vie quotidienne", "eq", "Pas d'effet direct sur l'impôt, la santé ou les retraites : c'est la façon de faire les lois qui change.", ""],
+      ["Pouvoirs", "nc", "Contenu selon le projet (Parlement, référendums, proportionnelle).", ""]
+    ]
+  },
+  "ins-ric": {
+    pour: ["Permettre aux citoyens de déclencher eux-mêmes un référendum.", "con"],
+    contre: ["Garder le référendum d'initiative partagée, qui exige un cinquième des parlementaires et un dixième des électeurs.", "con"],
+    rows: [
+      ["Citoyens", "up", "Lancer un référendum sans passer par les élus ; seuil de signatures selon le projet.", ""],
+      ["Impôts, budget", "eq", "Pas d'effet direct sur l'impôt ou le pouvoir d'achat.", ""]
+    ]
+  },
+  "ins-ue": {
+    pour: ["Ne pas appliquer certaines règles ou certains traités européens.", "sen168"],
+    contre: ["Continuer d'appliquer le droit européen comme aujourd'hui.", "sen168"],
+    rows: [
+      ["Vie quotidienne", "nc", "Dépend des règles visées, que les sources ne listent pas.", ""],
+      ["État", "nc", "Conflit avec la Cour de justice de l'Union ; la responsabilité de l'État peut être engagée.", "sen168"]
+    ]
+  },
+  "ins-voile": {
+    pour: ["Interdire le voile dans de nouveaux lieux (université, espace public ou pour les mineures).", "pspv"],
+    contre: ["Garder les règles actuelles (interdit à l'école depuis 2004, visage couvert interdit depuis 2010).", "pspv"],
+    rows: [
+      ["Femmes voilées", "down", "Moins de lieux où porter le voile, selon le projet.", "pspv"],
+      ["Impôts, budget", "eq", "Pas d'effet sur l'impôt ou le pouvoir d'achat.", ""]
+    ]
+  },
   "eco-fort": {
     pour: ["Créer un impôt minimum de 2 % par an sur les patrimoines de plus de 100 M€.", "nzu"],
     contre: ["Garder la fiscalité actuelle du patrimoine : impôt sur la fortune immobilière, taxe sur les holdings, contribution minimale sur les très hauts revenus.", "nzu"],
@@ -3494,7 +3856,7 @@ const CQ = {
       ["Âge de départ", "down", "Jusqu'à 2 ans plus tôt pour les personnes nées à partir de 1969 (calcul indicatif : 64 − 62).", "sps"],
       ["Déficit public", "up", "Environ 10,4 Md€ de déficit en plus en 2035, selon la Cour des comptes.", "ccr"],
       ["Cotisations, impôts, pensions", "nc", "Qui paie dépend du financement choisi (cotisations, impôts ou niveau des pensions) : non chiffré ici.", ""],
-      ["Repère", "info", "La pause actuelle de la réforme coûte environ 1,4 Md€ en 2027, payés notamment par des pensions revalorisées 0,9 point sous l'inflation et par une hausse de la taxe sur les mutuelles.", "psm"]
+      ["Repère", "info", "La pause actuelle de la réforme coûte environ 1,4 Md€ en 2027, payés notamment par des pensions revalorisées 0,9 point sous l'inflation et par une hausse de la taxe sur les mutuelles.", "psus"]
     ]
   },
   "imm-ame": {
@@ -3514,7 +3876,7 @@ function cqBlock(id) {
   if (!q) return "";
   const side = (k, lab) => q[k] ? `<p class="cqs"><b>${lab}</b> ${esc(q[k][0])} ${srcChips(q[k][1])}</p>` : "";
   const rows = q.rows.map(([cat, d, t, s]) => `<li class="cq-${d}"><span class="cqp" aria-label="${CQP[d][1]}">${CQP[d][0]}</span><div><b class="cqc">${esc(cat)}</b><span>${esc(t)} ${s ? srcChips(s) : ""}</span></div></li>`).join("");
-  return `<div class="exs cq"><h4>Ce que cela changerait pour vous</h4>${side("pour", "Être pour :")}${side("contre", "Être contre :")}<p class="cqh">Si la mesure était appliquée :</p><ul>${rows}</ul><p class="cqn">↑ hausse · ↓ baisse · = inchangé · ? non chiffré. Les flèches décrivent un sens, pas un jugement.</p></div>`;
+  return `<div class="exs cq"><h4>Ce que cela changerait pour vous</h4>${side("pour", "Être pour :")}${side("contre", "Être contre :")}<p class="cqh">Si la mesure était appliquée :</p><ul>${rows}</ul><p class="cqn">${["up", "down", "eq", "nc", "info"].filter((d) => q.rows.some((r) => r[1] === d)).map((d) => CQP[d].join(" ")).join(" · ")}. Les flèches décrivent un sens, pas un jugement.</p></div>`;
 }
 
 function explainBlock(id) {
