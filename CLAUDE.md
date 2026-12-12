@@ -48,7 +48,7 @@ Repères par nom (les numéros de ligne bougent) :
 ## Version 18-25 ans et premier vote (11 décembre 2026)
 - Demande de Lara : rendre le site utile aux 18-25 ans et aux primo-votants, dans un registre soutenu (jamais enfantin).
 - `EXJ[id]` : encadré « Pour les 18-25 ans » de chaque fiche (après « Pour moi, concrètement »), liste de `[texte, "sources"]`. Source vide `""` seulement pour une phrase sans fait (lacune, « non chiffré ici », absence d'effet propre).
-- `QJ[id] = [question, exemple, "sources"]` : baromètre version 18-25 ans, activé par le bouton « Version 18-25 ans » (`state.jeune`, `localStorage` `prog2027-jeune`). Mêmes mesures, positions et calcul ; réponses partagées ; la formulation d'origine reste affichée.
+- `QJ[id] = [question, exemple, "sources"]` : baromètre version 18-25 ans, activé par le bouton « Version 18-25 ans » (`state.jeune`, `localStorage` `prog2027-jeune`). Au premier lancement du baromètre (aucun choix enregistré), carte « Quelle version du baromètre ? » (`pickView()`, `state.jeuneSet`) : « Version tous publics » (nom choisi par Lara le 12 déc., remplace « Version standard ») ou « Version 18-25 ans ». Un lien direct vers une mesure saute cette carte. Mêmes mesures, positions et calcul ; réponses partagées ; la formulation d'origine reste affichée.
 - `VOTE` et `voteView()` : page « Premier vote » (`#vote`), six étapes sourcées (service-public.fr, info.gouv.fr). Décret de convocation non publié au 11 décembre 2026 : dates à revérifier.
 - Encart d'accueil `#h-jeu` vers la page et le baromètre 18-25 ans.
 
