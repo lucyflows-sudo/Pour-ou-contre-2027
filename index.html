@@ -554,13 +554,29 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .toc-tab#toc-tab { top: 38%; }
 .fb-wrap { position: fixed; right: 0; top: calc(38% + 86px); z-index: 6; display: grid; justify-items: end; gap: 4px; }
 .fb-wrap[hidden], .fb[hidden] { display: none; }
-/* Téléphone : les étiquettes latérales recouvraient le texte. La barre et la loupe suffisent ; la note passe en bas du résultat. */
-.avis-line { display: none; }
+/* Téléphone : les étiquettes latérales recouvraient le texte. « Mon avis » passe dans l'en-tête (bouton .avisbtn). */
 @media (max-width: 640px) {
   .toc-tab#toc-tab, .fb-wrap { display: none !important; }
-  .avis-line { display: block; margin: 22px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
-  .avis-line p { margin: 0 0 10px; font-weight: 600; }
 }
+/* « Mon avis » remis en avant (Lara, 12 déc.) : bouton dans l'en-tête sur téléphone, encart sur l'accueil, note en bas du résultat partout. */
+.avisbtn { display: none; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 11px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; }
+.avisbtn svg { width: 17px; height: 17px; fill: currentColor; stroke: none; }
+.avisbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.avisbtn:active { transform: scale(.96); }
+.avis-home { margin: 26px 0 0; max-width: 780px; padding: 16px; border-radius: var(--r); border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); box-shadow: var(--shadow); display: grid; gap: 10px; }
+.avis-home h3 { margin: 0; display: flex; align-items: center; gap: 8px; }
+.avis-home h3 svg { width: 20px; height: 20px; fill: var(--accent); flex: none; }
+.avis-home p { margin: 0; color: var(--muted); font-size: .92rem; }
+.avis-home .stars a { background: var(--surface); }
+.avis-home .fb-link { justify-self: start; }
+.avis-line { display: block; margin: 22px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); max-width: 780px; }
+.avis-line p { margin: 0 0 10px; font-weight: 600; }
+@media (max-width: 640px) {
+  .avisbtn { display: inline-flex; }
+  .topbtns { gap: 8px; }
+  .fb { top: auto; bottom: max(14px, env(safe-area-inset-bottom, 0px)); left: 12px; right: 12px; width: auto; transform: none; }
+}
+@media (max-width: 360px) { .avisbtn span { display: none; } .avisbtn { padding: 0; width: 40px; justify-content: center; } }
 .fb-wrap .fb-tab { position: static; transform: none; background: var(--surface); color: var(--accent); border-color: var(--line); }
 .fb-x { width: 26px; height: 26px; margin-right: 4px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: 1rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow); padding: 0; }
 .fb-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -740,6 +756,7 @@ details.tdet > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; 
     <div class="topr">
       <h1><a href="#accueil">Mon baromètre 2027</a></h1>
       <div class="topbtns">
+        <button class="avisbtn" id="fb-top" type="button" data-fb="1" aria-controls="fb" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Mon avis</span></button>
         <button class="themebtn" id="srchbtn" type="button" aria-label="Rechercher sur le site" title="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
         <button class="themebtn" id="themebtn" type="button" aria-label="Changer de mode d'affichage"></button>
       </div>
@@ -769,7 +786,7 @@ details.tdet > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; 
   </div>
   <div class="fb-wrap" id="fb-wrap" hidden>
     <button class="fb-x" type="button" id="fb-hide" aria-label="Masquer l'étiquette Mon avis">×</button>
-    <button class="toc-tab fb-tab" id="fb-tab" type="button" aria-controls="fb" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Mon avis</span></button>
+    <button class="toc-tab fb-tab" id="fb-tab" type="button" data-fb="1" aria-controls="fb" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Mon avis</span></button>
   </div>
   <div class="toc fb" id="fb" role="dialog" aria-labelledby="fb-t" hidden>
     <header><span id="fb-t">Ce site est-il utile ?</span><button type="button" id="fb-close" aria-label="Fermer">×</button></header>
@@ -4404,6 +4421,12 @@ function homeView() {
       </div>
       <p class="hint">Positions de ${C.length} candidats, toutes sourcées. Les candidats ne sont pas nommés pendant les choix. Aucune recommandation de vote.</p>
     </section>
+    <section class="avis-home" aria-labelledby="h-avis">
+      <h3 id="h-avis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Votre avis compte</h3>
+      <p>Ce site vous est-il utile ? Donnez une note de 1 à 5, sans nom ni compte. Le formulaire s'ouvre avec la note déjà remplie.</p>
+      <div class="stars" role="group" aria-label="Note de 1 à 5"><a href="https://tally.so/r/jeBMNa?note=1" target="_blank" rel="noopener" aria-label="1 sur 5">1</a><a href="https://tally.so/r/jeBMNa?note=2" target="_blank" rel="noopener" aria-label="2 sur 5">2</a><a href="https://tally.so/r/jeBMNa?note=3" target="_blank" rel="noopener" aria-label="3 sur 5">3</a><a href="https://tally.so/r/jeBMNa?note=4" target="_blank" rel="noopener" aria-label="4 sur 5">4</a><a href="https://tally.so/r/jeBMNa?note=5" target="_blank" rel="noopener" aria-label="5 sur 5">5</a></div>
+      <a class="fb-link" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou signaler une erreur</a>
+    </section>
     <section class="hub" aria-labelledby="h-th">
       <h3 id="h-th">Explorer par thème</h3>
       <div class="tiles thband">${THEMES.map((t) => { const k = P.filter((p) => p.theme === t.id).length; return `<button class="tile" data-go="t-${t.id}" data-key="e-t-${t.id}" aria-label="${esc(t.name)}, ${k} mesure${k > 1 ? "s" : ""} au baromètre">${ico(t.id)}<span class="tx"><b><span class="long">${esc(t.name)}</span><span class="short">${esc(TS[t.id])}</span></b><small>${k} mesure${k > 1 ? "s" : ""} au baromètre</small></span></button>`; }).join("")}</div>
@@ -4543,10 +4566,12 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !documen
 /* Étiquette « Mon avis » : note de 1 à 5 et suggestions via le formulaire Tally ; peut être masquée. */
 const FB_KEY = "prog2027-avis-masque";
 function fbInit() { let off = false; try { off = localStorage.getItem(FB_KEY) === "1"; } catch (e) {} document.getElementById("fb-wrap").hidden = off; }
-function fbClose(back) { const f = document.getElementById("fb"); if (f.hidden) return; f.hidden = true; document.getElementById("fb-tab").setAttribute("aria-expanded", "false"); if (back) document.getElementById("fb-tab").focus({ preventScroll: true }); }
+let FB_SRC = "fb-tab";
+function fbClose(back) { const f = document.getElementById("fb"); if (f.hidden) return; f.hidden = true; document.querySelectorAll("[data-fb]").forEach((b) => b.setAttribute("aria-expanded", "false")); if (back) document.getElementById(FB_SRC).focus({ preventScroll: true }); }
 document.addEventListener("click", (e) => {
   const f = document.getElementById("fb");
-  if (e.target.closest("#fb-tab")) { if (f.hidden) { closeToc(false); f.hidden = false; document.getElementById("fb-tab").setAttribute("aria-expanded", "true"); f.querySelector(".stars a").focus({ preventScroll: true }); } else fbClose(true); return; }
+  const fbb = e.target.closest("[data-fb]");
+  if (fbb) { if (f.hidden) { closeToc(false); f.hidden = false; FB_SRC = fbb.id; document.querySelectorAll("[data-fb]").forEach((b) => b.setAttribute("aria-expanded", "true")); f.querySelector(".stars a").focus({ preventScroll: true }); } else fbClose(true); return; }
   if (e.target.closest("#fb-close")) { fbClose(true); return; }
   if (e.target.closest("#fb-hide")) { fbClose(false); document.getElementById("fb-wrap").hidden = true; try { localStorage.setItem(FB_KEY, "1"); } catch (er) {} return; }
   if (e.target.closest("#fb-reopen")) { try { localStorage.removeItem(FB_KEY); } catch (er) {} fbInit(); return; }
