@@ -359,6 +359,7 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .cq-eq .cqp, .cq-nc .cqp, .cq-info .cqp { color: var(--muted); }
 .cq li > div { min-width: 0; }
 .cqc { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+.cqw { display: block; margin-top: 4px; font-size: .8rem; color: var(--accent); font-weight: 500; }
 .cq .cqn { margin: 10px 0 0; font-size: .78rem; color: var(--muted); }
 .exs.gap { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
 
@@ -3726,13 +3727,16 @@ const CQ = {
     ]
   },
   "eco-smic": {
+    fuse: true,
     pour: ["Augmenter fortement le SMIC, par exemple à 1 700 € nets par mois.", "dre"],
     contre: ["Garder les revalorisations habituelles (1 443 € nets par mois en 2026).", "dre"],
     rows: [
-      ["Salariés au SMIC", "up", "Environ 18 % de plus dans l'exemple de 1 700 € (calcul indicatif), mais la prime d'activité baisse et l'impôt peut augmenter.", "dre,gex24"],
-      ["Employeurs", "up", "Coût du travail en hausse : ce sont eux qui paient d'abord le salaire.", "gex24"],
-      ["Budget de l'État", "up", "Allègements de cotisations plus coûteux : 4 à 19 Md€ selon les études pour un scénario 2024.", "jj,imt"],
-      ["Emploi", "down", "230 000 à 380 000 emplois perdus selon l'Institut Montaigne (scénario 2024) ; seule estimation de l'emploi trouvée ici.", "imt"]
+      ["Pouvoir d'achat", "up", "Environ 18 % de salaire net en plus dans l'exemple de 1 700 € (calcul indicatif).", "dre", "salariés au SMIC : environ 2,2 millions, dont 59 % de femmes"],
+      ["Pouvoir d'achat", "down", "Une partie du gain est reprise : la prime d'activité baisse et l'impôt peut augmenter. Pour un couple avec un seul salaire, seul un quart d'une hausse de 10 % du SMIC reste dans le revenu net.", "gex24", "foyers modestes qui touchent la prime d'activité"],
+      ["Pouvoir d'achat", "eq", "Pas de gain direct ; effets indirects (prix, autres salaires) non tranchés.", "", "salariés au-dessus du SMIC, fonctionnaires, retraités"],
+      ["Cotisations", "up", "Coût du travail en hausse : au niveau du SMIC, les cotisations patronales sont déjà au minimum et ne peuvent plus compenser.", "gex24", "employeurs"],
+      ["Impôts", "up", "Allègements de cotisations plus coûteux pour l'État : 4 à 19 Md€ selon les études (scénario 2024).", "jj,imt", "contribuables"],
+      ["Emploi", "down", "230 000 à 380 000 emplois perdus selon l'Institut Montaigne (scénario 2024) ; seule estimation de l'emploi trouvée ici.", "imt", "salariés et demandeurs d'emploi"]
     ]
   },
   "eco-dep": {
@@ -3840,23 +3844,26 @@ const CQ = {
     ]
   },
   "eco-fort": {
+    fuse: true,
     pour: ["Créer un impôt minimum de 2 % par an sur les patrimoines de plus de 100 M€.", "nzu"],
     contre: ["Garder la fiscalité actuelle du patrimoine : impôt sur la fortune immobilière, taxe sur les holdings, contribution minimale sur les très hauts revenus.", "nzu"],
     rows: [
-      ["Impôts", "eq", "Aucun changement pour la quasi-totalité des foyers.", "nzu"],
-      ["Impôts", "up", "Hausse pour environ 1 800 foyers, ceux dont le patrimoine dépasse 100 M€.", "nzu"],
-      ["Recettes de l'État", "up", "En plus : 15 à 20 Md€ par an selon ses promoteurs, environ 5 Md€ selon ses opposants.", "nzu"],
-      ["Emploi, investissement", "nc", "Effets sur l'investissement et sur les départs à l'étranger : débattus, non chiffrés ici.", ""]
+      ["Impôts", "eq", "Aucun impôt nouveau en dessous de 100 M€ de patrimoine.", "nzu", "salariés, fonctionnaires, indépendants, retraités, étudiants : la quasi-totalité des foyers"],
+      ["Impôts", "up", "Un impôt d'au moins 2 % par an de leur patrimoine.", "nzu", "environ 1 800 foyers aux plus grandes fortunes"],
+      ["Épargne", "eq", "Livrets, assurance vie et logement ne sont pas visés, sauf patrimoine total supérieur à 100 M€.", "nzu", "épargnants"],
+      ["Budget de l'État", "up", "Recettes en plus : 15 à 20 Md€ par an selon ses promoteurs, environ 5 Md€ selon ses opposants.", "nzu", "contribuables (moins de déficit à financer)"],
+      ["Investissement", "nc", "Effets sur l'investissement et les départs à l'étranger : débattus, non chiffrés ici.", "", "entreprises"]
     ]
   },
   "ret-62": {
+    fuse: true,
     pour: ["Pouvoir partir à 62 ans (ou moins) au lieu de 64 ans pour les générations nées à partir de 1969.", "sps"],
     contre: ["Garder la montée vers 64 ans, aujourd'hui suspendue jusqu'au 1er janvier 2028.", "rin"],
     rows: [
-      ["Âge de départ", "down", "Jusqu'à 2 ans plus tôt pour les personnes nées à partir de 1969 (calcul indicatif : 64 − 62).", "sps"],
-      ["Déficit public", "up", "Environ 10,4 Md€ de déficit en plus en 2035, selon la Cour des comptes.", "ccr"],
-      ["Cotisations, impôts, pensions", "nc", "Qui paie dépend du financement choisi (cotisations, impôts ou niveau des pensions) : non chiffré ici.", ""],
-      ["Repère", "info", "La pause actuelle de la réforme coûte environ 1,4 Md€ en 2027, payés notamment par des pensions revalorisées 0,9 point sous l'inflation et par une hausse de la taxe sur les mutuelles.", "psus"]
+      ["Départ à la retraite", "down", "Jusqu'à 2 ans plus tôt (calcul indicatif : 64 − 62). Le nombre de trimestres cotisés compte toujours pour le montant de la pension.", "sps", "actifs nés à partir de 1969"],
+      ["Cotisations", "nc", "Le coût serait payé par des cotisations plus élevées, des impôts ou des pensions moins revalorisées : le choix dépend du projet, non chiffré ici.", "", "salariés et employeurs, contribuables ou retraités, selon le financement"],
+      ["Pouvoir d'achat", "info", "Repère : la pause actuelle de la réforme (1,4 Md€ en 2027) est payée en partie par des pensions revalorisées 0,9 point sous l'inflation et par une hausse de la taxe sur les mutuelles.", "psus", "retraités ; assurés ayant une mutuelle"],
+      ["Déficit public", "up", "Environ 10,4 Md€ de déficit en plus en 2035, selon la Cour des comptes.", "ccr", "contribuables (dette à rembourser)"]
     ]
   },
   "imm-ame": {
@@ -3875,7 +3882,7 @@ function cqBlock(id) {
   const q = CQ[id];
   if (!q) return "";
   const side = (k, lab) => q[k] ? `<p class="cqs"><b>${lab}</b> ${esc(q[k][0])} ${srcChips(q[k][1])}</p>` : "";
-  const rows = q.rows.map(([cat, d, t, s]) => `<li class="cq-${d}"><span class="cqp" aria-label="${CQP[d][1]}">${CQP[d][0]}</span><div><b class="cqc">${esc(cat)}</b><span>${esc(t)} ${s ? srcChips(s) : ""}</span></div></li>`).join("");
+  const rows = q.rows.map(([cat, d, t, s, who]) => `<li class="cq-${d}"><span class="cqp" aria-label="${CQP[d][1]}">${CQP[d][0]}</span><div><b class="cqc">${esc(cat)}</b><span>${esc(t)} ${s ? srcChips(s) : ""}</span>${who ? `<span class="cqw">Concerne : ${esc(who)}</span>` : ""}</div></li>`).join("");
   return `<div class="exs cq"><h4>Ce que cela changerait pour vous</h4>${side("pour", "Être pour :")}${side("contre", "Être contre :")}<p class="cqh">Si la mesure était appliquée :</p><ul>${rows}</ul><p class="cqn">${["up", "down", "eq", "nc", "info"].filter((d) => q.rows.some((r) => r[1] === d)).map((d) => CQP[d].join(" ")).join(" · ")}. Les flèches décrivent un sens, pas un jugement.</p></div>`;
 }
 
@@ -3896,7 +3903,7 @@ function explainBlock(id) {
   const kf = h.key ? `<div class="kf">${h.key.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>` : "";
   const gp = gaps.length ? `<div class="exs gap"><h4>À savoir</h4><ul>${gaps.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
   const cl = h.clair ? `<div class="exs clair"><h4>En clair</h4><p>${esc(h.clair)}</p></div>` : "";
-  const mo = h.moi && h.moi.length ? `<div class="exs moi"><h4>Pour moi, concrètement</h4><ul>${h.moi.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
+  const mo = !(CQ[id] && CQ[id].fuse) && h.moi && h.moi.length ? `<div class="exs moi"><h4>Pour moi, concrètement</h4><ul>${h.moi.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
   const jx = EXJ[id] && EXJ[id].length ? `<div class="exs moi jeu"><h4>Pour les 18-25 ans</h4><ul>${EXJ[id].map(([t, s]) => `<li>${esc(t)} ${srcChips(s)}</li>`).join("")}</ul></div>` : "";
   const tech = `<details class="tech"><summary>Chiffres officiels, situation actuelle et sources</summary>${h.bref ? `<p class="bref">${esc(h.bref)}</p>` : ""}${kf}${sec("Aujourd'hui", now, tb)}${sec("Ce que changerait la mesure", change)}${sec("Comment ça se décide", how)}${gp}<p class="exn">Point de départ officiel, pas une prévision. Chiffres vérifiés le 8 novembre 2026. « Calcul indicatif » : simple opération sur les chiffres cités.</p></details>`;
   return `<details class="ex"><summary>Comprendre cette mesure</summary>${cl}${cqBlock(id)}${mo}${jx}${tech}${crBlock(id)}</details>`;
