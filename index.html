@@ -350,6 +350,16 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .tb { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 10px 0 0; }
 .tb td { padding: 6px 0; border-top: 1px solid var(--line); }
 .tb td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.exs.cq { background: var(--tint); border-radius: 10px; padding: 12px 14px; }
+.cq .cqs { margin: 0 0 6px; font-size: .92rem; }
+.cq .cqh { margin: 10px 0 6px; font-weight: 600; font-size: .9rem; }
+.cq ul { gap: 10px; }
+.cq li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; }
+.cqp { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.05rem; background: var(--surface); color: var(--accent); border: 1px solid var(--line); }
+.cq-eq .cqp, .cq-nc .cqp, .cq-info .cqp { color: var(--muted); }
+.cq li > div { min-width: 0; }
+.cqc { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+.cq .cqn { margin: 10px 0 0; font-size: .78rem; color: var(--muted); }
 .exs.gap { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
 
 /* Navigation globale */
@@ -2378,6 +2388,8 @@ Object.assign(S, {
   mayo: ["Maire info, droit du sol à Mayotte", "https://www.maire-info.com/mayotte/durcissement-du-droit-du-sol-a-mayotte-le-dispositif-reglementaire-est-a-present-complet-article-30760", "p"],
   psrf: ["Public Sénat, regroupement familial", "https://www.publicsenat.fr/actualites/politique/loi-immigration-comment-le-senat-veut-limiter-le-regroupement-familial", "p"],
   qoq: ["Assemblée nationale, question 6440 (OQTF)", "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE6440.pdf", "p"],
+  ccr: ["Public Sénat (Cour des comptes, coût d'un retour à 62 ans, 5 mars 2025)", "https://www.publicsenat.fr/actualites/emploi/retraites-si-vous-abrogez-la-reforme-de-2023-cest-10-milliards-deuros-de-plus-quil-faut-trouver-souligne-pierre-moscovici", "p"],
+  psm: ["Public Sénat (coût de la suspension de la réforme, 23 octobre 2025)", "https://www.publicsenat.fr/actualites/economie/suspension-de-la-reforme-des-retraites-lestimation-du-cout-encore-incertaine-selon-amelie-de-montchalin", "p"],
   nzu: ["NosParlementaires, taxe Zucman", "https://nosparlementaires.fr/actualites/impot-plancher-2-ultrariches-taxe-zucman-parlement", "c"],
   unedic: ["France Travail, durée d'indemnisation (avril 2025)", "https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2025/06/10/Dure-dindemnisation_uid_6847e575cd5df.pdf", "p"],
   insir: ["Insee, note de conjoncture (impôt sur le revenu)", "https://www.insee.fr/fr/statistiques/fichier/8684409/ndc-dec-2025-ecl-IRPP.pdf", "p"],
@@ -3461,6 +3473,50 @@ document.addEventListener("click", (e) => {
   document.querySelectorAll(`[data-cr-box="${id}"]`).forEach((box) => { box.innerHTML = crThanks(id, v); });
 });
 
+// « Ce que cela changerait pour vous » : être pour / être contre, puis effets concrets.
+// rows : [catégorie, sens ("up" hausse, "down" baisse, "eq" inchangé, "nc" non chiffré), texte, sources].
+// Ton neutre : aucune couleur de jugement ; « non chiffré » plutôt qu'une extrapolation.
+const CQ = {
+  "eco-fort": {
+    pour: ["Créer un impôt minimum de 2 % par an sur les patrimoines de plus de 100 M€.", "nzu"],
+    contre: ["Garder la fiscalité actuelle du patrimoine : impôt sur la fortune immobilière, taxe sur les holdings, contribution minimale sur les très hauts revenus.", "nzu"],
+    rows: [
+      ["Impôts", "eq", "Aucun changement pour la quasi-totalité des foyers.", "nzu"],
+      ["Impôts", "up", "Hausse pour environ 1 800 foyers, ceux dont le patrimoine dépasse 100 M€.", "nzu"],
+      ["Budget de l'État", "up", "Recettes en plus : 15 à 20 Md€ par an selon ses promoteurs, environ 5 Md€ selon ses opposants.", "nzu"],
+      ["Emploi, investissement", "nc", "Effets sur l'investissement et sur les départs à l'étranger : débattus, non chiffrés ici.", ""]
+    ]
+  },
+  "ret-62": {
+    pour: ["Pouvoir partir à 62 ans (ou moins) au lieu de 64 ans pour les générations nées à partir de 1969.", "sps"],
+    contre: ["Garder la montée vers 64 ans, aujourd'hui suspendue jusqu'au 1er janvier 2028.", "rin"],
+    rows: [
+      ["Âge de départ", "down", "Jusqu'à 2 ans plus tôt pour les personnes nées à partir de 1969 (calcul indicatif : 64 − 62).", "sps"],
+      ["Budget de l'État", "up", "Environ 10,4 Md€ de déficit en plus en 2035, selon la Cour des comptes.", "ccr"],
+      ["Cotisations, impôts, pensions", "nc", "Qui paie dépend du financement choisi (cotisations, impôts ou niveau des pensions) : non chiffré ici.", ""],
+      ["Repère", "info", "La pause actuelle de la réforme coûte environ 1,4 Md€ en 2027, payés notamment par des pensions revalorisées 0,9 point sous l'inflation et par une hausse de la taxe sur les mutuelles.", "psm"]
+    ]
+  },
+  "imm-ame": {
+    pour: ["Supprimer l'aide médicale d'État ou la limiter aux soins urgents et essentiels.", "psa"],
+    contre: ["Garder l'aide actuelle : prise en charge des soins des étrangers sans titre de séjour, après trois mois de présence en France.", "psa"],
+    rows: [
+      ["Budget de l'État", "down", "Économie d'environ 410 M€ avec un panier de soins réduit (estimation du Sénat, 2023) ; au plus 1,4 Md€ en cas de suppression totale, soit la dépense de 2024 (calcul indicatif).", "psa,sen"],
+      ["Personnes concernées", "down", "465 208 bénéficiaires fin 2024 perdraient tout ou partie de la prise en charge de leurs soins courants.", "sen"],
+      ["Impôts", "eq", "Pas d'effet direct prévu sur l'impôt des foyers : l'aide est payée par le budget de l'État.", "sen"],
+      ["Hôpitaux, santé publique", "nc", "Report possible vers les urgences hospitalières et effets sur la santé publique : débattus, non chiffrés ici.", ""]
+    ]
+  }
+};
+const CQP = { up: ["↑", "hausse"], down: ["↓", "baisse"], eq: ["=", "inchangé"], nc: ["?", "non chiffré"], info: ["i", "repère"] };
+function cqBlock(id) {
+  const q = CQ[id];
+  if (!q) return "";
+  const side = (k, lab) => q[k] ? `<p class="cqs"><b>${lab}</b> ${esc(q[k][0])} ${srcChips(q[k][1])}</p>` : "";
+  const rows = q.rows.map(([cat, d, t, s]) => `<li class="cq-${d}"><span class="cqp" aria-label="${CQP[d][1]}">${CQP[d][0]}</span><div><b class="cqc">${esc(cat)}</b><span>${esc(t)} ${s ? srcChips(s) : ""}</span></div></li>`).join("");
+  return `<div class="exs cq"><h4>Ce que cela changerait pour vous</h4>${side("pour", "Être pour :")}${side("contre", "Être contre :")}<p class="cqh">Si la mesure était appliquée :</p><ul>${rows}</ul><p class="cqn">↑ hausse · ↓ baisse · = inchangé · ? non chiffré. Les flèches décrivent un sens, pas un jugement.</p></div>`;
+}
+
 function explainBlock(id) {
   const e = EX[id];
   if (!e) return "";
@@ -3481,7 +3537,7 @@ function explainBlock(id) {
   const mo = h.moi && h.moi.length ? `<div class="exs moi"><h4>Pour moi, concrètement</h4><ul>${h.moi.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
   const jx = EXJ[id] && EXJ[id].length ? `<div class="exs moi jeu"><h4>Pour les 18-25 ans</h4><ul>${EXJ[id].map(([t, s]) => `<li>${esc(t)} ${srcChips(s)}</li>`).join("")}</ul></div>` : "";
   const tech = `<details class="tech"><summary>Chiffres officiels, situation actuelle et sources</summary>${h.bref ? `<p class="bref">${esc(h.bref)}</p>` : ""}${kf}${sec("Aujourd'hui", now, tb)}${sec("Ce que changerait la mesure", change)}${sec("Comment ça se décide", how)}${gp}<p class="exn">Point de départ officiel, pas une prévision. Chiffres vérifiés le 8 novembre 2026. « Calcul indicatif » : simple opération sur les chiffres cités.</p></details>`;
-  return `<details class="ex"><summary>Comprendre cette mesure</summary>${cl}${mo}${jx}${tech}${crBlock(id)}</details>`;
+  return `<details class="ex"><summary>Comprendre cette mesure</summary>${cl}${cqBlock(id)}${mo}${jx}${tech}${crBlock(id)}</details>`;
 }
 
 function propCard(p) {
