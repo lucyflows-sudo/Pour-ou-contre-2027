@@ -789,6 +789,48 @@ const THEMES = [
 
 /* Sources: [libellé, url, type]  p = presse ou officiel, c = comparateur en ligne */
 const S = {
+  arCS: ["Bruno Retailleau, projet officiel (clause de sauvegarde)", "https://www.avecretailleau.fr/projet/mesure/introduire-dans-la-constitution-une-clause-de-sauvegarde", "p"],
+  arREF: ["Bruno Retailleau, projet officiel (référendum élargi)", "https://www.avecretailleau.fr/projet/mesure/elargir-le-referendum-a-toute-la-matiere-legislative-et", "p"],
+  arIM: ["Bruno Retailleau, projet officiel (immigration)", "https://www.avecretailleau.fr/projet/theme/immigration", "p"],
+  arPR: ["Bruno Retailleau, projet officiel", "https://www.avecretailleau.fr/projet", "p"],
+  ppA1: ["Place publique, projet « Acte un » (juin 2025)", "https://place-publique.eu/wp-content/uploads/2025/06/20250623_Projet_placepublique_acte1_BAT_BaDef.pdf", "p"],
+  zmPR: ["Éric Zemmour, site officiel (priorités)", "https://ericzemmour.fr/priorites", "p"],
+  lcpRO2: ["LCP (Fabien Roussel à la Fête de l'Huma, 11 sept. 2026)", "https://lcp.fr/actualites/presidentielle-a-la-fete-de-l-huma-fabien-roussel-au-defi-de-prouver-l-utilite-d-une", "p"],
+  psRO22: ["Public Sénat (programme 2022 de Fabien Roussel, 24 janv. 2022)", "https://www.publicsenat.fr/actualites/politique/presidentielle-fabien-roussel-presente-180-propositions-pour-une-france-des-jours", "p"],
+  ecoPG: ["Les Écologistes, programme « Pour une prospérité écologique » (juillet 2026)", "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "p"],
+  bcSO: ["Olivier Becht, site de campagne (refondation sociale)", "https://becht2027.fr/projet-france/les-5-refondations/refondation-sociale/", "p"],
+  bcEN: ["Olivier Becht, site de campagne (énergie)", "https://becht2027.fr/projet-france/les-5-refondations/refondation-energie/", "p"],
+  bcDT: ["Olivier Becht, site de campagne (refondation démocratique)", "https://becht2027.fr/projet-france/les-5-refondations/refondation-democratique-territoriale/", "p"],
+  an8280: ["Assemblée nationale, scrutin n° 8280 (15 juil. 2026)", "https://www.assemblee-nationale.fr/dyn/17/scrutins/8280", "p"],
+  an1624: ["Assemblée nationale, scrutin n° 1624 (13 mai 2025)", "https://www.assemblee-nationale.fr/dyn/17/scrutins/1624", "p"],
+  an2257: ["Assemblée nationale, scrutin n° 2257 (5 juin 2025)", "https://www.assemblee-nationale.fr/dyn/17/scrutins/2257", "p"],
+  atEC: ["Gabriel Attal, programme officiel (économie)", "https://attalpresident.fr/programme/thematiques/economie", "p"],
+  atIM: ["Gabriel Attal, programme officiel (immigration)", "https://attalpresident.fr/programme/thematiques/immigration", "p"],
+  atPR: ["Gabriel Attal, programme officiel (mis à jour le 11 déc. 2026)", "https://attalpresident.fr/programme", "p"],
+  gzLP: ["AFP via La Gazette France (RIC, 9 déc. 2026)", "https://www.lagazettefrance.fr/article/le-pen-toujours-pour-le-referendum-d-initiative-populaire-mais-a-partir-de-2-millions-de-signatures", "p"],
+  erLP: ["Les Énergies renouvelables (programme énergie du RN, 29 sept. 2026)", "https://www.les-energies-renouvelables.eu/article/actualites/energies/baisse-de-la-tva-arret-du-photovoltaique-ce-que-le-programme-energie-du-rn-changerait-pour-les-menages-2302/", "p"],
+  psLP: ["Public Sénat (contre-budget du RN, 6 oct. 2026)", "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f", "p"],
+  mlpOR: ["Discours de Marine Le Pen à Orléans (25 oct. 2026, site officiel)", "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans", "p"],
+  lcpVP: ["LCP (les 258 propositions de Villepin, 20 nov. 2026)", "https://lcp.fr/actualites/presidentielle-2027-que-retenir-des-258-propositions-du-programme-de-dominique-de", "p"],
+  fh24: ["La France humaniste, programme, chap. 24 (culture et écrans)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-24.html", "p"],
+  fh23: ["La France humaniste, programme, chap. 23 (économie)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-23.html", "p"],
+  fh20: ["La France humaniste, programme, chap. 20 (éducation)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html", "p"],
+  fh16: ["La France humaniste, programme, chap. 16 (travail et retraites)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html", "p"],
+  fh15: ["La France humaniste, programme, chap. 15 (âges de la vie)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-15.html", "p"],
+  fh13: ["La France humaniste, programme, chap. 13 (santé)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-13.html", "p"],
+  fh11: ["La France humaniste, programme, chap. 11 (Europe et monde)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html", "p"],
+  fh8: ["La France humaniste, programme, chap. 8 (démocratie)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-8.html", "p"],
+  fh7: ["La France humaniste, programme, chap. 7 (sécurité)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-7.html", "p"],
+  fh6: ["La France humaniste, programme, chap. 6 (immigration)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html", "p"],
+  fh5: ["La France humaniste, programme, chap. 5 (fiscalité)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-5.html", "p"],
+  fh3: ["La France humaniste, programme, chap. 3 (méthode)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html", "p"],
+  cxLI: ["The Connexion (portrait de David Lisnard, 4 déc. 2026)", "https://www.connexionfrance.com/politics/presidential-spotlight-2027-david-lisnard/833675", "p"],
+  neDE: ["Nouvelle Énergie, programme (souveraineté et institutions)", "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/", "p"],
+  neEC: ["Nouvelle Énergie, programme (économie et retraites)", "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/", "p"],
+  neED: ["Nouvelle Énergie, programme (éducation)", "https://www.unenouvelleenergie.fr/notre-programme/education/", "p"],
+  neSA: ["Nouvelle Énergie, programme (santé)", "https://www.unenouvelleenergie.fr/notre-programme/sante/", "p"],
+  neSE: ["Nouvelle Énergie, programme (sécurité)", "https://www.unenouvelleenergie.fr/notre-programme/securite/", "p"],
+  neIM: ["Nouvelle Énergie, programme (immigration)", "https://www.unenouvelleenergie.fr/notre-programme/immigration/", "p"],
   eu:   ["Euronews", "https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ", "p"],
   rt:   ["Reuters", "https://www.boursorama.com/actualite-economique/actualites-amp/france-edouard-philippe-propose-un-depart-a-la-retraite-a-65-ans-8c3be335cb7c845db3a915df005b22f4", "p"],
   jdn:  ["Journal du Net", "https://www.journaldunet.com/business/action-publique/1555605-edouard-philippe-devoile-son-projet-de-reforme-des-retraites-pour-la-presidentielle-2027-prevoyant-un-depart-a-65-ans-et-45-annuites/", "p"],
@@ -913,26 +955,26 @@ const C = [
       ],
       education: [
         ["Apprentissage de l'intelligence artificielle à l'école, meilleure articulation des formations avec les besoins économiques, mesures sur l'autorité scolaire.", "ala"],
-        ["Maintien du « choc des savoirs » et des groupes de niveau, tenue unique, interdiction des réseaux sociaux avant 15 ans.", "h27,frAT"]
+        ["Groupes de niveau au collège (français, mathématiques) et redoublement ; tenue unique ; interdiction des réseaux sociaux avant 15 ans par référendum.", "atPR,h27"]
       ],
       securite: [
-        ["Suppression de l'excuse de minorité pour les mineurs récidivistes, comparution immédiate élargie.", "frAT"],
-        ["Interconnexion des fichiers de la police, de la gendarmerie, de la justice et de l'Éducation nationale.", "obj"]
+        ["Excuse de minorité qui ne serait plus automatique ; comparution immédiate pour les mineurs ; fin des remises de peine pour les multirécidivistes.", "atPR"],
+        ["Interconnexion des fichiers de la police, de la gendarmerie, de la justice et de l'Éducation nationale.", "atPR"]
       ],
       immigration: [
-        ["Immigration de travail privilégiée, quotas par secteur votés au Parlement, regroupement familial restreint, permis à points sur le modèle canadien.", "h27"],
+        ["Quotas limitatifs votés au Parlement et révisés tous les deux ans (par métier, zone et nationalité) ; regroupement familial durci ; système à points ; « préférence travail » inscrite dans la Constitution.", "atIM"],
         ["Refus de la préférence nationale ; régularisations professionnelles ciblées.", "frAT"]
       ],
       economie: [
-        ["Baisse des impôts des classes moyennes ; durcissement de l'assurance chômage.", "h27"],
+        ["Aucune hausse d'impôts pendant cinq ans, impôt sur les sociétés maintenu à 25 %, aides directes ciblées plutôt que baisses de taxes ; réforme de l'assurance chômage (5 Md€ d'économies).", "atEC,atPR"],
         ["Année blanche sur les prestations sociales au budget 2028, hors petites retraites ; 150 Md€ d'économies sur le mandat, dont deux tiers sur la dépense sociale ; pas de hausse d'impôts.", "sa"],
         ["RSA conditionné à quinze heures d'activité ; pas de hausse du SMIC.", "frAT"]
       ],
       ecologie: [
-        ["L'écologie figure parmi trois priorités annoncées avec l'éducation et la défense ; pas de mesure détaillée dans les sources consultées.", "obj"]
+        ["Plan Eau, bouclier tarifaire sur l'eau et ministère de l'Eau ; émissions divisées par deux en dix ans.", "atPR"]
       ],
       institutions: [
-        ["Ve République modernisée plutôt que changement de régime, dose de proportionnelle, recours régulier au référendum.", "frAT"],
+        ["Grande réforme des institutions sans changer de République : journée référendaire annuelle, moins de parlementaires ; dose de proportionnelle.", "atPR,frAT"],
         ["Interdiction du voile avant 15 ans et délit de contrainte au port du voile.", "h27"]
       ]
     } },
@@ -942,7 +984,7 @@ const C = [
     sources: ["ldBA"],
     t: {
       retraites: [
-        ["A voté en juin 2025 pour la résolution de l'Assemblée demandant l'abrogation de la réforme de 2023.", "fvBA"]
+        ["A voté en juin 2025 pour la résolution de l'Assemblée demandant l'abrogation de la réforme de 2023.", "an2257"]
       ],
       sante: [
         ["Une loi pour réguler l'installation des médecins et créer des centres de santé.", "voBA"],
@@ -982,10 +1024,10 @@ const C = [
       sante: [],
       education: [
         ["Gestion locale des enseignants et plus d'autonomie pour les établissements, sans régionaliser l'Éducation nationale ; « un enseignant devant chaque classe » ; suppression de Parcoursup.", "srBE"],
-        ["Formation des enseignants repensée et salaires revalorisés, sans montant annoncé.", "fvBE"]
+        ["Formation des enseignants repensée et salaires revalorisés, sans montant annoncé.", "bcSO"]
       ],
       securite: [
-        ["A voté en mai 2025 la loi qui écarte l'excuse de minorité pour les récidivistes de plus de 16 ans.", "fvBE"]
+        ["A voté en mai 2025 la loi qui écarte l'excuse de minorité pour les récidivistes de plus de 16 ans.", "an1624"]
       ],
       immigration: [],
       economie: [
@@ -994,12 +1036,12 @@ const C = [
         ["Obliger à accepter « la première offre d'emploi qui correspond à sa qualification » ; RSA conditionné à une activité ou une formation.", "fvBE"]
       ],
       ecologie: [
-        ["Sortir des énergies fossiles grâce au nucléaire, aux renouvelables, au stockage et aux carburants de synthèse ; baisse promise du prix de l'électricité.", "fvBE"]
+        ["Sortir des énergies fossiles grâce au nucléaire, aux renouvelables, au stockage et aux carburants de synthèse ; des factures qui ne doivent pas « exploser ».", "bcEN"]
       ],
       institutions: [
         ["Davantage de fédéralisme, pour donner du pouvoir aux territoires.", "srBE"],
         ["Un « noyau dur » de six à huit États européens pour peser face aux États-Unis et à la Chine.", "srBE"],
-        ["Un « véritable référendum d'initiative citoyenne » permettant de saisir l'Assemblée nationale.", "fvBE"]
+        ["Un « véritable référendum d'initiative citoyenne » permettant de saisir l'Assemblée nationale.", "bcDT"]
       ]
     },
     n: {
@@ -1020,7 +1062,7 @@ const C = [
       sante: [
         ["Renforcer la rémunération des soignants, les structures de soins regroupées et la prévention territoriale.", "ala"],
         ["Transférer les missions des MDPH à la Sécurité sociale ; créer une indemnité pour les aidants familiaux.", "ala"],
-        ["Remplacer la tarification à l'acte à l'hôpital par un financement global et pluriannuel.", "pol"]
+        ["Remplacer la tarification à l'acte à l'hôpital par un financement global et pluriannuel.", "ppA1"]
       ],
       education: [
         ["Revaloriser nettement le salaire des enseignants, augmenter les personnels face aux élèves, réduire les postes administratifs.", "lcpg"],
@@ -1029,7 +1071,7 @@ const C = [
       ],
       securite: [
         ["Faire de la sécurité un axe majeur de la campagne de la gauche républicaine.", "lcpg"],
-        ["Recréer une police de proximité ; réformer le maintien de l'ordre et garantir la liberté de manifester.", "pol,wgl"]
+        ["Recréer une police de proximité ; réformer le maintien de l'ordre et garantir la liberté de manifester.", "ppA1,wgl"]
       ],
       immigration: [
         ["Convention citoyenne sur l'immigration, dont les propositions donneraient lieu à des lois votées au Parlement.", "lcpg"],
@@ -1040,12 +1082,12 @@ const C = [
         ["Rééquilibrer la taxation entre travail, capital, retraite et héritage ; le chemin n'est pas précisé à ce stade.", "lcpg"]
       ],
       ecologie: [
-        ["Conforter le nucléaire et construire de nouveaux réacteurs à temps.", "pol"]
+        ["Conforter le nucléaire et construire de nouveaux réacteurs à temps.", "ppA1"]
       ],
       institutions: [
         ["Plan de souveraineté européenne, grand emprunt européen, suppression du droit de veto au sein de l'Union.", "lcpg"],
         ["Service civique obligatoire de dix mois pour les jeunes, la dimension militaire restant volontaire.", "lcpg"],
-        ["Étendre la dissuasion nucléaire française aux autres pays de l'Union, la France gardant la décision d'emploi.", "pol"]
+        ["Étendre la dissuasion nucléaire française aux autres pays de l'Union, la France gardant la décision d'emploi.", "ppA1"]
       ]
     } },
 
@@ -1054,8 +1096,8 @@ const C = [
     t: {
       retraites: [
         ["60 ans avec 40 annuités pour ceux qui ont commencé à travailler avant 20 ans ; pour les autres, âge légal de 62 ans et hausse progressive à 42 annuités.", "cap,ala,rep"],
-        ["Part de capitalisation volontaire.", "cap,mvLP"],
-        ["Rejette un âge de départ à 65, 67 ou 70 ans.", "ech"]
+        ["Pilier de capitalisation envisagé à côté de la répartition.", "cap,psLP"],
+        ["Rejette un âge de départ à 65, 67 ou 70 ans.", "mlpOR"]
       ],
       sante: [
         ["Supprimer les agences régionales de santé (ARS) et augmenter les capacités de formation des infirmiers et des aides-soignants.", "ala"],
@@ -1063,26 +1105,26 @@ const C = [
       ],
       education: [],
       securite: [
-        ["Expulsion automatique et définitive des étrangers délinquants ; règle du « casseur-payeur » pour les émeutiers.", "ech,voLP"],
-        ["Fermeté accrue et exécution systématique des peines.", "sp"]
+        ["Expulsion automatique et définitive des étrangers délinquants ; règle du « casseur-payeur » pour les émeutiers.", "mlpOR"],
+        ["Fermeté accrue et exécution systématique des peines.", "mlpOR"]
       ],
       immigration: [
         ["Inscrire la préférence nationale dans la Constitution et réduire l'immigration légale ; référendum sur la question migratoire prévu en 2027.", "rep"],
         ["Supprimer le droit du sol, mettre fin au regroupement familial, traiter les demandes d'asile uniquement à l'étranger.", "voLPi"],
-        ["Ligne « zéro tolérance » et « double frontière », française et européenne.", "ech"]
+        ["Ligne « zéro tolérance » et « double frontière », française et européenne.", "mlpOR"]
       ],
       economie: [
-        ["140 Md€ d'économies, baisses d'impôts, règle d'or soumise à référendum.", "rep"],
-        ["Baisse de TVA sur l'énergie et les produits de première nécessité ; minimum vieillesse porté à 1 000 €.", "frLP,voLP"]
+        ["140 Md€ d'économies, baisses d'impôts, règle d'or soumise à référendum.", "psLP,mlpOR"],
+        ["TVA sur l'électricité et le gaz ramenée de 20 % à 5,5 % ; minimum vieillesse porté à 1 000 €.", "erLP,frLP,voLP"]
       ],
       ecologie: [
-        ["Moratoire sur les énergies renouvelables, plus de nucléaire ; programme complet à venir.", "rep"],
-        ["Baisser les taxes sur l'énergie et abroger la loi Hulot sur les hydrocarbures.", "ech"]
+        ["Arrêter le développement de l'éolien et du photovoltaïque ; viser 60 % de nucléaire en 2050.", "erLP"],
+        ["Baisser les taxes sur l'énergie et abroger la loi Hulot sur les hydrocarbures.", "mlpOR"]
       ],
       institutions: [
-        ["Référendum d'initiative citoyenne renforcé, préférence nationale dans certains domaines.", "sp"],
+        ["Référendum d'initiative citoyenne à partir de 2 millions de signatures, sans pouvoir réviser la Constitution ; préférence nationale dans certains domaines.", "gzLP,sp"],
         ["Europe des nations, sans sortie de l'Union ; renégociation de certains traités.", "sp"],
-        ["Ajouter la notion de « communauté nationale » à la Constitution ; dissuasion nucléaire exclusivement française.", "ech"]
+        ["Ajouter la notion de « communauté nationale » à la Constitution ; dissuasion nucléaire exclusivement française.", "mlpOR"]
       ]
     },
     n: {
@@ -1096,37 +1138,37 @@ const C = [
     sources: ["rr", "ei"],
     t: {
       retraites: [
-        ["Âge légal de départ porté à 65 ans, avec une pension minimale par répartition versée dès 65 ans et un minimum-vieillesse de 1 000 € par mois.", "ei,voLIe"],
-        ["Passage vers la capitalisation : composante obligatoire à côté de la répartition, financée par les cotisations ; agence publique unique de retraite.", "ei,voLIe"]
+        ["Âge légal de départ porté à 65 ans, avec une pension minimale par répartition versée dès 65 ans et un minimum-vieillesse de 1 000 € par mois.", "ei,neEC"],
+        ["Passage vers la capitalisation : composante obligatoire à côté de la répartition, financée par les cotisations ; agence publique unique de retraite.", "ei,neEC"]
       ],
       sante: [
-        ["Doubler le nombre d'étudiants en médecine d'ici 2030.", "voLIh"],
-        ["Supprimer les agences régionales de santé (ARS) et confier la répartition des moyens aux préfets, avec les collectivités et les soignants.", "voLIh"],
-        ["Garder la liberté d'installation des médecins, avec un conventionnement différencié selon les besoins locaux ; maisons de santé pluridisciplinaires à l'échelle du canton.", "voLIh"],
-        ["Confier la présidence des conseils d'administration des hôpitaux aux maires ; revaloriser les salaires des soignants selon les responsabilités.", "voLIh"]
+        ["Doubler le nombre d'étudiants en médecine d'ici 2030.", "neSA"],
+        ["Supprimer les agences régionales de santé (ARS) et transférer leurs responsabilités aux préfets et aux élus, avec les soignants.", "neSA"],
+        ["Garder la liberté d'installation des médecins, avec un conventionnement différencié selon les besoins locaux ; maisons de santé pluridisciplinaires à l'échelle du canton.", "neSA"],
+        ["Confier la présidence des conseils d'administration des hôpitaux aux maires ; revaloriser les salaires des soignants selon les responsabilités.", "neSA"]
       ],
       education: [
-        ["Hausse de 20 % des rémunérations des enseignants en cinq ans, sous conditions (autonomie, présence dans l'établissement, formation continue, évaluation).", "voLId"],
-        ["Abroger la carte scolaire, chèque-éducation utilisable dans le public ou le privé, corps unique d'enseignants contractuels recrutés sur concours national.", "voLId"],
-        ["Certificat de fin de primaire conditionnant l'entrée au collège ; tronc commun obligatoire de 6 à 16 ans.", "voLId"]
+        ["Hausse de 20 % des rémunérations des enseignants en cinq ans, sous conditions (autonomie, présence dans l'établissement, formation continue, évaluation).", "neED"],
+        ["Abroger la carte scolaire, « crédit scolarité » (même financement public que la famille choisisse le public ou le privé), corps unique d'enseignants contractuels recrutés sur concours national.", "neED"],
+        ["Certificat de fin de primaire conditionnant l'entrée au collège ; tronc commun obligatoire de 6 à 16 ans.", "neED"]
       ],
       securite: [
-        ["Abaisser la majorité pénale à 16 ans et inverser le principe de l'excuse de minorité dès 13 ans.", "voLIs"],
-        ["Restaurer les peines planchers pour les récidivistes, supprimer les réductions de peine automatiques.", "voLIs"],
-        ["Permettre aux communes volontaires d'armer leur police municipale ; cellules anti-stups sous l'autorité du préfet.", "voLIs"],
-        ["Interdire les Frères musulmans, contrôler les écoles hors contrat, interdire le voile à l'université.", "voLIs"]
+        ["Abaisser la majorité pénale à 16 ans et inverser le principe de l'excuse de minorité dès 13 ans.", "neSE"],
+        ["Restaurer les peines planchers pour les récidivistes, supprimer les réductions de peine automatiques.", "neSE"],
+        ["Permettre aux communes volontaires d'armer leur police municipale ; cellules anti-stups sous l'autorité du préfet.", "neSE"],
+        ["Interdire les Frères musulmans, contrôler les écoles hors contrat, interdire le voile à l'université.", "neSE"]
       ],
       immigration: [
-        ["Diviser par huit la délivrance de titres de séjour ; quotas pour les travailleurs qualifiés.", "voLIi,ei"],
-        ["Mettre fin à l'automaticité du droit du sol ; conditionner le regroupement familial aux ressources et à des tests d'intégration.", "voLIi"],
-        ["Remplacer l'AME par une aide d'urgence (700 M€ d'économies annoncés) ; prestations non contributives après cinq ans de résidence régulière.", "voLIi"],
-        ["Rétention administrative portée à 24 mois ; expulsion systématique des étrangers condamnés pour faits graves et des fichés S ; plus aucune régularisation après une entrée illégale.", "voLIi"],
-        ["Inscrire la primauté du droit national en matière migratoire dans la Constitution ; quitter la CEDH en dernier recours.", "voLIi"]
+        ["Diviser par huit la délivrance de titres de séjour ; quotas pour les travailleurs qualifiés.", "neIM,ei"],
+        ["Mettre fin à l'automaticité du droit du sol ; conditionner le regroupement familial aux ressources et à des tests d'intégration.", "neIM"],
+        ["Remplacer l'AME par une aide d'urgence (700 M€ d'économies annoncés) ; prestations non contributives après cinq ans de résidence régulière.", "neIM"],
+        ["Rétention administrative portée à 24 mois ; expulsion systématique des étrangers condamnés pour faits graves et des fichés S ; plus aucune régularisation après une entrée illégale.", "neIM,cxLI"],
+        ["Inscrire la primauté du droit national en matière migratoire dans la Constitution ; quitter la CEDH en dernier recours.", "neIM"]
       ],
       economie: [
         ["Réduire la dépense publique de 80 Md€ la première année, d'au moins 200 Md€ d'ici la fin du mandat.", "ei"],
-        ["Supprimer la C3S et, si besoin, la CVAE (environ 11,5 Md€) pour réduire de moitié les impôts de production.", "voLIe"],
-        ["Contrat de travail unique pour les nouveaux emplois ; charges patronales négatives pour l'embauche de bénéficiaires du RSA depuis plus de deux ans.", "voLIe"],
+        ["Supprimer la C3S et, si besoin, la CVAE (environ 11,5 Md€) pour réduire de moitié les impôts de production.", "neEC"],
+        ["Contrat de travail unique pour les nouveaux emplois ; charges patronales négatives pour l'embauche de bénéficiaires du RSA depuis plus de deux ans.", "neEC"],
         ["Règle d'or limitant les dépenses de fonctionnement ; baisse des effectifs administratifs, suppression ou fusion d'agences publiques.", "voLIe,ei"]
       ],
       ecologie: [
@@ -1134,8 +1176,8 @@ const C = [
         ["Fiscalité environnementale à taxation totale constante.", "voLI"]
       ],
       institutions: [
-        ["Droit d'initiative réservé au Parlement sur un domaine législatif ; transfert aux collectivités de l'essentiel des compétences de l'État.", "voLIn"],
-        ["Rejette la sortie de l'Union européenne et toute centralisation politique supplémentaire ; traité de démocratisation de l'Europe, référendum en cas de blocage sur la souveraineté.", "ei,voLI"],
+        ["Droit d'initiative réservé au Parlement sur un domaine législatif ; transfert aux collectivités du pouvoir d'appliquer la loi (pouvoir réglementaire).", "neDE"],
+        ["Rejette la sortie de l'Union européenne et toute centralisation politique supplémentaire ; traité de démocratisation de l'Europe, référendum en cas de blocage sur la souveraineté.", "ei,neDE"],
         ["Soutien à l'Ukraine et renforcement de la production de défense européenne.", "ei"]
       ]
     } },
@@ -1273,7 +1315,7 @@ const C = [
         ["Rétablir les peines planchers, construire des places de prison supplémentaires, exécuter systématiquement les obligations de quitter le territoire.", "cpRE"]
       ],
       immigration: [
-        ["Référendum sur l'immigration, ce qui demanderait d'étendre le champ de l'article 11 de la Constitution.", "ora,pc"],
+        ["Ouvrir le référendum à toute la matière législative, dont l'immigration, aujourd'hui exclue par l'article 11 de la Constitution.", "ora,arREF"],
         ["Supprimer l'AME ou la limiter aux urgences ; délai de carence de cinq ans avant les prestations sociales pour un étranger.", "ora"],
         ["Quotas migratoires et baisse des visas étudiants.", "ora"]
       ],
@@ -1283,7 +1325,7 @@ const C = [
       ],
       ecologie: [],
       institutions: [
-        ["Modifier l'article 55 de la Constitution pour que le Parlement puisse déroger à certaines normes supranationales (immigration, justice pénale, sécurité).", "pc"],
+        ["Clause de sauvegarde nationale dans la Constitution : par référendum ou loi organique, faire primer la loi française sur l'interprétation d'un traité par un juge (exemple : l'article 8 de la CEDH invoqué contre une expulsion) ; écarter le droit européen lorsqu'il excède ses compétences.", "arCS,arPR"],
         ["Une Union européenne fondée sur la souveraineté des États et la subsidiarité.", "bp"]
       ]
     },
@@ -1325,7 +1367,7 @@ const C = [
     status: "Candidature validée par les adhérents du PCF le 6 septembre 2026.",
     t: {
       retraites: [
-        ["Pas de projet détaillé pour 2027. Son programme de 2022 prévoyait la retraite à 60 ans à taux plein, une pension à 75 % du revenu net et un minimum de 1 200 € net.", "cap,stRO,frRO"]
+        ["Pas de projet détaillé pour 2027. Son programme de 2022 prévoyait la retraite à 60 ans à taux plein, une pension à 75 % du revenu net et un minimum de 1 200 € net.", "cap,psRO22"]
       ],
       sante: [
         ["Recruter 100 000 agents dans les hôpitaux publics et rembourser à 100 % les soins prescrits (programme de 2022).", "qvRO"]
@@ -1343,7 +1385,7 @@ const C = [
         ["Fonds public de 500 Md€ sur cinq ans, ISF renforcé, taxation des superprofits, semaine de 32 heures.", "stRO,frRO"]
       ],
       ecologie: [
-        ["Relance du nucléaire public et prix de l'énergie encadrés.", "stRO"]
+        ["Six nouveaux réacteurs EPR (programme de 2022) ; en 2026, demande à TotalEnergies de baisser le prix de l'essence de 30 à 50 centimes, sinon nationalisation.", "psRO22,lcpRO2"]
       ],
       institutions: [
         ["Rompre avec les traités européens actuels pour refonder l'Union sur de nouvelles bases ; Sixième République.", "stRO,frRO2"]
@@ -1375,10 +1417,10 @@ const C = [
       economie: [
         ["« ISF climatique », TVA verte, fiscalité des transports renchérissant l'avion et favorisant le train.", "ent"],
         ["Taxe Zucman de 2 % sur les patrimoines supérieurs à 100 M€.", "fvTO"],
-        ["SMIC porté à 1 690 €, relèvement des minima sociaux, semaine de 32 heures pour les métiers pénibles.", "ref,fvTO"]
+        ["SMIC porté à 2 000 € brut par mois dès 2027 ; relèvement des minima sociaux ; 32 heures sans perte de salaire dans les métiers pénibles ou de nuit.", "ecoPG,ref,fvTO"]
       ],
       ecologie: [
-        ["Sortie totale du nucléaire, avec fermeture progressive des réacteurs sur une vingtaine d'années, et cap sur 100 % de renouvelables ; neutralité carbone visée pour 2040.", "ref,fvTO,plTO"],
+        ["Sortie du nucléaire : fin des projets EPR2 et des petits réacteurs, arrêt progressif du parc en une vingtaine d'années ; 44 % d'électricité renouvelable en 2030 ; neutralité carbone en 2050.", "ecoPG"],
         ["Plan d'investissement de l'ordre de 100 Md€ par an pour la transition.", "cpTO"]
       ],
       institutions: [
@@ -1397,28 +1439,28 @@ const C = [
     sources: ["lcpVI", "voVIr"],
     t: {
       retraites: [
-        ["Une retraite en trois étages obligatoires : minimum garanti par l'État, régime par points géré par les partenaires sociaux, capitalisation publique à rendement fixe (15 Md€ par an versés sur des comptes individuels). Chacun choisirait son âge de départ.", "voVIr,ppVI"],
-        ["Méthode : un an de concertation, débat au Parlement jusqu'en avril 2028, puis référendum.", "voVIr"]
+        ["Une retraite en trois étages obligatoires : minimum garanti par l'État, régime par points géré par les partenaires sociaux, capitalisation publique à rendement fixe (15 Md€ par an versés sur des comptes individuels). Chacun choisirait son âge de départ.", "fh16"],
+        ["Méthode : un an de concertation, débat au Parlement jusqu'en avril 2028, puis référendum.", "fh16,lcpVP"]
       ],
       sante: [
-        ["Un maillage renforcé de structures de soins (maisons de santé pluriprofessionnelles) ; dépenses de prévention en hausse de 50 % ; reste à charge annuel plafonné selon le revenu.", "voVIh"],
-        ["100 000 places d'EHPAD et de logements intermédiaires sur dix ans.", "voVIh"]
+        ["Un maillage renforcé de structures de soins (maisons de santé pluriprofessionnelles) ; dépenses de prévention en hausse de 50 % ; reste à charge annuel plafonné selon le revenu.", "fh13"],
+        ["100 000 places d'EHPAD et de logements intermédiaires sur dix ans.", "fh15"]
       ],
       education: [
-        ["Revaloriser les métiers pédagogiques d'au moins 10 % ; budget de l'éducation sanctuarisé en termes réels.", "voVId"],
-        ["Interdire les algorithmes de défilement infini pour limiter l'exposition des enfants aux écrans.", "voVId"]
+        ["Revaloriser les métiers pédagogiques d'au moins 10 % ; budget de l'éducation sanctuarisé en termes réels.", "fh20"],
+        ["Interdire les algorithmes de défilement infini pour limiter l'exposition des enfants aux écrans.", "fh24"]
       ],
       securite: [
-        ["Plus de peine sans exécution ; une sécurité de proximité appuyée sur les polices municipales.", "voVIs"],
-        ["15 000 places en structures éducatives fermées pour les mineurs primo-délinquants ; une agence de renseignement contre le narcotrafic.", "voVIs"]
+        ["Faire exécuter effectivement les peines prononcées ; polices municipales rattachées à un contrat local de sécurité.", "fh3,fh7"],
+        ["15 000 places en structures éducatives fermées pour les mineurs primo-délinquants ; une agence de renseignement contre le narcotrafic.", "fh7"]
       ],
       immigration: [
-        ["Un livre blanc préparé avec experts, partenaires sociaux, citoyens et parlementaires, puis une loi de programmation.", "ppVI"],
-        ["Objectifs annuels par catégorie (travail, regroupement familial, études), publiés et évalués ; plus de réadmissions des personnes sous OQTF jugées dangereuses.", "voVIi"]
+        ["Un livre blanc préparé avec experts, partenaires sociaux, citoyens et parlementaires, puis une loi de programmation.", "fh6,lcpVP"],
+        ["Objectifs annuels par catégorie (travail, regroupement familial, études), publiés et évalués ; plus de réadmissions des personnes sous OQTF jugées dangereuses.", "fh6"]
       ],
       economie: [
-        ["Rétablir l'impôt sur la fortune, sur un barème proche de celui de 2016, biens professionnels exonérés ; supprimer les impôts de production.", "voVIe"],
-        ["Déficit public sous 3 % du PIB en 2031 ; niches fiscales réexaminées chaque année.", "voVIe,ppVI"],
+        ["Rétablir le barème de l'impôt sur la fortune d'avant sa suppression ; supprimer les impôts de production.", "fh5,fh23"],
+        ["Déficit public sous 3 % du PIB en 2031 ; niches fiscales réexaminées chaque année.", "lcpVP"],
         ["Successions en ligne directe exonérées jusqu'à un million d'euros.", "voVIe,ppVI"]
       ],
       ecologie: [
@@ -1426,9 +1468,9 @@ const C = [
         ["Un prix du carbone dont les recettes iraient d'abord aux ménages modestes ; neutralité carbone en 2050.", "ppVI"]
       ],
       institutions: [
-        ["Un référendum citoyen déclenché par pétition, vérifié par le Conseil constitutionnel, dans le champ de l'article 11 ; des référendums réguliers.", "voVIn,ppVI"],
-        ["Vote dès 16 ans ; obligation de voter sans sanction ; nouvelle élection si le vote blanc atteint 50 %.", "ppVI,voVIn"],
-        ["Soutien financier à l'Ukraine et adhésion graduelle de ce pays à l'Union européenne.", "ppVI"]
+        ["Un référendum citoyen déclenché par pétition, vérifié par le Conseil constitutionnel, dans le champ de l'article 11 ; des référendums réguliers.", "fh8,lcpVP"],
+        ["Vote dès 16 ans ; obligation de voter sans sanction ; nouvelle élection si le vote blanc atteint 50 %.", "fh8"],
+        ["Soutien financier à l'Ukraine et adhésion graduelle de ce pays à l'Union européenne.", "fh11"]
       ]
     },
     n: {} },
@@ -1440,11 +1482,11 @@ const C = [
         ["Pas de projet détaillé pour 2027. Son programme de 2022 prévoyait un report progressif de l'âge légal à 64 ans d'ici 2030, une annuité de plus, le maintien des départs anticipés et un bonus-malus sur l'emploi des seniors.", "cap,mvZE,isZE"]
       ],
       sante: [
-        ["Supprimer l'AME hors urgences.", "pkZE"]
+        ["Supprimer l'AME.", "zmPR"]
       ],
       education: [],
       securite: [
-        ["Peines planchers et perpétuité réelle (programme de 2022) ; expulsions et déchéance de nationalité.", "isZE,mvZE"]
+        ["Peines planchers et 100 000 places de prison en 24 mois ; « remigration » des étrangers en situation irrégulière, délinquants ou chômeurs de longue durée ; perpétuité réelle et déchéance de nationalité (programme de 2022).", "zmPR,isZE,mvZE"]
       ],
       immigration: [
         ["Ministère de la Remigration (terme revendiqué par le candidat), chargé d'organiser le départ d'étrangers déjà présents : détenus étrangers, personnes en situation irrégulière, bénéficiaires exclusifs d'aides sociales.", "ps"],
@@ -1452,8 +1494,8 @@ const C = [
         ["Suppression du regroupement familial et du droit du sol.", "stZE"]
       ],
       economie: [
-        ["Plan de 140 Md€ d'économies ; baisse d'un tiers des accises sur les carburants (objectif de 1,80 € le litre).", "pkZE"],
-        ["30 Md€ de baisse des impôts de production, refus de l'ISF, exonération de droits de succession pour 95 % des familles.", "frZE,stZE"]
+        ["« Dépenser moins pour taxer moins » ; baisse de 40 centimes des taxes sur les carburants ; plan de 140 Md€ d'économies (chiffre relevé par un comparateur).", "zmPR,pkZE"],
+        ["Suppression de l'impôt sur la fortune et fin des droits de succession ; baisse des impôts de production.", "zmPR,frZE"]
       ],
       ecologie: [],
       institutions: [
@@ -1676,22 +1718,22 @@ prop("ret-62", "retraites", "Ramener l'âge légal de départ à la retraite à 
   glucksmann: [1, "ala,cap,wgl", "Abroger la réforme de 2023 ; pas de nouvel âge unique annoncé"],
   lepen: [1, "ala,rep", "62 ans, 60 ans pour certaines carrières longues"],
   melenchon: [1, "lcpm", "62 ans puis 60 ans"],
-  roussel: [1, "cap,stRO,frRO", "60 ans dans son programme de 2022 ; pas de projet détaillé pour 2027"],
+  roussel: [1, "cap,psRO22", "60 ans dans son programme de 2022 ; pas de projet détaillé pour 2027"],
   tondelier: [1, "fvTO", "62 ans, objectif de 60 ans"],
   philippe: [-1, "rt,eu", "65 ans et 45 annuités"],
-  lisnard: [-1, "ei,voLIe", "Âge légal de 65 ans"],
+  lisnard: [-1, "ei,neEC", "Âge légal de 65 ans"],
   retailleau: [-1, "lcpr,ala", "Âge minimal de 63 ans, taux plein à 65 ans"],
-  batho: [1, "fvBA", "A voté pour la résolution demandant l'abrogation (2025)"]
+  batho: [1, "an2257", "A voté pour la résolution demandant l'abrogation (2025)"]
 });
 prop("ret-capi", "retraites", "Introduire une part de retraite par capitalisation", {
   attal: [1, "cap,sa,ala"],
   philippe: [1, "ala,jdn"],
   retailleau: [1, "lcpr,ala"],
-  lepen: [1, "mvLP", "Part volontaire envisagée"],
-  lisnard: [1, "ei,voLIe", "Composante obligatoire"],
+  lepen: [1, "psLP", "Pilier de capitalisation envisagé"],
+  lisnard: [1, "ei,neEC", "Composante obligatoire"],
   melenchon: [-1, "lcpm", "Supprimer les avantages fiscaux de la capitalisation"],
   glucksmann: [-1, "wgl", "Sans capitalisation (débat de primaire)"],
-  villepin: [1, "voVIr,ppVI", "Capitalisation publique à rendement fixe, en complément"]
+  villepin: [1, "fh16", "Capitalisation publique à rendement fixe, en complément"]
 });
 
 prop("san-100", "sante", "Rembourser à 100 % les soins prescrits (« 100 % Sécu »)", {
@@ -1706,29 +1748,29 @@ prop("san-hop", "sante", "Recruter massivement du personnel dans les hôpitaux p
 prop("san-cs", "sante", "Développer les centres de santé et les structures de soins regroupées", {
   tondelier: [1, "voTO", "2 000 centres de santé d'ici 2030"],
   glucksmann: [1, "ala", "Structures de soins regroupées"],
-  lisnard: [1, "voLIh", "Maisons de santé pluridisciplinaires par canton"],
-  villepin: [1, "voVIh", "Maisons de santé pluriprofessionnelles"],
+  lisnard: [1, "neSA", "Maisons de santé pluridisciplinaires par canton"],
+  villepin: [1, "fh13", "Maisons de santé pluriprofessionnelles"],
   batho: [1, "voBA", "Réguler l'installation des médecins, créer des centres de santé"]
 });
 prop("san-ars", "sante", "Supprimer les agences régionales de santé (ARS)", {
   lepen: [1, "ala"],
-  lisnard: [1, "voLIh", "Moyens confiés aux préfets"]
+  lisnard: [1, "neSA", "Moyens confiés aux préfets"]
 });
 
 prop("edu-sal", "education", "Revaloriser nettement le métier et le salaire des enseignants", {
   glucksmann: [1, "lcpg"],
   philippe: [1, "ala", "Revaloriser le métier"],
-  lisnard: [1, "voLId", "+ 20 % en cinq ans, sous conditions"],
-  villepin: [1, "voVId", "Au moins + 10 %"],
+  lisnard: [1, "neED", "+ 20 % en cinq ans, sous conditions"],
+  villepin: [1, "fh20", "Au moins + 10 %"],
   polony: [1, "srPO2,voPO", "+ 20 à 30 %, avec un autre calcul du temps de travail"],
-  becht: [1, "fvBE", "Salaires revalorisés, sans montant annoncé"]
+  becht: [1, "bcSO", "Salaires revalorisés, sans montant annoncé"]
 });
 prop("edu-rec", "education", "Recruter des enseignants et des personnels supplémentaires", {
   roussel: [1, "qvRO", "90 000 recrutements (programme de 2022)"],
   glucksmann: [1, "lcpg", "Plus de personnels face aux élèves"]
 });
 prop("edu-rs", "education", "Interdire les réseaux sociaux avant 15 ans", {
-  attal: [1, "h27,frAT"]
+  attal: [1, "atPR", "Par référendum, avec vérification de l'âge"]
 });
 prop("jeu-civ", "education", "Instaurer un service civique ou une conscription citoyenne obligatoire pour les jeunes", {
   glucksmann: [1, "lcpg", "Service civique de dix mois"],
@@ -1737,72 +1779,72 @@ prop("jeu-civ", "education", "Instaurer un service civique ou une conscription c
 
 prop("sec-pp", "securite", "Rétablir les peines planchers", {
   retailleau: [1, "cpRE"],
-  zemmour: [1, "isZE,mvZE", "Programme de 2022"],
-  lisnard: [1, "voLIs"]
+  zemmour: [1, "zmPR"],
+  lisnard: [1, "neSE"]
 });
 prop("sec-min", "securite", "Supprimer l'excuse de minorité pour les mineurs récidivistes", {
-  attal: [1, "frAT"],
-  lisnard: [1, "voLIs", "Majorité pénale à 16 ans, excuse de minorité inversée dès 13 ans"],
-  becht: [1, "fvBE", "A voté la loi de mai 2025 (récidivistes de plus de 16 ans)"],
+  attal: [1, "atPR", "Excuse de minorité plus automatique, comparution immédiate des mineurs"],
+  lisnard: [1, "neSE", "Majorité pénale à 16 ans, excuse de minorité inversée dès 13 ans"],
+  becht: [1, "an1624", "A voté la loi de mai 2025 (récidivistes de plus de 16 ans)"],
   batho: [-1, "fvBA", "Opposée à la suppression"]
 });
 prop("sec-prox", "securite", "Rétablir une police de proximité", {
   roussel: [1, "stRO", "30 000 recrutements"],
-  glucksmann: [1, "pol,wgl"],
-  villepin: [1, "voVIs", "Sécurité de proximité appuyée sur les polices municipales"]
+  glucksmann: [1, "ppA1"],
+  villepin: [1, "fh7", "Polices municipales rattachées à un contrat local de sécurité"]
 });
 prop("sec-mo", "securite", "Réformer le maintien de l'ordre et encadrer les contrôles d'identité", {
   tondelier: [1, "voTO,plTO", "Contrôles d'identité limités, suppression du LBD"],
-  glucksmann: [1, "pol,wgl", "Réformer le maintien de l'ordre"],
+  glucksmann: [1, "ppA1", "Revoir la doctrine du maintien de l'ordre"],
   batho: [1, "fvBA", "Contrôle de la police par une autorité indépendante"]
 });
 
 prop("imm-pn", "immigration", "Inscrire la préférence nationale dans la Constitution", {
-  lepen: [1, "rep"],
+  lepen: [1, "mlpOR", "« Priorité nationale » liée à la nationalité"],
   attal: [-1, "frAT", "Refuse la préférence nationale"],
   batho: [-1, "fvBA", "Opposée à une priorité nationale pour les prestations"]
 });
 prop("imm-ds", "immigration", "Supprimer le droit du sol ou mettre fin à son application automatique", {
   lepen: [1, "voLPi", "Suppression"],
   zemmour: [1, "stZE", "Suppression"],
-  lisnard: [1, "voLIi", "Fin de l'automaticité"],
+  lisnard: [1, "neIM", "Fin de l'automaticité"],
   batho: [-1, "fvBA", "Opposée à sa restriction"]
 });
 prop("imm-rf", "immigration", "Supprimer ou restreindre fortement le regroupement familial", {
   lepen: [1, "voLPi", "Y mettre fin"],
   zemmour: [1, "stZE", "Suppression"],
-  attal: [1, "h27", "Restriction"],
-  lisnard: [1, "voLIi", "Conditionné aux ressources et à des tests d'intégration"]
+  attal: [1, "atIM", "Durcissement : durée de résidence requise allongée"],
+  lisnard: [1, "neIM", "Conditionné aux ressources et à des tests d'intégration"]
 });
 prop("imm-ref", "immigration", "Organiser un référendum sur l'immigration", {
-  retailleau: [1, "ora,pc"],
+  retailleau: [1, "ora,arREF", "Référendum ouvert à toute la matière législative, dont l'immigration"],
   lepen: [1, "rep", "Référendum sur la question migratoire prévu en 2027"],
   batho: [-1, "fvBA", "Opposée à un référendum sur l'immigration"]
 });
 prop("imm-quota", "immigration", "Plafonner ou réduire l'immigration légale (quotas, plafond de titres de séjour, regroupement familial restreint)", {
   philippe: [1, "eu", "Moins de 200 000 titres de séjour par an"],
   retailleau: [1, "ora", "Quotas migratoires"],
-  attal: [1, "h27", "Quotas par secteur votés au Parlement"],
+  attal: [1, "atIM", "Quotas par métier, zone et nationalité, votés au Parlement"],
   lepen: [1, "rep", "Réduire l'immigration légale"],
-  lisnard: [1, "voLIi,ei", "Titres de séjour divisés par huit, quotas pour les travailleurs qualifiés"],
+  lisnard: [1, "neIM,ei", "Titres de séjour divisés par huit, quotas pour les travailleurs qualifiés"],
   zemmour: [1, "stZE", "Suppression du regroupement familial"]
 });
 prop("imm-ame", "immigration", "Supprimer l'aide médicale d'État (AME) ou la limiter aux urgences", {
   lepen: [1, "mvLP"],
   retailleau: [1, "ora"],
-  zemmour: [1, "pkZE", "Hors urgences"],
-  lisnard: [1, "voLIi", "Remplacée par une aide d'urgence"]
+  zemmour: [1, "zmPR", "Suppression"],
+  lisnard: [1, "neIM", "Remplacée par une aide d'urgence"]
 });
 prop("imm-reg", "immigration", "Régulariser des travailleurs sans-papiers", {
   glucksmann: [1, "wgl"],
   attal: [1, "frAT", "Régularisations professionnelles ciblées"],
-  lisnard: [-1, "voLIi", "Plus aucune régularisation après une entrée illégale"]
+  lisnard: [-1, "cxLI", "Plus aucune régularisation après une entrée illégale"]
 });
 prop("imm-exp", "immigration", "Expulser systématiquement les étrangers délinquants ou sous obligation de quitter le territoire", {
-  lepen: [1, "voLP"],
-  retailleau: [1, "cpRE", "Exécuter systématiquement les OQTF"],
-  zemmour: [1, "isZE,mvZE"],
-  lisnard: [1, "voLIi", "Étrangers condamnés pour faits graves et fichés S"]
+  lepen: [1, "mlpOR", "Expulsion automatique et définitive des étrangers délinquants"],
+  retailleau: [1, "arIM", "Faire du départ forcé et immédiat la règle"],
+  zemmour: [1, "zmPR", "« Remigrer » étrangers en situation irrégulière, délinquants et chômeurs de longue durée"],
+  lisnard: [1, "neIM", "Étrangers condamnés pour faits graves et fichés S"]
 });
 prop("imm-remi", "immigration", "Organiser le départ d'étrangers déjà présents en France (« ministère de la Remigration »)", {
   zemmour: [1, "ps", "Terme revendiqué par le candidat"]
@@ -1811,19 +1853,19 @@ prop("imm-remi", "immigration", "Organiser le départ d'étrangers déjà prése
 prop("eco-smic", "economie", "Augmenter fortement le SMIC", {
   melenchon: [1, "lcpm", "1 700 € nets"],
   roussel: [1, "slr,qvRO,frRO", "2 200 € bruts (7 nov. 2026)"],
-  tondelier: [1, "ref,fvTO", "1 690 €"],
+  tondelier: [1, "ecoPG", "2 000 € brut par mois dès 2027"],
   attal: [-1, "frAT", "Pas de hausse du SMIC"]
 });
 prop("eco-fort", "economie", "Taxer davantage les très hauts patrimoines (taxe Zucman, ISF renforcé…)", {
   melenchon: [1, "lcpm", "Taxe Zucman conservée, ISF avec volet climatique"],
   tondelier: [1, "fvTO", "Taxe de 2 % au-delà de 100 M€"],
-  roussel: [1, "stRO,frRO", "ISF renforcé"],
-  zemmour: [-1, "stZE", "Refuse l'ISF"],
-  villepin: [1, "voVIe", "Rétablir l'ISF, barème proche de 2016"],
+  roussel: [1, "psRO22", "Rétablir l'ISF (programme de 2022)"],
+  zemmour: [-1, "zmPR", "Supprimer l'impôt sur la fortune"],
+  villepin: [1, "fh5", "Rétablir le barème de l'ISF d'avant sa suppression"],
   batho: [1, "fvBA", "Rétablir l'ISF ou taxer fortement les très grands patrimoines"]
 });
 prop("eco-dep", "economie", "Réduire fortement la dépense publique", {
-  lepen: [1, "rep", "140 Md€ d'économies"],
+  lepen: [1, "psLP", "140 Md€ d'économies d'ici 2032"],
   zemmour: [1, "pkZE", "140 Md€ d'économies"],
   philippe: [1, "eu"],
   retailleau: [1, "e1"],
@@ -1832,45 +1874,44 @@ prop("eco-dep", "economie", "Réduire fortement la dépense publique", {
 });
 prop("eco-chom", "economie", "Durcir les règles de l'assurance chômage ou du RSA (durée, conditions, heures d'activité)", {
   philippe: [1, "eu", "Durée maximale ramenée de 18 à 12 mois pour les moins de 50 ans"],
-  attal: [1, "h27"],
+  attal: [1, "atPR", "Réforme de l'assurance chômage, 5 Md€ d'économies"],
   becht: [1, "fvBE", "Obligation d'accepter la première offre correspondant à sa qualification"],
   retailleau: [1, "planRE", "15 heures d'activité par semaine pour le RSA"],
   becht: [1, "fvBE", "Accepter la première offre adaptée ; RSA conditionné à une activité"],
   melenchon: [-1, "c27ME", "Supprimer l'obligation de 15 heures d'activité"]
 });
 prop("eco-imp", "economie", "Baisser les impôts (ménages, familles ou entreprises)", {
-  attal: [1, "h27", "Classes moyennes"],
   philippe: [1, "eu", "Réduction d'impôt pour les familles qui travaillent"],
   lepen: [1, "rep"],
-  zemmour: [1, "frZE,stZE", "Impôts de production, successions"],
-  lisnard: [1, "voLIe", "Suppression de la C3S et de la CVAE (impôts de production)"],
-  villepin: [1, "voVIe", "Suppression des impôts de production"],
+  zemmour: [1, "zmPR", "« Dépenser moins pour taxer moins », fin des droits de succession"],
+  lisnard: [1, "neEC", "Suppression de la C3S et de la CVAE (impôts de production)"],
+  villepin: [1, "fh23", "Suppression des impôts de production"],
   batho: [-1, "fvBA", "Refuse de nouvelles baisses d'impôts"]
 });
 prop("eco-32", "economie", "Réduire la durée du travail (semaine de 32 heures)", {
-  roussel: [1, "stRO,frRO"],
-  tondelier: [1, "fvTO", "Pour les métiers pénibles"]
+  roussel: [1, "psRO22", "Programme de 2022"],
+  tondelier: [1, "ecoPG", "Sans perte de salaire, dans les métiers pénibles ou de nuit"]
 });
 prop("eco-prix", "economie", "Bloquer ou encadrer le prix de produits essentiels", {
   melenchon: [1, "em"],
-  roussel: [1, "stRO", "Prix de l'énergie encadrés"]
+  roussel: [1, "lcpRO2", "Baisse imposée du prix de l'essence, sinon nationalisation de TotalEnergies"]
 });
 
 prop("eg-nuc", "ecologie", "Sortir progressivement du nucléaire", {
   melenchon: [1, "lcpm"],
-  tondelier: [1, "fvTO,plTO"],
-  glucksmann: [-1, "pol", "Conforter le nucléaire, construire de nouveaux réacteurs"],
-  lepen: [-1, "rep", "Plus de nucléaire"],
-  roussel: [-1, "stRO", "Relance du nucléaire public"],
+  tondelier: [1, "ecoPG", "Fin des projets EPR2 et petits réacteurs, arrêt du parc en une vingtaine d'années"],
+  glucksmann: [-1, "ppA1", "Conforter le nucléaire, construire de nouveaux réacteurs"],
+  lepen: [-1, "erLP", "Viser 60 % de nucléaire en 2050"],
+  roussel: [-1, "psRO22", "Six nouveaux EPR (programme de 2022)"],
   lisnard: [-1, "voLI", "Réacteurs prolongés jusqu'à 60 ans, EPR et mini-réacteurs"],
   villepin: [-1, "voVIc,ppVI", "Poursuivre les six EPR2"],
   polony: [-1, "srPO", "Renationaliser EDF, défendre le nucléaire"],
-  becht: [-1, "fvBE", "S'appuyer sur le nucléaire pour sortir des fossiles"]
+  becht: [-1, "bcEN", "S'appuyer sur le nucléaire pour sortir des fossiles"]
 });
 prop("eg-enr", "ecologie", "Développer massivement les énergies renouvelables", {
   melenchon: [1, "lcpm", "100 % d'énergies renouvelables au plus tard en 2060"],
   tondelier: [1, "fvTO"],
-  lepen: [-1, "rep", "Moratoire sur les énergies renouvelables"],
+  lepen: [-1, "erLP", "Arrêter le développement de l'éolien et du photovoltaïque"],
   batho: [1, "voBA", "Géothermie et autoconsommation collective"]
 });
 prop("eg-plan", "ecologie", "Financer un grand plan public de transition et de rénovation (dizaines de Md€ par an)", {
@@ -1880,7 +1921,7 @@ prop("eg-plan", "ecologie", "Financer un grand plan public de transition et de r
 prop("ins-6r", "institutions", "Passer à une VIe République", {
   melenchon: [1, "lcpm"],
   roussel: [1, "stRO,frRO2"],
-  attal: [-1, "frAT", "Moderniser la Ve République"]
+  attal: [-1, "atPR,frAT", "Grande réforme des institutions, sans changer de République"]
 });
 prop("ins-prop", "institutions", "Introduire une part de proportionnelle aux élections législatives", {
   attal: [1, "frAT", "Une dose de proportionnelle"],
@@ -1889,9 +1930,9 @@ prop("ins-prop", "institutions", "Introduire une part de proportionnelle aux él
   batho: [1, "fvBA", "Proportionnelle intégrale"]
 });
 prop("ins-ric", "institutions", "Instaurer un référendum d'initiative citoyenne", {
-  lepen: [1, "sp", "RIC renforcé"],
-  villepin: [1, "voVIn,ppVI", "Référendum sur pétition, vérifié par le Conseil constitutionnel"],
-  becht: [1, "fvBE", "RIC permettant de saisir l'Assemblée nationale"]
+  lepen: [1, "gzLP", "RIC à partir de 2 millions de signatures, hors Constitution"],
+  villepin: [1, "fh8", "Référendum sur pétition, vérifié par le Conseil constitutionnel"],
+  becht: [1, "bcDT", "RIC permettant de saisir l'Assemblée nationale"]
 });
 prop("ins-49", "institutions", "Supprimer le 49.3", {
   melenchon: [1, "lcpm"]
@@ -1899,7 +1940,7 @@ prop("ins-49", "institutions", "Supprimer le 49.3", {
 prop("ins-ue", "institutions", "Ne pas appliquer certaines règles ou certains traités européens", {
   melenchon: [1, "lcpm", "Moratoires sur plusieurs règles de l'Union"],
   roussel: [1, "stRO,frRO2", "Rompre avec les traités actuels"],
-  retailleau: [1, "pc", "Déroger à certaines normes (immigration, justice, sécurité)"]
+  retailleau: [1, "arPR,arCS", "Écarter le droit européen quand il excède ses compétences ; clause de sauvegarde face aux traités"]
 });
 prop("ins-int", "institutions", "Approfondir l'intégration européenne (emprunt commun, fin du droit de veto)", {
   glucksmann: [1, "lcpg"],
@@ -1908,24 +1949,24 @@ prop("ins-int", "institutions", "Approfondir l'intégration européenne (emprunt
 prop("ins-voile", "institutions", "Interdire le port du voile (pour les mineures, à l'université ou dans l'espace public)", {
   attal: [1, "h27", "Pour les moins de 15 ans"],
   zemmour: [1, "pkZE", "Dans l'espace public"],
-  lisnard: [1, "voLIs", "À l'université"]
+  lisnard: [1, "neSE", "À l'université"]
 });
 
 /* Nouvelles questions du 12 décembre 2026 (rééquilibrage par thème). */
 prop("ret-65", "retraites", "Relever l'âge légal de départ à la retraite au-delà de 64 ans (65 ans ou plus)", {
   philippe: [1, "rt,eu", "65 ans et 45 années de cotisation, en moins de dix ans"],
-  lisnard: [1, "ei,voLIe", "65 ans"],
-  lepen: [-1, "ech", "Rejette 65, 67 ou 70 ans"],
+  lisnard: [1, "ei,neEC", "65 ans"],
+  lepen: [-1, "mlpOR", "Rejette 65, 67 ou 70 ans"],
   melenchon: [-1, "lcpm", "62 ans puis 60 ans"],
   tondelier: [-1, "fvTO", "62 ans, objectif de 60 ans"]
 });
 prop("ret-duree", "retraites", "Supprimer l'âge légal unique : la durée de cotisation déciderait du moment du départ", {
   attal: [1, "cap,sa,ala", "Durée de cotisation, décote et surcote"],
-  villepin: [1, "voVIr,ppVI", "Retraite par points, chacun choisit son âge"]
+  villepin: [1, "fh16", "Retraite par points, chacun choisit son âge"]
 });
 prop("ret-min", "retraites", "Garantir à chaque retraité une pension minimale d'au moins 1 000 € par mois", {
-  lisnard: [1, "ei,voLIe", "Minimum de 1 000 € par mois"],
-  roussel: [1, "stRO,frRO", "1 200 € net (programme de 2022)"]
+  lisnard: [1, "ei,neEC", "Minimum de 1 000 € par mois"],
+  roussel: [1, "psRO22", "1 200 € net (programme de 2022)"]
 });
 prop("ret-pen", "retraites", "Permettre de partir plus tôt à la retraite pour les métiers pénibles", {
   glucksmann: [1, "lcpg", "Départ plus tôt pour les métiers difficiles"],
@@ -1935,12 +1976,12 @@ prop("san-inst", "sante", "Réguler l'installation des médecins là où ils son
   batho: [1, "voBA,fvBA"],
   melenchon: [1, "rpSA"],
   philippe: [1, "rpSA", "Seulement si la négociation avec les médecins échoue"],
-  lisnard: [-1, "voLIh,rpSA", "Garder la liberté d'installation"]
+  lisnard: [-1, "neSA,rpSA", "Garder la liberté d'installation"]
 });
 prop("san-am", "sante", "Maintenir la loi de 2026 sur l'aide à mourir, plutôt que l'abroger ou la soumettre à référendum", {
   attal: [1, "frAT,kohAM"],
-  batho: [1, "fvBA", "A voté pour le texte en 2025"],
-  becht: [1, "fvBE", "A voté pour le texte en juillet 2026"],
+  batho: [1, "an8280", "A voté pour la loi en lecture définitive (juillet 2026)"],
+  becht: [1, "an8280", "A voté pour le texte en juillet 2026"],
   melenchon: [1, "kohAM", "Inscrire ce droit dans la Constitution"],
   retailleau: [-1, "kohAM", "A voté contre ; référendum envisagé après un an d'application"],
   zemmour: [-1, "kohAM", "Promet l'abrogation"]
@@ -1949,7 +1990,7 @@ prop("jeu-16", "education", "Abaisser à 16 ans l'âge du droit de vote", {
   glucksmann: [1, "eurVO"],
   melenchon: [1, "eurVO", "À inscrire dans la Constitution"],
   tondelier: [1, "eurVO"],
-  villepin: [1, "eurVO,ppVI", "Vote à 16 ans, dans l'établissement scolaire"]
+  villepin: [1, "eurVO,fh8", "Vote à 16 ans, dans l'établissement scolaire"]
 });
 prop("edu-tenue", "education", "Généraliser l'uniforme ou une tenue unique à l'école", {
   attal: [1, "h27,frvo"],
@@ -1969,20 +2010,20 @@ prop("sec-pri", "securite", "Construire massivement de nouvelles places de priso
   tondelier: [-1, "kohPR", "Moratoire et plafond d'occupation (position des Écologistes)"]
 });
 prop("sec-pm", "securite", "Donner plus de pouvoirs aux polices municipales et faciliter leur armement", {
-  lisnard: [1, "voLIs,kohPM", "Armement possible pour les communes volontaires, jamais obligatoire"],
+  lisnard: [1, "neSE,kohPM", "Armement possible pour les communes volontaires, jamais obligatoire"],
   philippe: [1, "kohPM", "Plus de pouvoirs, officiers judiciaires de police municipale"],
-  villepin: [1, "voVIs", "Sécurité de proximité appuyée sur les polices municipales"],
+  villepin: [1, "fh7", "Polices municipales rattachées à un contrat local de sécurité, écoles régionales de formation"],
   melenchon: [-1, "kohPM", "Intégration dans une police d'État, sans armes létales"]
 });
 prop("eco-carb", "economie", "Baisser les taxes sur les carburants et l'énergie", {
   lepen: [1, "ech"],
-  zemmour: [1, "pkZE", "Accises sur les carburants baissées d'un tiers"],
+  zemmour: [1, "zmPR", "Baisse de 40 centimes des taxes"],
   polony: [1, "srPO", "« Taxe flottante » qui baisse quand les prix montent"]
 });
 prop("eg-co2", "ecologie", "Taxer davantage le carbone (taxe carbone, taxe sur le carbone importé)", {
   villepin: [1, "ppVI", "Recettes rendues d'abord aux ménages modestes"],
   tondelier: [1, "cpTO,ent", "Carbone importé taxé aux frontières, TVA verte"],
-  lepen: [-1, "ech", "Baisser les taxes sur l'énergie"]
+  lepen: [-1, "mlpOR", "Baisser les impôts sur l'énergie"]
 });
 
 /* Questions retirées du baromètre le 12 décembre 2026 : leur explication reste lisible sous chaque thème (« Pour aller plus loin »). */
@@ -2086,7 +2127,7 @@ const EX = {
       ["L'immigration n'y figure pas explicitement.", "con"]
     ],
     change: [
-      ["Les partisans de ce référendum prévoient d'élargir le champ de l'article 11, ce qui suppose de réviser la Constitution.", "con,pc"]
+      ["Les partisans de ce référendum prévoient d'élargir le champ de l'article 11, ce qui suppose de réviser la Constitution.", "con,arREF"]
     ],
     how: [
       ["Révision (article 89) : texte voté en termes identiques par l'Assemblée et le Sénat, puis approuvé par référendum ou par le Parlement réuni en Congrès à la majorité des trois cinquièmes des suffrages exprimés. 25 révisions depuis 1958.", "con,vpr"]
@@ -3028,7 +3069,7 @@ Object.assign(EX, {
     ],
     change: [
       ["Sans âge légal unique, chacun pourrait partir quand il le souhaite, avec une pension réduite s'il part tôt (décote) et augmentée s'il part tard (surcote), selon le projet de Gabriel Attal.", "cap,sa"],
-      ["Dominique de Villepin propose un régime par points : l'âge de départ est libre et la pension dépend des points acquis, de la valeur du point et de l'espérance de vie.", "voVIr"],
+      ["Dominique de Villepin propose un régime par points : l'âge de départ est libre et la pension dépend des points acquis, de la valeur du point et de l'espérance de vie.", "fh16"],
       ["Le niveau des décotes et l'âge plancher éventuel ne sont pas chiffrés ici.", ""]
     ],
     how: [
@@ -3042,7 +3083,7 @@ Object.assign(EX, {
     ],
     change: [
       ["La mesure garantirait un niveau minimal de pension. Selon les projets, il pourrait remplacer l'Aspa ou s'y ajouter, avec ou sans condition de ressources : cela dépend du projet.", ""],
-      ["David Lisnard évoque un minimum de 1 000 € par mois ; le programme de 2022 de Fabien Roussel prévoyait 1 200 € net.", "ei,voLIe,stRO,frRO"]
+      ["David Lisnard évoque un minimum de 1 000 € par mois ; le programme de 2022 de Fabien Roussel prévoyait 1 200 € net.", "ei,neEC,psRO22"]
     ],
     how: [
       ["Les montants et conditions de l'Aspa sont fixés par la loi et revalorisés chaque année.", "spaspa"]
@@ -3149,7 +3190,7 @@ Object.assign(EX, {
     ],
     change: [
       ["Une baisse des taxes ferait baisser le prix à la pompe et réduirait les recettes de l'État. Le montant dépend du projet et n'est pas chiffré ici.", ""],
-      ["Éric Zemmour propose de baisser d'un tiers les accises sur les carburants, avec un objectif de 1,80 € le litre.", "pkZE"]
+      ["Éric Zemmour propose une baisse de 40 centimes des taxes sur les carburants.", "zmPR"]
     ],
     how: [
       ["Les tarifs d'accise sont votés en loi de finances.", "dgen"]
