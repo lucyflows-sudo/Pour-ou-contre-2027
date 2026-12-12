@@ -118,3 +118,4 @@ Si la page est republiée comme artefact : un seul fichier HTML, polices Google 
 - Baromètre : pondération par importance, résultats par thème, oppositions explicites.
 - Programmes officiels en PDF comme sources primaires.
 - Plus de candidats.
+- Rendu professionnel (demande de Lara, 12 déc. 2026) : paragraphes et puces en justifié avec césure (`hyphens: auto`, `lang="fr"`), règle à spécificité nulle (`:where`) pour qu'une classe qui centre ou aligne autrement garde la main ; listes de boutons, étiquettes, tableaux et titres exclus ; puces « En bref, pour vous » (`.cqb li`) à gauche sous 480 px. Typographie française appliquée au seul texte affiché par `typoFix()` (MutationObserver sur `body`) : apostrophe courbe, insécables avant « : ; ! ? », dans les guillemets, dans les milliers et avant %, €. Ne pas mettre ces caractères à la main dans les données. `srcChips()` enveloppe les pastilles dans `.srcs` (ligne à part sous le texte).
