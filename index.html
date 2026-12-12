@@ -170,6 +170,8 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 }
 .opt[aria-pressed="true"][data-v="1"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .opt[aria-pressed="true"][data-v="-1"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.opt[aria-pressed="true"][data-v="0"] { background: var(--line); color: var(--ink); border-color: var(--muted); }
+.opt.nv { font-weight: 500; }
 .opt:focus-visible, .go-res:focus-visible, .bar-row summary:focus-visible, .how summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stick {
   position: sticky; bottom: 0; margin-top: 24px; z-index: 2;
@@ -1639,13 +1641,16 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(state.ans)); } 
 function load() {
   try {
     const o = JSON.parse(localStorage.getItem(KEY) || "{}");
-    P.forEach((p) => { if (o[p.id] === 1 || o[p.id] === -1) state.ans[p.id] = o[p.id]; });
+    P.forEach((p) => { if (o[p.id] === 1 || o[p.id] === -1 || o[p.id] === 0) state.ans[p.id] = o[p.id]; });
   } catch (e) {}
 }
 
-const answered = () => P.filter((p) => state.ans[p.id]);
+/* « Sans avis » (valeur 0) : compte comme une réponse donnée, mais n'entre jamais dans le calcul du résultat. */
+const answered = () => P.filter((p) => state.ans[p.id] === 1 || state.ans[p.id] === -1);
+const neutral = () => P.filter((p) => state.ans[p.id] === 0);
+const responded = () => answered().length + neutral().length;
 const pl = (n, w) => n + " " + w + (n > 1 ? "s" : "");
-const countText = (n) => (n === 0 ? "Aucune réponse pour l'instant" : pl(n, "réponse") + " sur " + P.length);
+const countText = (n) => { const z = neutral().length; return n === 0 ? "Aucune réponse pour l'instant" : pl(n, "réponse") + " sur " + P.length + (z ? " (dont " + z + " sans avis)" : ""); };
 
 function resLabel() {
   const n = answered().length;
@@ -2707,25 +2712,26 @@ function explainBlock(id) {
 }
 
 function propCard(p) {
-  const a = state.ans[p.id] || 0;
+  const a = state.ans[p.id];
   return `<div class="q" id="m-${p.id}">
     ${state.jeune && QJ[p.id] ? `<p class="qt" id="qt-${p.id}">${esc(QJ[p.id][0])}</p><p class="qx">${esc(QJ[p.id][1])} ${srcChips(QJ[p.id][2])}</p><p class="qo">Formulation d'origine : ${esc(p.text)}</p>` : `<p class="qt" id="qt-${p.id}">${esc(p.text)}</p>`}
     <div class="qa" role="group" aria-labelledby="qt-${p.id}">
       <button class="opt" data-ans="${p.id}" data-v="1" data-key="a-${p.id}-pour" aria-pressed="${a === 1}">Pour</button>
       <button class="opt" data-ans="${p.id}" data-v="-1" data-key="a-${p.id}-contre" aria-pressed="${a === -1}">Contre</button>
+      <button class="opt nv" data-ans="${p.id}" data-v="0" data-key="a-${p.id}-sans" aria-pressed="${a === 0}">Sans avis</button>
     </div>
     ${explainBlock(p.id)}
   </div>`;
 }
 
 function choixView() {
-  const n = answered().length;
+  const n = responded();
   return `
     <div class="head">
       <h2>Mes priorités</h2>
       <div class="seg" role="group" aria-label="Version du baromètre"><button class="chip" data-jeune="0" data-key="j-0" aria-pressed="${!state.jeune}">Version standard</button><button class="chip" data-jeune="1" data-key="j-1" aria-pressed="${!!state.jeune}">Version 18-25 ans</button></div>
       ${state.jeune ? `<p class="jnote">Version 18-25 ans : les mêmes ${P.length} mesures, formulées de façon plus explicite, chacune avec un exemple concret et sourcé. Les réponses, les positions des candidats et le calcul du résultat sont identiques à ceux de la version standard ; le passage d'une version à l'autre conserve les réponses. Pour un premier vote, les démarches sont rassemblées dans <a href="#vote">Premier vote</a>.</p>` : ""}
-      <p>${P.length} mesures tirées des programmes. Pour chacune, indique si tu es pour ou contre ; touche à nouveau pour retirer ta réponse. Celles que tu passes ne comptent pas. Sous chaque mesure, « Comprendre cette mesure » explique en clair ce qu'elle veut dire et ce qu'elle changerait concrètement ; les chiffres officiels et les sources sont en dessous, pour vérifier.</p>
+      <p>${P.length} mesures tirées des programmes. Pour chacune, indique si tu es pour ou contre, ou choisis « Sans avis » ; touche à nouveau pour retirer ta réponse. Les mesures passées ou « sans avis » ne comptent pas dans le résultat. Sous chaque mesure, « Comprendre cette mesure » explique en clair ce qu'elle veut dire et ce qu'elle changerait concrètement ; les chiffres officiels et les sources sont en dessous, pour vérifier.</p>
       <p>Les candidats ne sont volontairement pas nommés à cette étape, pour que tu juges la mesure et non la personne. Ils apparaissent dans le résultat, avec leurs sources.</p>
     </div>
     ${jumpRow("Aller à un thème", THEMES.filter((th) => P.some((p) => p.theme === th.id)).map((th) => ["qs-" + th.id, TS[th.id], th.name]))}
@@ -2775,7 +2781,7 @@ function baroRow(r, n) {
 function resView() {
   const n = answered().length;
   if (!n) {
-    return `<div class="head"><h2>Mon résultat</h2><p>Tu n'as pas encore répondu. Retourne dans « Mes choix » et réponds à quelques mesures.</p></div>`;
+    return `<div class="head"><h2>Mon résultat</h2><p>${neutral().length ? "Tu n'as répondu « sans avis » qu'à des mesures : elles ne comptent pas dans le calcul. Retourne dans « Mes choix » et indique pour ou contre sur quelques mesures." : "Tu n'as pas encore répondu. Retourne dans « Mes choix » et réponds à quelques mesures."}</p></div>`;
   }
   const rs = scoreAll();
   const cover = C.map((c) => `${esc(c.name)} : ${P.filter((p) => p.st[c.id]).length}`).join(" · ");
@@ -2783,7 +2789,7 @@ function resView() {
   return `
     <div class="head">
       <h2>Mon baromètre</h2>
-      <p>Candidats classés d'après tes ${pl(n, "réponse")} : accords moins désaccords, sur les positions documentées. Ce n'est pas une recommandation de vote.</p>
+      <p>Candidats classés d'après tes ${pl(n, "réponse")} : accords moins désaccords, sur les positions documentées. Ce n'est pas une recommandation de vote.${neutral().length ? ` Réponses « sans avis », non comptées : ${neutral().length}.` : ""}</p>
       ${n < 8 ? `<p class="warn">Avec ${pl(n, "réponse")} seulement, le résultat est très fragile. Plus tu réponds, plus il est parlant.</p>` : ""}
     </div>
     <ol class="baro">${rs.map((r) => baroRow(r, n)).join("")}</ol>
@@ -2858,7 +2864,7 @@ function datesBlock() {
     </section>`;
 }
 function homeView() {
-  const n = answered().length;
+  const n = responded();
   const ex = P.filter((p) => EX[p.id]);
   return `
     <button class="srch-fake" type="button" data-srch="1" data-key="e-srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Rechercher un candidat, une mesure, un mot…</span></button>
@@ -3217,9 +3223,9 @@ document.addEventListener("click", (e) => {
     save();
     ansBtn.closest(".qa").querySelectorAll("[data-ans]").forEach((b) => b.setAttribute("aria-pressed", String(state.ans[id] === Number(b.dataset.v))));
     const cnt = document.getElementById("count");
-    if (cnt) cnt.textContent = countText(answered().length);
+    if (cnt) cnt.textContent = countText(responded());
     const pg = document.getElementById("progi");
-    if (pg) pg.style.width = (answered().length / P.length * 100).toFixed(1) + "%";
+    if (pg) pg.style.width = (responded() / P.length * 100).toFixed(1) + "%";
     const rc = document.querySelector('#strip [data-sub="res"]');
     if (rc) rc.textContent = resLabel();
     return;
