@@ -437,25 +437,29 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .cand-hero .row { display: flex; align-items: center; gap: 16px; }
 .cand-hero p { color: var(--ink); }
 .cand-hero .note { color: var(--muted); }
-.pf { border-top: 1px solid var(--line); padding-top: 10px; }
-.pf summary { cursor: pointer; font-weight: 600; color: var(--ink); }
-.pft { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .875rem; font-variant-numeric: tabular-nums; }
-.pft th, .pft td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
-.pft thead th { font-size: .75rem; color: var(--muted); font-weight: 600; }
-.pft th[scope="row"] { font-weight: 500; }
-.pft .pfq, .pft thead th:last-child { text-align: right; white-space: nowrap; color: var(--muted); }
-.pfb { display: flex; align-items: center; gap: 8px; }
-.pfb .mini { flex: 1; margin: 0; height: 6px; border-radius: 3px; }
-.pfb b { min-width: 1.2em; text-align: right; }
-.cand-hero .pfn, .pfn { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
-.pf .btn { margin-top: 10px; }
-.pfall { margin-top: 4px; }
-.pfg th, .pfg td { padding: 5px 1px; text-align: center; }
-.pfg th:last-child, .pfg td:last-child { padding-right: 8px; }
-.pfg th[scope="row"] { text-align: left; padding-left: 8px; font-size: .8rem; }
-.pfg thead .ico { width: 23px; height: 23px; border-radius: 7px; }
-.pfg thead .ico svg { width: 15px; height: 15px; }
-.pfc.hi { color: #fff; }
+.mxw { max-width: 640px; margin: 14px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); overflow-x: auto; }
+.mx { width: 100%; border-collapse: collapse; }
+.mx th, .mx td { padding: 0; border-bottom: 1px solid var(--line); text-align: center; }
+.mx tbody tr:last-child > * { border-bottom: 0; }
+.mx thead th { padding: 10px 0 8px; vertical-align: bottom; }
+.mx .vt { writing-mode: vertical-rl; transform: rotate(180deg); font-size: .75rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.mx th[scope="row"] { text-align: left; padding: 5px 2px 5px 8px; font-size: .85rem; }
+.mx .rj { gap: 7px; }
+.mx .rj span { text-decoration: none; }
+.mxb { display: grid; place-items: center; width: 100%; min-width: 26px; height: 38px; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; }
+.mxb:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.mxd { display: inline-flex; flex-direction: column-reverse; gap: 2px; align-items: center; color: var(--muted); font-size: .8rem; }
+.mxd i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.mxs { display: block; width: 22px; height: 22px; border-radius: 6px; background: var(--soft); }
+.mxs.l1 { background: color-mix(in srgb, var(--accent) 28%, var(--soft)); }
+.mxs.l2 { background: color-mix(in srgb, var(--accent) 60%, var(--soft)); }
+.mxs.l3 { background: var(--accent); }
+.mxleg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; font-size: .8rem; color: var(--muted); align-items: center; }
+.mxleg span { display: inline-flex; align-items: center; gap: 6px; }
+.mxleg .mxs { width: 16px; height: 16px; border-radius: 4px; }
+.mxleg .mxd { flex-direction: row; }
+.mxn { max-width: 640px; margin: 8px 0 0; font-size: .8rem; color: var(--muted); }
+.mxlink { margin: 4px 0 10px; }
 .pfc { display: inline-grid; place-items: center; width: 23px; height: 24px; border-radius: 6px; font-size: .75rem; font-weight: 600; background: color-mix(in srgb, var(--accent) calc(var(--a) * 85%), var(--soft)); color: var(--ink); }
 
 .hero { margin: 22px 0 0; padding: 24px 20px; border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 17%, var(--surface)), var(--surface) 78%); box-shadow: var(--shadow); max-width: 780px; display: grid; gap: 12px; justify-items: start; }
@@ -1534,41 +1538,38 @@ function solid(c) {
   return { n, m: f.length };
 }
 
-/* Profil par thème (demande de Lara, 12 décembre 2026) : critère objectif et vérifiable,
-   le nombre de positions sourcées recensées dans la fiche pour chaque thème, et le nombre de questions
-   du baromètre où sa position est documentée. Ce n'est pas le poids que le candidat accorde au thème. */
+/* Matrice candidats × thèmes (demande de Lara, 12 décembre 2026) : lecture d'un coup d'œil.
+   Niveau = positions sourcées recensées dans la fiche + questions du baromètre où la position est documentée.
+   C'est l'état de la documentation du site, pas le poids que le candidat accorde au thème. */
 const nFacts = (c, t) => (c.t[t] || []).filter((f) => f[1]).length;
 const nBaro = (c, t) => P.filter((p) => p.theme === t && p.st[c.id]).length;
-const PFMAX = () => Math.max(1, ...C.flatMap((c) => THEMES.map((t) => nFacts(c, t.id))));
-const PF_NOTE = "Ce profil compte les positions sourcées recensées sur ce site pour chaque thème, ainsi que les questions du baromètre où la position du candidat est documentée. Il reflète l'état de la documentation disponible, et non le poids que le candidat accorde lui-même à chaque thème : un programme complet peut aborder d'autres sujets, et un candidat peu documenté paraît moins engagé qu'il ne l'est.";
-function profileBlock(c) {
-  const mx = PFMAX();
-  const rows = THEMES.map((t) => ({ t, f: nFacts(c, t.id), b: nBaro(c, t.id), q: P.filter((p) => p.theme === t.id).length }));
-  return `<details class="pf"><summary>Profil par thème : où ses positions sont les plus documentées</summary>
-    <table class="pft"><thead><tr><th scope="col">Thème</th><th scope="col">Positions recensées</th><th scope="col"><abbr title="Questions du baromètre où sa position est documentée">Baromètre</abbr></th></tr></thead><tbody>
-    ${rows.map((r) => `<tr><th scope="row"><button class="rj" type="button" data-pfj="sec-${r.t.id}">${esc(TS[r.t.id] || r.t.name)}</button></th><td><span class="pfb"><span class="mini" aria-hidden="true"><i style="width:${(r.f / mx * 100).toFixed(1)}%"></i></span><b>${r.f}</b></span></td><td class="pfq">${r.b}/${r.q}</td></tr>`).join("")}
-    </tbody></table>
-    <p class="pfn">${esc(PF_NOTE)}</p>
-    <button class="btn" type="button" data-pfall="1">Comparer les ${C.length} candidats par thème</button>
-    <div class="pfall" hidden></div>
-  </details>`;
+const mxLevel = (c, t) => { const v = nFacts(c, t) + nBaro(c, t); return v >= 5 ? 3 : v >= 3 ? 2 : v >= 1 ? 1 : 0; };
+const MXL = ["Aucune position", "Peu de positions", "Plusieurs positions", "Beaucoup de positions"];
+let MXV = "a";
+function mxCell(l) {
+  return MXV === "a"
+    ? `<span class="mxd l${l}" aria-hidden="true">${l ? "<i></i>".repeat(l) : "–"}</span>`
+    : `<span class="mxs l${l}" aria-hidden="true"></span>`;
 }
-/* Vue comparative : une ligne par candidat (ordre alphabétique), une colonne par thème ; nombre de positions recensées. */
-function profileGrid() {
-  const mx = PFMAX();
-  return `<div class="rtw"><table class="rtab pfg"><caption>Positions sourcées recensées, par candidat et par thème</caption><thead><tr><th scope="col">Candidat</th>${THEMES.map((t) => `<th scope="col"><abbr title="${esc(t.name)}">${ico(t.id)}</abbr></th>`).join("")}</tr></thead><tbody>
-    ${C.map((c) => `<tr><th scope="row"><button class="rj" type="button" data-go="c-${c.id}">${esc(c.name.split(" ").slice(-1)[0] === "Pen" ? "Le Pen" : c.name.split(" ").slice(-1)[0] === "Villepin" ? "de Villepin" : c.name.split(" ").slice(-1)[0])}</button></th>${THEMES.map((t) => { const f = nFacts(c, t.id); return `<td><span class="pfc${f / mx > .55 ? " hi" : ""}" style="--a:${(f / mx).toFixed(2)}" aria-label="${esc(t.name)} : ${f}">${f}</span></td>`; }).join("")}</tr>`).join("")}
-    </tbody></table></div>
-    <p class="pfn">Colonnes, dans l'ordre : ${THEMES.map((t) => esc(TS[t.id] || t.name)).join(", ")}. Plus la case est foncée, plus le site recense de positions sourcées. Toucher un nom ouvre la fiche.</p>`;
+function matrixView() {
+  return `<div class="head"><h2>Les candidats, thème par thème</h2></div>
+    <div class="mxw"><table class="mx mx-${MXV}">
+      <thead><tr><th scope="col" aria-label="Candidat"></th>${THEMES.map((t) => `<th scope="col"><span class="vt">${esc(TS[t.id] || t.name)}</span></th>`).join("")}</tr></thead>
+      <tbody>${C.map((c) => `<tr><th scope="row"><button class="rj" type="button" data-go="c-${c.id}">${av(c, 24)}<span>${esc(sn(c))}</span></button></th>${THEMES.map((t) => { const l = mxLevel(c, t.id); return `<td><button type="button" class="mxb" data-mx="${c.id}|${t.id}" aria-label="${esc(c.name)}, ${esc(t.name)} : ${MXL[l].toLowerCase()}">${mxCell(l)}</button></td>`; }).join("")}</tr>`).join("")}</tbody>
+    </table></div>
+    <p class="mxleg">${[3, 2, 1, 0].map((l) => `<span>${mxCell(l)} ${MXL[l].replace(" de positions", "").replace(" positions", "").replace("Aucune position", "Aucune")}</span>`).join("")}</p>
+    <p class="mxn">Selon les positions sourcées recensées sur ce site, pas selon l'importance que chaque candidat accorde au thème. Toucher une case ouvre la fiche à ce thème.</p>`;
 }
 document.addEventListener("click", (e) => {
-  const a = e.target.closest("[data-pfall]");
-  if (a) { const box = a.parentElement.querySelector(".pfall"); if (box.hidden) { box.innerHTML = profileGrid(); box.hidden = false; a.textContent = "Masquer la comparaison"; } else { box.hidden = true; a.textContent = `Comparer les ${C.length} candidats par thème`; } return; }
-  const j = e.target.closest("[data-pfj]");
-  if (j) tocGo(document.getElementById(j.dataset.pfj));
+  const b = e.target.closest("[data-mx]");
+  if (!b) return;
+  const [c, t] = b.dataset.mx.split("|");
+  pendingJump = "sec-" + t;
+  go("c-" + c);
 });
 
 function candView() {
+  if (state.cand === "__m") return matrixView();
   const c = C.find((x) => x.id === state.cand);
   const sd = solid(c);
   return `
@@ -1576,7 +1577,7 @@ function candView() {
       <div class="row">${av(c, 68)}<div class="who"><h2>${esc(c.name)}</h2>${pill(c)}${c.party !== pshort(c) ? `<span class="party">${esc(c.party)}</span>` : ""}</div></div>
       <p>${esc(c.status)} ${c.sources ? srcChips(c.sources.join(",")) : ""}</p>
       <p class="note">Solidité : ${sd.n} fait${sd.n > 1 ? "s" : ""} sur ${sd.m} appuyé${sd.n > 1 ? "s" : ""} par au moins une source de presse ; les autres ne reposent que sur des comparateurs. Données recoupées le ${esc(c.maj || "8 novembre 2026")}.</p>
-      ${profileBlock(c)}
+      <p><button class="btn" type="button" data-go="matrice" data-key="c-mx">Voir tous les candidats, thème par thème</button></p>
     </div>
     ${jumpRow("Aller à un thème", THEMES.map((th) => ["sec-" + th.id, TS[th.id], th.name]))}
     <div class="sections">
@@ -3713,6 +3714,7 @@ function homeView() {
     ${datesBlock()}
     <section class="hub" aria-labelledby="h-ca">
       <h3 id="h-ca">${C.length} candidats <small>par ordre alphabétique</small></h3>
+      <p class="mxlink"><button class="btn" type="button" data-go="matrice" data-key="e-mx">Voir tous les candidats, thème par thème</button></p>
       <div class="tiles cands">${C.map((c) => `<button class="tile" data-go="c-${c.id}" data-key="e-c-${c.id}" aria-label="${esc(c.name)}, ${esc(pshort(c))}">${av(c, 40)}<span class="tx"><b>${esc(c.name)}</b><small>${esc(pshort(c))}</small></span></button>`).join("")}</div>
     </section>
     <section class="hub" aria-labelledby="h-mes">
@@ -3741,7 +3743,7 @@ function renderBar() {
     html = THEMES.map((t) => `<button class="chip" data-go="t-${t.id}" data-key="t-${t.id}" aria-label="${esc(t.name)}" aria-pressed="${t.id === state.theme}">${esc(TS[t.id])}</button>`).join("");
   } else if (state.view === "cand") {
     label = "Choisir un candidat";
-    html = C.map((x) => `<button class="chip" data-go="c-${x.id}" data-key="c-${x.id}" aria-label="${esc(x.name)}" aria-pressed="${x.id === state.cand}">${dot(x)}${esc(sn(x))}</button>`).join("");
+    html = `<button class="chip" data-go="matrice" data-key="c-mxs" aria-pressed="${state.cand === "__m"}">Vue d'ensemble</button>` + C.map((x) => `<button class="chip" data-go="c-${x.id}" data-key="c-${x.id}" aria-label="${esc(x.name)}" aria-pressed="${x.id === state.cand}">${dot(x)}${esc(sn(x))}</button>`).join("");
   } else if (state.view === "baro") {
     label = "Étape du baromètre";
     html = baroNav();
@@ -4025,6 +4027,7 @@ function route() {
   else if (h === "vote") { state.view = "vote"; }
   else if (h.startsWith("t-") && THEMES.some((t) => "t-" + t.id === h)) { state.view = "theme"; state.theme = h.slice(2); }
   else if (h.startsWith("c-") && C.some((c) => "c-" + c.id === h)) { state.view = "cand"; state.cand = h.slice(2); }
+  else if (h === "matrice") { state.view = "cand"; state.cand = "__m"; }
   else if (h.startsWith("m-") && allMeasures().some((p) => "m-" + p.id === h)) { state.view = "baro"; state.sub = "choix"; pendingMeasure = h.slice(2); }
   else { state.view = "home"; }
   render();
@@ -4099,7 +4102,7 @@ document.addEventListener("click", (e) => {
   const tab = e.target.closest("[data-view]");
   if (tab) {
     lastFocus = tab.dataset.key;
-    go(tab.dataset.view === "home" ? "accueil" : tab.dataset.view === "theme" ? "t-" + state.theme : tab.dataset.view === "cand" ? "c-" + state.cand : "p");
+    go(tab.dataset.view === "home" ? "accueil" : tab.dataset.view === "theme" ? "t-" + state.theme : tab.dataset.view === "cand" ? (state.cand === "__m" ? "matrice" : "c-" + state.cand) : "p");
     return;
   }
   const nav = e.target.closest("[data-go]");
