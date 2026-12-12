@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://monbarometre2027.fr/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta name="claude:search" content="Application en français pour comprendre les programmes des candidats à la présidentielle 2027. On navigue par thème ou par candidat, chaque position avec sa source, et un baromètre pour/contre sur 40 mesures indique le candidat le plus proche de ses convictions. Chaque mesure est expliquée en langage simple, avec son impact concret et les sources officielles. Comparateur de programmes électoraux intitulé Mon baromètre 2027, sans recommandation de vote.">
+<meta name="claude:search" content="Application en français pour comprendre les programmes des candidats à la présidentielle 2027. On navigue par thème ou par candidat, chaque position avec sa source, et un baromètre pour/contre sur 44 mesures indique le candidat le plus proche de ses convictions. Chaque mesure est expliquée en langage simple, avec son impact concret et les sources officielles. Comparateur de programmes électoraux intitulé Mon baromètre 2027, sans recommandation de vote.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
@@ -172,6 +172,10 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .opt[aria-pressed="true"][data-v="-1"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .opt[aria-pressed="true"][data-v="0"] { background: var(--line); color: var(--ink); border-color: var(--muted); }
 .opt.nv { font-weight: 500; }
+.cr { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.cr-q { margin: 0 0 8px; font-size: .92em; font-weight: 600; }
+.cr-b { display: flex; flex-wrap: wrap; gap: 8px; }
+.cr-ok { margin: 0; font-size: .9em; color: var(--muted, inherit); }
 .opt:focus-visible, .go-res:focus-visible, .bar-row summary:focus-visible, .how summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stick {
   position: sticky; bottom: 0; margin-top: 24px; z-index: 2;
@@ -536,7 +540,7 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
     <div class="foldb">
       <p><strong>Qui a fait ce site ?</strong> Ce site est une initiative citoyenne, indépendante et personnelle. Il part d'un constat : les programmes électoraux sont souvent difficiles d'accès, et leurs conséquences concrètes rarement expliquées. Il cherche à éclairer, mesure par mesure, ce que chaque proposition pourrait apporter au pays et changer dans la vie de chacun, afin d'aborder le scrutin de 2027 en connaissance de cause. Sa conception a bénéficié de l'appui d'outils d'intelligence artificielle. Chaque information renvoie à sa source ; malgré le soin apporté aux vérifications, des erreurs peuvent subsister.</p>
       <p><strong>Indépendance.</strong> Ce site n'entretient aucun lien avec un parti, un candidat, un média ou une organisation, et ne reçoit aucun financement. Il ne formule aucune consigne de vote : le baromètre se borne à indiquer de quelles positions publiques on se rapproche.</p>
-      <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'affiche aucune publicité. Sa fréquentation est mesurée avec GoatCounter, un outil sans cookie qui ne conserve ni l'adresse IP ni aucune donnée permettant d'identifier un visiteur : seuls des totaux anonymes sont gardés (pages vues, site de provenance, type d'appareil). Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, et la police de caractères est fournie par Google Fonts.</p>
+      <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'affiche aucune publicité. Sa fréquentation est mesurée avec GoatCounter, un outil sans cookie qui ne conserve ni l'adresse IP ni aucune donnée permettant d'identifier un visiteur : seuls des totaux anonymes sont gardés (pages vues, site de provenance, type d'appareil, et nombre de réponses « J'ai compris » ou « Je n'ai pas compris » données sous chaque explication). Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, et la police de caractères est fournie par Google Fonts.</p>
       <p><strong>Signaler une erreur ou proposer une amélioration.</strong> Un formulaire en ligne permet de le faire sans créer de compte ni donner son nom. Les propositions accompagnées d'une source sont examinées en priorité.</p>
       <p><a href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Ouvrir le formulaire de suggestions</a> · <button class="btn" type="button" id="fb-reopen">Afficher l'étiquette « Mon avis »</button></p>
       <p><strong>Mise à jour.</strong> Positions des candidats recoupées au 8 novembre 2026 ; liste des candidats actualisée le 11 décembre 2026.</p>
@@ -1506,12 +1510,13 @@ prop("imm-ref", "immigration", "Organiser un référendum sur l'immigration", {
   lepen: [1, "rep", "Référendum sur la question migratoire prévu en 2027"],
   batho: [-1, "fvBA", "Opposée à un référendum sur l'immigration"]
 });
-prop("imm-quota", "immigration", "Plafonner ou réduire l'immigration légale (quotas, plafond de titres de séjour)", {
+prop("imm-quota", "immigration", "Plafonner ou réduire l'immigration légale (quotas, plafond de titres de séjour, regroupement familial restreint)", {
   philippe: [1, "eu", "Moins de 200 000 titres de séjour par an"],
   retailleau: [1, "ora", "Quotas migratoires"],
   attal: [1, "h27", "Quotas par secteur votés au Parlement"],
   lepen: [1, "rep", "Réduire l'immigration légale"],
-  lisnard: [1, "voLIi,ei", "Titres de séjour divisés par huit, quotas pour les travailleurs qualifiés"]
+  lisnard: [1, "voLIi,ei", "Titres de séjour divisés par huit, quotas pour les travailleurs qualifiés"],
+  zemmour: [1, "stZE", "Suppression du regroupement familial"]
 });
 prop("imm-ame", "immigration", "Supprimer l'aide médicale d'État (AME) ou la limiter aux urgences", {
   lepen: [1, "mvLP"],
@@ -1556,10 +1561,13 @@ prop("eco-dep", "economie", "Réduire fortement la dépense publique", {
   attal: [1, "sa", "150 Md€ d'économies sur le mandat"],
   lisnard: [1, "ei", "80 Md€ la première année, 200 Md€ d'ici la fin du mandat"]
 });
-prop("eco-chom", "economie", "Durcir les règles de l'assurance chômage (durée, conditions)", {
+prop("eco-chom", "economie", "Durcir les règles de l'assurance chômage ou du RSA (durée, conditions, heures d'activité)", {
   philippe: [1, "eu", "Durée maximale ramenée de 18 à 12 mois pour les moins de 50 ans"],
   attal: [1, "h27"],
-  becht: [1, "fvBE", "Obligation d'accepter la première offre correspondant à sa qualification"]
+  becht: [1, "fvBE", "Obligation d'accepter la première offre correspondant à sa qualification"],
+  retailleau: [1, "planRE", "15 heures d'activité par semaine pour le RSA"],
+  becht: [1, "fvBE", "Accepter la première offre adaptée ; RSA conditionné à une activité"],
+  melenchon: [-1, "c27ME", "Supprimer l'obligation de 15 heures d'activité"]
 });
 prop("eco-imp", "economie", "Baisser les impôts (ménages, familles ou entreprises)", {
   attal: [1, "h27", "Classes moyennes"],
@@ -1633,6 +1641,85 @@ prop("ins-voile", "institutions", "Interdire le port du voile (pour les mineures
   zemmour: [1, "pkZE", "Dans l'espace public"],
   lisnard: [1, "voLIs", "À l'université"]
 });
+
+/* Nouvelles questions du 12 décembre 2026 (rééquilibrage par thème). */
+prop("ret-65", "retraites", "Relever l'âge légal de départ à la retraite au-delà de 64 ans (65 ans ou plus)", {
+  philippe: [1, "rt,eu", "65 ans et 45 années de cotisation, en moins de dix ans"],
+  lisnard: [1, "ei,voLIe", "65 ans"],
+  lepen: [-1, "ech", "Rejette 65, 67 ou 70 ans"],
+  melenchon: [-1, "lcpm", "62 ans puis 60 ans"],
+  tondelier: [-1, "fvTO", "62 ans, objectif de 60 ans"]
+});
+prop("ret-duree", "retraites", "Supprimer l'âge légal unique : la durée de cotisation déciderait du moment du départ", {
+  attal: [1, "cap,sa,ala", "Durée de cotisation, décote et surcote"],
+  villepin: [1, "voVIr,ppVI", "Retraite par points, chacun choisit son âge"]
+});
+prop("ret-min", "retraites", "Garantir à chaque retraité une pension minimale d'au moins 1 000 € par mois", {
+  lisnard: [1, "ei,voLIe", "Minimum de 1 000 € par mois"],
+  roussel: [1, "stRO,frRO", "1 200 € net (programme de 2022)"]
+});
+prop("ret-pen", "retraites", "Permettre de partir plus tôt à la retraite pour les métiers pénibles", {
+  glucksmann: [1, "lcpg", "Départ plus tôt pour les métiers difficiles"],
+  philippe: [1, "eu,jdn", "Départs entre 60 et 64 ans pour les métiers pénibles et les carrières précoces"]
+});
+prop("san-inst", "sante", "Réguler l'installation des médecins là où ils sont déjà nombreux", {
+  batho: [1, "voBA,fvBA"],
+  melenchon: [1, "rpSA"],
+  philippe: [1, "rpSA", "Seulement si la négociation avec les médecins échoue"],
+  lisnard: [-1, "voLIh,rpSA", "Garder la liberté d'installation"]
+});
+prop("san-am", "sante", "Maintenir la loi de 2026 sur l'aide à mourir, plutôt que l'abroger ou la soumettre à référendum", {
+  attal: [1, "frAT,kohAM"],
+  batho: [1, "fvBA", "A voté pour le texte en 2025"],
+  becht: [1, "fvBE", "A voté pour le texte en juillet 2026"],
+  melenchon: [1, "kohAM", "Inscrire ce droit dans la Constitution"],
+  retailleau: [-1, "kohAM", "A voté contre ; référendum envisagé après un an d'application"],
+  zemmour: [-1, "kohAM", "Promet l'abrogation"]
+});
+prop("jeu-16", "education", "Abaisser à 16 ans l'âge du droit de vote", {
+  glucksmann: [1, "eurVO"],
+  melenchon: [1, "eurVO", "À inscrire dans la Constitution"],
+  tondelier: [1, "eurVO"],
+  villepin: [1, "eurVO,ppVI", "Vote à 16 ans, dans l'établissement scolaire"]
+});
+prop("edu-tenue", "education", "Généraliser l'uniforme ou une tenue unique à l'école", {
+  attal: [1, "h27,frvo"],
+  lepen: [1, "frvo"],
+  retailleau: [1, "frvo"],
+  zemmour: [1, "frvo"],
+  melenchon: [-1, "frvo", "Refuse l'uniforme"],
+  tondelier: [-1, "frvo"]
+});
+prop("sec-pri", "securite", "Construire massivement de nouvelles places de prison", {
+  retailleau: [1, "cpRE"],
+  attal: [1, "kohPR", "Loi d'urgence pour construire"],
+  lepen: [1, "kohPR", "30 000 places"],
+  lisnard: [1, "kohPR", "20 000 places"],
+  philippe: [1, "kohPR", "30 000 places pour les courtes peines"],
+  melenchon: [-1, "kohPR", "Régulation carcérale contraignante"],
+  tondelier: [-1, "kohPR", "Moratoire et plafond d'occupation (position des Écologistes)"]
+});
+prop("sec-pm", "securite", "Donner plus de pouvoirs aux polices municipales et faciliter leur armement", {
+  lisnard: [1, "voLIs,kohPM", "Armement possible pour les communes volontaires, jamais obligatoire"],
+  philippe: [1, "kohPM", "Plus de pouvoirs, officiers judiciaires de police municipale"],
+  villepin: [1, "voVIs", "Sécurité de proximité appuyée sur les polices municipales"],
+  melenchon: [-1, "kohPM", "Intégration dans une police d'État, sans armes létales"]
+});
+prop("eco-carb", "economie", "Baisser les taxes sur les carburants et l'énergie", {
+  lepen: [1, "ech"],
+  zemmour: [1, "pkZE", "Accises sur les carburants baissées d'un tiers"],
+  polony: [1, "srPO", "« Taxe flottante » qui baisse quand les prix montent"]
+});
+prop("eg-co2", "ecologie", "Taxer davantage le carbone (taxe carbone, taxe sur le carbone importé)", {
+  villepin: [1, "ppVI", "Recettes rendues d'abord aux ménages modestes"],
+  tondelier: [1, "cpTO,ent", "Carbone importé taxé aux frontières, TVA verte"],
+  lepen: [-1, "ech", "Baisser les taxes sur l'énergie"]
+});
+
+/* Questions retirées du baromètre le 12 décembre 2026 : leur explication reste lisible sous chaque thème (« Pour aller plus loin »). */
+const OUT = new Set(["imm-rf", "imm-ref", "imm-remi", "eco-32", "eco-prix", "ins-prop", "ins-49", "ins-int"]);
+const PX = P.filter((p) => OUT.has(p.id));
+for (let k = P.length - 1; k >= 0; k--) if (OUT.has(P[k].id)) P.splice(k, 1);
 
 const KEY = "prog2027-reponses";
 const JKEY = "prog2027-jeune";
@@ -2626,6 +2713,247 @@ const QJ = {
   "ins-voile": ["Interdire le port du voile, selon les projets pour les mineures, à l'université ou dans l'ensemble de l'espace public", "Le voile est interdit depuis 2004 dans les écoles, collèges et lycées publics, mais pas à l'université.", "pspv"]
 };
 
+
+/* ---- 12 décembre 2026 : explications des nouvelles questions ---- */
+Object.assign(S, {
+  frvo: ["France-Vote (éducation)", "https://www.france-vote.fr/theme/education", "c"],
+  eurVO: ["Euronews (vote à 16 ans)", "https://fr.euronews.com/2026/12/04/la-france-insoumise-va-deposer-une-proposition-de-loi-pour-abaisser-le-droit-de-vote-a-16-", "p"],
+  senL2: ["Sénat (code électoral, article L2)", "https://www.senat.fr/reglement/pouvoirs_publics28.html", "p"],
+  egoGA: ["Egora (vote du Sénat, juin 2026)", "https://www.egora.fr/actus-pro/acces-aux-soins/le-senat-vote-la-regulation-de-linstallation-des-medecins", "p"],
+  rpSA: ["Repère 2027 (santé)", "https://repere2027.fr/programmes/sante/", "c"],
+  senAM: ["Sénat (loi sur l'aide à mourir)", "https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/proposition-de-loi-relative-au-droit-a-laide-a-mourir.html", "p"],
+  kohAM: ["Kohen Avocats (aide à mourir et candidats)", "https://kohenavocats.com/abroger-loi-aide-a-mourir-presidentielle-2027-candidats-constitution-cedh/", "c"],
+  kohPR: ["Kohen Avocats (prisons et candidats)", "https://kohenavocats.com/surpopulation-carcerale-construire-louer-prisons-etranger-reguler-presidentielle-2027-candidats-constitution/", "c"],
+  kohPM: ["Kohen Avocats (polices municipales et candidats)", "https://kohenavocats.com/police-municipale-armement-pouvoirs-judiciaires-presidentielle-2027-candidats-constitution/", "c"],
+  senPR: ["Sénat, avis budget 2027 (administration pénitentiaire)", "https://www.senat.fr/rap/a26-162-6/a26-162-6-syn.pdf", "p"],
+  cncdh: ["CNCDH, avis sur la réforme des polices municipales (JO, 31 mars 2026)", "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053734916", "p"],
+  spaspa: ["service-public.gouv.fr (Aspa)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871", "p"],
+  spc2p: ["service-public.gouv.fr (compte pénibilité C2P)", "https://www.service-public.gouv.fr/particuliers/vosdroits/f15504", "p"],
+  dgen: ["Ministère de la Transition écologique, guide de la fiscalité des énergies 2026", "https://www.ecologie.gouv.fr/sites/default/files/documents/Guide%202026%20sur%20fiscalit%C3%A9%20des%20%C3%A9nergies.pdf", "p"],
+  cdco2: ["Connaissance des énergies (taxe carbone)", "https://www.connaissancedesenergies.org/questions-et-reponses-energies/quel-est-le-montant-de-la-taxe-carbone-en-france", "c"],
+  planRE: ["Planet (programme de Bruno Retailleau)", "https://www.planet.fr/politique-presidentielle-2027-justice-immigration-et-rsa-le-programme-radical-de-retailleau.2994292.29334.html", "p"],
+  c27ME: ["Citoyen 2027 (Mélenchon et le RSA)", "https://citoyen2027.fr/positions/candidats/jean-luc-melenchon/positions/le-versement-du-rsa-doit-etre-conditionne-a-une-duree-minimale-d-activites-d-insertion/", "c"],
+  spRSA: ["service-public.gouv.fr (RSA)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F19778", "p"],
+  ftRSA: ["France Travail (loi pour le plein emploi)", "https://www.francetravail.org/accueil/communiques/2024/les-evolutions-de-la-loi-pour-le-plein-emploi-qui-entrent-en-vigueur-en-janvier-2025.html?type=article", "p"],
+  bdtU: ["Banque des Territoires (fin de l'expérimentation de la tenue unique)", "https://www.banquedesterritoires.fr/leducation-nationale-range-luniforme-au-placard", "p"]
+});
+Object.assign(EX, {
+  "ret-65": {
+    now: [
+      ["La réforme de 2023 porte l'âge légal de 62 à 64 ans (64 ans pour les personnes nées à partir de 1969). Sa hausse est gelée pour les départs entre le 1er septembre 2026 et le 1er janvier 2028.", "sps,rin"],
+      ["Un départ avant l'âge légal reste possible pour carrière longue, handicap, incapacité permanente, inaptitude ou exposition à l'amiante.", "sps"]
+    ],
+    change: [
+      ["Porter l'âge légal à 65 ans ou plus retarderait le départ d'au moins un an par rapport à la loi actuelle, hors départs anticipés (calcul indicatif).", "sps"],
+      ["Édouard Philippe propose 65 ans et 45 années de cotisation en moins de dix ans, avec des départs entre 60 et 64 ans pour les carrières précoces et les métiers pénibles.", "eu,jdn"],
+      ["L'effet sur les comptes des retraites et sur le montant des pensions n'est pas chiffré ici.", ""]
+    ],
+    how: [
+      ["C'est la loi qui fixe l'âge légal ; la suspension actuelle relève elle aussi d'une loi de 2026.", "rin"]
+    ]
+  },
+  "ret-duree": {
+    now: [
+      ["Deux conditions comptent aujourd'hui : un âge légal minimal (64 ans à terme) et une durée d'assurance pour avoir une pension à taux plein.", "sps,rin"],
+      ["Un départ avant l'âge légal n'est possible que dans des cas précis : carrière longue, handicap, incapacité, inaptitude, amiante.", "sps"]
+    ],
+    change: [
+      ["Sans âge légal unique, chacun pourrait partir quand il le souhaite, avec une pension réduite s'il part tôt (décote) et augmentée s'il part tard (surcote), selon le projet de Gabriel Attal.", "cap,sa"],
+      ["Dominique de Villepin propose un régime par points : l'âge de départ est libre et la pension dépend des points acquis, de la valeur du point et de l'espérance de vie.", "voVIr"],
+      ["Le niveau des décotes et l'âge plancher éventuel ne sont pas chiffrés ici.", ""]
+    ],
+    how: [
+      ["L'âge légal et les règles de calcul sont fixés par la loi.", "rin"]
+    ]
+  },
+  "ret-min": {
+    now: [
+      ["L'allocation de solidarité aux personnes âgées (Aspa, ex-minimum vieillesse) peut porter les revenus d'une personne seule à 1 043,59 € brut par mois depuis le 1er janvier 2026.", "spaspa"],
+      ["Elle est versée sous condition de ressources, en général à partir de 65 ans, et peut être récupérée sur la succession au-delà de 108 586,14 € d'actif net (métropole, décès en 2026).", "spaspa"]
+    ],
+    change: [
+      ["La mesure garantirait un niveau minimal de pension. Selon les projets, il pourrait remplacer l'Aspa ou s'y ajouter, avec ou sans condition de ressources : cela dépend du projet.", ""],
+      ["David Lisnard évoque un minimum de 1 000 € par mois ; le programme de 2022 de Fabien Roussel prévoyait 1 200 € net.", "ei,voLIe,stRO,frRO"]
+    ],
+    how: [
+      ["Les montants et conditions de l'Aspa sont fixés par la loi et revalorisés chaque année.", "spaspa"]
+    ]
+  },
+  "ret-pen": {
+    now: [
+      ["Le compte professionnel de prévention (C2P) donne 4 points par an et par facteur de risque : travail de nuit, équipes alternantes, travail répétitif, milieu hyperbare, températures extrêmes, bruit.", "spc2p"],
+      ["Ces points peuvent servir à valider des trimestres pour partir plus tôt, à se former pour un poste moins exposé ou à passer à temps partiel sans perte de salaire.", "spc2p"]
+    ],
+    change: [
+      ["La mesure élargirait les possibilités de départ anticipé pour les métiers pénibles. La liste des métiers, l'âge de départ et le coût dépendent du projet et ne sont pas chiffrés ici.", ""],
+      ["Édouard Philippe prévoit des départs entre 60 et 64 ans pour les métiers pénibles et les carrières précoces, dans une réforme qui porte l'âge légal à 65 ans.", "eu,jdn"]
+    ],
+    how: [
+      ["Les facteurs du C2P et leurs seuils sont fixés par la loi et le code du travail.", "spc2p"]
+    ]
+  },
+  "san-inst": {
+    now: [
+      ["Un médecin libéral peut aujourd'hui s'installer où il le souhaite ; la ministre de la Santé s'oppose à une régulation.", "egoGA"],
+      ["En 2025, 891 généralistes se sont installés pour la première fois en zone sous-dotée, soit 45 % de plus en un an (chiffres de la ministre).", "egoGA"]
+    ],
+    change: [
+      ["Texte voté par le Sénat le 11 juin 2026 (article 1er de la proposition de loi Garot) : hors zones sous-dotées, l'installation d'un généraliste demanderait l'autorisation de l'ARS, accordée s'il s'engage à exercer à temps partiel en zone sous-dotée.", "egoGA"],
+      ["Pour les spécialistes, l'installation en zone bien dotée serait liée au départ d'un confrère, avec des exceptions.", "egoGA"],
+      ["L'effet sur l'accès aux soins n'est pas chiffré ici.", ""]
+    ],
+    how: [
+      ["Le Sénat n'a voté que l'article 1er ; la suite de l'examen n'était pas inscrite à l'ordre du jour en juin 2026.", "egoGA"]
+    ]
+  },
+  "san-am": {
+    now: [
+      ["La loi n° 2026-794 du 18 août 2026 crée un droit à l'aide à mourir, après une adoption définitive par l'Assemblée le 15 juillet 2026 et une décision de conformité du Conseil constitutionnel le 14 août.", "senAM"],
+      ["Conditions : au moins 18 ans ; nationalité française ou résidence stable et régulière ; affection grave et incurable engageant le pronostic vital, en phase avancée ou terminale ; souffrances réfractaires ou insupportables ; volonté libre et éclairée.", "senAM"],
+      ["Les décrets d'application étaient attendus début 2027 : à vérifier.", ""]
+    ],
+    change: [
+      ["Maintenir la loi laisse ce droit en place. L'abroger le supprimerait ; un référendum laisserait la décision aux électeurs.", "kohAM"]
+    ],
+    how: [
+      ["Une loi peut être modifiée ou abrogée par une autre loi votée par le Parlement.", ""]
+    ]
+  },
+  "jeu-16": {
+    now: [
+      ["Sont électeurs les Françaises et Français âgés de dix-huit ans accomplis (article L2 du code électoral, issu de la loi du 5 juillet 1974).", "senL2"],
+      ["La Constitution réserve le vote aux « nationaux français majeurs » (article 3).", "con"]
+    ],
+    change: [
+      ["Les jeunes de 16 et 17 ans pourraient voter. Le nombre de nouveaux électeurs n'est pas chiffré ici.", ""],
+      ["La France insoumise prépare une proposition de loi ; Jean-Luc Mélenchon veut inscrire la mesure dans la Constitution. Le Premier ministre a jugé un changement avant la présidentielle « non-sens ».", "eurVO"]
+    ],
+    how: [
+      ["L'article 3 parlant d'électeurs « majeurs », voter à 16 ans demanderait de réviser la Constitution ou d'abaisser l'âge de la majorité (analyse à vérifier).", ""]
+    ]
+  },
+  "edu-tenue": {
+    now: [
+      ["Une expérimentation de tenue commune a commencé à la rentrée 2024 dans 97 écoles, 14 collèges et 4 lycées volontaires ; l'État finançait la moitié, dans la limite de 100 € par tenue.", "bdtU"],
+      ["Le ministère a confirmé en septembre 2026 la fin de l'expérimentation ; quelques communes la poursuivent à leurs frais.", "bdtU"],
+      ["Selon l'évaluation publiée en mai 2026, la première année a eu des effets limités sur le comportement et les apprentissages, et la faible adhésion des élèves pouvait dégrader le climat scolaire dans le second degré.", "bdtU"]
+    ],
+    change: [
+      ["Généraliser la tenue l'imposerait à tous les élèves. Le coût total et son partage entre l'État, les collectivités et les familles ne sont pas chiffrés ici.", ""]
+    ],
+    how: [
+      ["L'expérimentation reposait sur le volontariat des établissements et des collectivités ; une généralisation demanderait un texte national (forme non détaillée ici).", ""]
+    ]
+  },
+  "sec-pri": {
+    now: [
+      ["Au 1er octobre 2026 : 90 937 détenus pour 63 452 places, soit une densité de 143,3 %, et 178 % dans les maisons d'arrêt.", "senPR"],
+      ["Le plan « 15 000 places » lancé en 2017 a livré 8 084 places brutes (6 111 nettes) ; 9 784 places brutes sont attendues en 2030, soit 63 % de l'objectif.", "senPR"],
+      ["Le coût moyen annuel d'un détenu est estimé à 45 990 €.", "senPR"]
+    ],
+    change: [
+      ["Les candidats favorables proposent de 20 000 à 30 000 places. D'autres préfèrent limiter le nombre de détenus par place (régulation carcérale).", "kohPR"],
+      ["Délais et coût total non chiffrés ici.", ""]
+    ],
+    how: [
+      ["Les constructions sont financées par la loi de finances et la programmation de la Justice.", "senPR"]
+    ]
+  },
+  "sec-pm": {
+    now: [
+      ["En 2023, 28 161 agents de police municipale travaillaient pour 3 812 communes ou intercommunalités (environ 10 % des communes, 85 % de la population).", "cncdh"],
+      ["Près de 80 % des agents étaient armés. Le port d'arme est autorisé nominativement par le préfet, à la demande motivée du maire.", "cncdh"],
+      ["Un projet de loi sur les polices municipales, adopté par le Sénat le 10 février 2026, n'était pas définitivement adopté fin novembre 2026.", "kohPM"]
+    ],
+    change: [
+      ["Selon les projets : plus de pouvoirs judiciaires (relevés d'identité, amendes forfaitaires délictuelles) et un armement facilité, voire obligatoire.", "kohPM"],
+      ["L'effet sur la délinquance n'est pas chiffré ici.", ""]
+    ],
+    how: [
+      ["Les règles d'armement figurent dans le code de la sécurité intérieure ; les changer demande une loi ou un décret.", "cncdh"]
+    ]
+  },
+  "eco-carb": {
+    now: [
+      ["En 2026, l'accise sur le gazole est de 60,75 € par mégawattheure et celle sur l'essence SP95-E10 de 75,397 € par mégawattheure ; la TVA de 20 % s'ajoute.", "dgen"],
+      ["La composante carbone, incluse dans ces taxes, est restée au niveau de 2018 : 44,6 € par tonne de CO2.", "dgen,cdco2"]
+    ],
+    change: [
+      ["Une baisse des taxes ferait baisser le prix à la pompe et réduirait les recettes de l'État. Le montant dépend du projet et n'est pas chiffré ici.", ""],
+      ["Éric Zemmour propose de baisser d'un tiers les accises sur les carburants, avec un objectif de 1,80 € le litre.", "pkZE"]
+    ],
+    how: [
+      ["Les tarifs d'accise sont votés en loi de finances.", "dgen"]
+    ]
+  },
+  "eg-co2": {
+    now: [
+      ["La composante carbone est gelée à 44,6 € par tonne de CO2 depuis 2018 ; la hausse prévue en 2019 a été annulée après le mouvement des « gilets jaunes ».", "cdco2,dgen"],
+      ["La loi de transition énergétique de 2015 visait 56 € par tonne en 2020 et 100 € en 2030.", "cdco2"]
+    ],
+    change: [
+      ["Taxer davantage le carbone renchérirait les énergies fossiles. Dominique de Villepin propose de rendre les recettes d'abord aux ménages modestes.", "ppVI"],
+      ["Une taxe sur le carbone importé viserait les produits fabriqués hors d'Europe.", "cpTO"],
+      ["L'effet sur le budget des ménages n'est pas chiffré ici.", ""]
+    ],
+    how: [
+      ["Le tarif de la composante carbone est voté en loi de finances.", "dgen"]
+    ]
+  }
+});
+Object.assign(EXH, {
+  "ret-65": {"bref": "La loi actuelle prévoit 64 ans pour les personnes nées à partir de 1969 ; la hausse est gelée jusqu'au 1er janvier 2028.", "key": [["64 ans", "âge prévu par la réforme de 2023"], ["62 ans", "âge légal avant 2023"]], "clair": "L'âge légal est l'âge à partir duquel on peut partir à la retraite. La réforme de 2023 le fait passer de 62 à 64 ans. La mesure irait plus loin : 65 ans ou plus.", "moi": ["Pour une personne sans départ anticipé : partir au moins un an plus tard que ce que prévoit la loi actuelle.", "Les carrières longues, le handicap ou l'inaptitude permettent aujourd'hui de partir plus tôt ; les exceptions prévues varient selon les projets.", "L'effet sur le montant de la pension n'est pas chiffré ici."]},
+  "ret-duree": {"bref": "Aujourd'hui, il faut à la fois atteindre l'âge légal et avoir assez cotisé pour une pension complète.", "key": [["64 ans", "âge légal à terme"], ["2", "conditions : âge et durée"]], "clair": "Aujourd'hui, on ne peut pas partir avant un âge minimal, sauf exceptions. La mesure supprimerait cet âge unique : chacun partirait quand il le veut, avec une pension plus faible s'il a peu cotisé.", "moi": ["Plus de liberté pour choisir la date de départ.", "Partir tôt voudrait dire une pension plus basse ; partir tard, une pension plus haute.", "Les règles précises (âge plancher, décote) dépendent du projet."]},
+  "ret-min": {"bref": "L'Aspa porte les revenus d'une personne seule à 1 043,59 € brut par mois, sous condition de ressources.", "key": [["1 043,59 €", "Aspa, personne seule, par mois"], ["65 ans", "âge d'ouverture en général"], ["108 586 €", "seuil de récupération sur succession"]], "clair": "Il existe déjà un minimum pour les retraités aux revenus faibles (l'Aspa), mais il dépend des ressources et peut être repris sur l'héritage. La mesure garantirait une pension minimale d'au moins 1 000 € par mois.", "moi": ["Pour un retraité aux petits revenus : un montant garanti, dont les conditions dépendent du projet.", "Aujourd'hui, l'Aspa peut être récupérée sur la succession au-delà d'environ 108 600 €.", "Le coût n'est pas chiffré ici."]},
+  "ret-pen": {"bref": "Le compte pénibilité (C2P) couvre six facteurs de risque et permet, avec ses points, de partir plus tôt.", "key": [["6", "facteurs de risque couverts"], ["4 points", "par an et par facteur"]], "clair": "Certains métiers usent davantage le corps (nuit, bruit, températures extrêmes…). Un compte de points permet déjà de partir un peu plus tôt. La mesure élargirait les départs anticipés pour ces métiers.", "moi": ["Pour un salarié exposé : la possibilité de partir plus tôt que l'âge légal.", "La liste des métiers concernés et l'âge de départ dépendent du projet.", "Aujourd'hui, les points servent aussi à se former ou à passer à temps partiel."]},
+  "san-inst": {"bref": "Un médecin peut s'installer librement ; le Sénat a voté en juin 2026 un article qui encadrerait cette liberté.", "key": [["891", "généralistes installés en zone sous-dotée en 2025"], ["215-118", "vote du Sénat, juin 2026"]], "clair": "Aujourd'hui, un médecin choisit librement où il s'installe. La mesure limiterait les installations dans les zones déjà bien pourvues, pour pousser les médecins vers celles qui en manquent.", "moi": ["Dans une zone qui manque de médecins : l'espoir de délais plus courts, sans effet chiffré ici.", "Pour un futur médecin : moins de liberté dans le choix du lieu d'installation.", "Le texte n'est pas définitivement adopté."]},
+  "san-am": {"bref": "La loi du 18 août 2026 ouvre l'aide à mourir aux adultes atteints d'une maladie grave et incurable en phase avancée ou terminale.", "key": [["18 août 2026", "promulgation de la loi"], ["18 ans", "âge minimum"]], "clair": "Depuis août 2026, une loi permet à une personne majeure atteinte d'une maladie grave et incurable, en phase avancée, de demander une aide pour mourir. La question est de la garder, de la supprimer ou de la soumettre à référendum.", "moi": ["Pour une personne en fin de vie : un droit qui existe aujourd'hui, sous conditions strictes.", "L'abroger supprimerait ce droit ; le maintenir le laisse en place.", "Les soins palliatifs restent un sujet distinct, non traité ici."]},
+  "jeu-16": {"bref": "On vote à partir de 18 ans depuis la loi du 5 juillet 1974.", "key": [["18 ans", "âge du vote aujourd'hui"], ["1974", "passage de 21 à 18 ans"]], "clair": "Aujourd'hui, on vote à partir de 18 ans. La mesure permettrait de voter dès 16 ans.", "moi": ["Pour un jeune de 16 ou 17 ans : pouvoir voter aux élections.", "Le changement demanderait sans doute de modifier la Constitution.", "Le gouvernement a écarté un changement avant la présidentielle de 2027."]},
+  "edu-tenue": {"bref": "L'expérimentation de la tenue commune (2024-2026) a pris fin ; l'évaluation a relevé des effets limités.", "key": [["115", "écoles et établissements volontaires"], ["100 €", "plafond du financement de l'État par tenue"]], "clair": "Une tenue commune a été testée dans une centaine d'écoles et d'établissements de 2024 à 2026, puis l'essai a été arrêté. La mesure la rendrait obligatoire partout.", "moi": ["Pour une famille : une tenue imposée, dont le coût et le financement dépendent du projet.", "L'évaluation officielle a relevé peu d'effets sur le comportement et les résultats la première année.", "Certaines communes poursuivent l'essai à leurs frais."]},
+  "sec-pri": {"bref": "Au 1er octobre 2026, 90 937 détenus pour 63 452 places : 143,3 % d'occupation.", "key": [["143,3 %", "densité carcérale"], ["27 485", "places manquantes"], ["45 990 €", "coût annuel moyen d'un détenu"]], "clair": "Les prisons françaises comptent beaucoup plus de détenus que de places. La mesure consiste à construire beaucoup de places nouvelles ; d'autres proposent plutôt de limiter le nombre de détenus.", "moi": ["Pas d'effet direct sur la vie quotidienne : l'effet passe par la sécurité et les conditions de détention.", "Coût et délais non chiffrés ici ; le plan précédent n'a atteint que 63 % de son objectif.", "Le choix entre construire et réguler les entrées divise les candidats."]},
+  "sec-pm": {"bref": "28 161 policiers municipaux en 2023 ; près de 80 % armés, sur autorisation du préfet.", "key": [["28 161", "policiers municipaux (2023)"], ["80 %", "agents armés"], ["3 812", "communes ou intercommunalités"]], "clair": "Les polices municipales dépendent du maire. La mesure leur donnerait plus de pouvoirs (contrôles, amendes) et faciliterait leur armement.", "moi": ["Dans une commune dotée d'une police municipale : des agents aux pouvoirs élargis.", "Le choix d'armer reste aujourd'hui au maire, avec l'accord du préfet.", "L'effet sur la délinquance n'est pas chiffré ici."]},
+  "eco-carb": {"bref": "Les carburants supportent une accise et la TVA ; la composante carbone est gelée depuis 2018.", "key": [["60,75 €", "accise gazole par MWh (2026)"], ["75,40 €", "accise SP95-E10 par MWh"], ["20 %", "TVA"]], "clair": "Une grande partie du prix de l'essence et du gazole est faite de taxes. La mesure les baisserait pour réduire le prix à la pompe.", "moi": ["Pour un automobiliste : un plein moins cher, d'un montant qui dépend du projet.", "Moins de recettes pour l'État, à compenser par des économies ou d'autres impôts.", "Aucun chiffrage précis ici."]},
+  "eg-co2": {"bref": "La composante carbone est gelée à 44,6 € la tonne depuis 2018, loin de la trajectoire de 2015.", "key": [["44,6 €", "par tonne de CO2, gelé depuis 2018"], ["100 €", "objectif 2030 de la loi de 2015"]], "clair": "La taxe carbone augmente le prix des énergies qui émettent du CO2 (essence, gazole, gaz, fioul). Elle est gelée depuis 2018. La mesure l'augmenterait, ou taxerait le carbone des produits importés.", "moi": ["Pour un ménage qui roule ou se chauffe au fioul ou au gaz : des dépenses en hausse, compensées en partie selon certains projets.", "Les recettes peuvent être rendues aux ménages modestes : cela dépend du projet.", "Effet non chiffré ici."]}
+});
+Object.assign(EXJ, {
+  "ret-65": [["Pour les 18-25 ans, l'âge légal fixé par la loi actuelle est de 64 ans ; la mesure le porterait à 65 ans ou plus.", "sps"], ["Pour un départ dans plus de quarante ans, l'effet réel dépend des réformes futures et ne peut pas être chiffré ici.", ""]],
+  "ret-duree": [["Avec des études longues, on commence à cotiser plus tard : sans âge légal, la date de départ dépendrait surtout de la durée cotisée.", "cap,sa"], ["L'effet pour les 18-25 ans n'est pas chiffré ici.", ""]],
+  "ret-min": [["Les sources consultées ne décrivent pas d'effet propre aux 18-25 ans : la mesure concerne les retraités.", ""]],
+  "ret-pen": [["Les points du compte pénibilité commencent à s'acquérir dès le premier emploi exposé, par exemple en travail de nuit.", "spc2p"]],
+  "san-inst": [["Pour un étudiant en médecine, la mesure limiterait le choix du lieu d'installation à la fin des études.", "egoGA"]],
+  "san-am": [["La loi ne s'applique qu'aux personnes d'au moins 18 ans.", "senAM"]],
+  "jeu-16": [["Aujourd'hui, un jeune recensé à 16 ans est inscrit d'office sur les listes électorales à 18 ans.", "spj26"], ["La mesure ferait voter plus tôt les 16-17 ans ; le nombre de jeunes concernés n'est pas chiffré ici.", ""]],
+  "edu-tenue": [["Concerne les élèves jusqu'au lycée ; l'expérimentation 2024-2026 incluait 4 lycées.", "bdtU"]],
+  "sec-pri": [["Les sources consultées ne décrivent pas d'effet propre aux 18-25 ans.", ""]],
+  "sec-pm": [["Les sources consultées ne décrivent pas d'effet propre aux 18-25 ans.", ""]],
+  "eco-carb": [["Pour un jeune qui roule pour ses études ou son travail : un plein moins cher, montant non chiffré ici.", ""], ["Les tarifs d'accise sont fixés chaque année par la loi de finances.", "dgen"]],
+  "eg-co2": [["Pour un jeune qui roule ou se chauffe au gaz ou au fioul : des coûts en hausse, compensés ou non selon le projet.", ""], ["La composante carbone est gelée à 44,6 € la tonne depuis 2018.", "cdco2"]]
+});
+Object.assign(QJ, {
+  "ret-65": ["Repousser l'âge légal de départ à la retraite à 65 ans ou plus", "La loi actuelle fixe l'âge légal à 64 ans pour les personnes nées à partir de 1969.", "sps"],
+  "ret-duree": ["Supprimer l'âge minimal de départ à la retraite : chacun partirait quand il veut, avec une pension qui dépend de ses années de cotisation", "Aujourd'hui, il faut à la fois atteindre l'âge légal et avoir cotisé assez longtemps pour une pension complète.", "sps"],
+  "ret-min": ["Garantir à tous les retraités au moins 1 000 € par mois", "L'aide actuelle (Aspa) porte les revenus d'une personne seule à 1 043,59 € brut par mois, mais seulement sous condition de ressources.", "spaspa"],
+  "ret-pen": ["Permettre aux personnes qui exercent un métier pénible (nuit, bruit, chaleur…) de partir plus tôt à la retraite", "Le compte pénibilité donne aujourd'hui 4 points par an et par facteur de risque, utilisables pour partir plus tôt.", "spc2p"],
+  "san-inst": ["Limiter l'installation de nouveaux médecins dans les zones qui en ont déjà beaucoup", "En 2025, 891 généralistes se sont installés pour la première fois dans une zone qui manque de médecins.", "egoGA"],
+  "san-am": ["Garder la loi de 2026 qui permet, sous conditions strictes, de demander une aide à mourir", "La loi vise les adultes atteints d'une maladie grave et incurable en phase avancée ou terminale.", "senAM"],
+  "jeu-16": ["Permettre de voter dès 16 ans", "Aujourd'hui, on vote à partir de 18 ans, âge fixé par une loi de 1974.", "senL2"],
+  "edu-tenue": ["Rendre obligatoire une tenue commune pour tous les élèves", "Une expérimentation dans 115 écoles et établissements volontaires s'est arrêtée en 2026.", "bdtU"],
+  "sec-pri": ["Construire beaucoup de nouvelles places de prison", "Au 1er octobre 2026, il y avait 90 937 détenus pour 63 452 places.", "senPR"],
+  "sec-pm": ["Donner plus de pouvoirs aux polices municipales et faciliter leur armement", "Près de 80 % des policiers municipaux sont déjà armés, sur autorisation du préfet.", "cncdh"],
+  "eco-carb": ["Baisser les taxes sur l'essence, le gazole et l'énergie", "La TVA de 20 % et une accise s'ajoutent au prix des carburants.", "dgen"],
+  "eg-co2": ["Augmenter la taxe sur le carbone, qui renchérit l'essence, le gazole, le gaz et le fioul", "Elle est gelée à 44,6 € la tonne de CO2 depuis 2018.", "cdco2"]
+});
+/* Questions fusionnées : chômage + RSA, quotas + regroupement familial. */
+EX["eco-chom"].now.push(["RSA : depuis janvier 2025, les allocataires sont inscrits automatiquement à France Travail et signent un contrat d'engagement avec une cible de 15 heures d'activité par semaine, adaptable selon la situation.", "ftRSA"], ["Le RSA d'une personne seule sans enfant est de 651,69 € par mois ; le département peut le réduire ou le suspendre si les obligations ne sont pas respectées.", "spRSA"]);
+EX["eco-chom"].change.push(["Pour le RSA, durcir voudrait dire rendre les heures d'activité plus contraignantes ou mieux contrôlées ; l'effet n'est pas chiffré ici.", ""]);
+EXH["eco-chom"].clair = "L'assurance chômage verse un revenu à une personne qui perd son emploi, pendant une durée limitée ; le RSA est un revenu minimum pour les personnes sans ressources. Durcir les règles, c'est réduire les durées, rendre l'accès plus difficile ou exiger davantage d'heures d'activité.";
+EXH["eco-chom"].moi = (EXH["eco-chom"].moi || []).concat(["Pour un allocataire du RSA : 15 heures d'activité par semaine sont déjà la cible depuis 2025 ; la mesure les rendrait plus contraignantes."]);
+EXJ["eco-chom"] = (EXJ["eco-chom"] || []).concat([["Le RSA n'est en principe ouvert qu'à partir de 25 ans, sauf exceptions (parent isolé notamment).", "spRSA"]]);
+QJ["eco-chom"] = ["Durcir les conditions de l'allocation chômage ou du RSA (durée plus courte, heures d'activité obligatoires)", QJ["eco-chom"][1] + " Le RSA n'est en principe ouvert qu'à partir de 25 ans.", QJ["eco-chom"][2] + ",spRSA"];
+EX["imm-quota"].now.push(...EX["imm-rf"].now.slice(0, 2));
+EXH["imm-quota"].clair = "Fixer un nombre maximum de personnes étrangères autorisées à s'installer en France chaque année, avec une limite sur les titres de séjour, y compris pour le regroupement familial.";
+QJ["imm-quota"] = ["Fixer un plafond annuel, ou réduire, le nombre d'étrangers autorisés à s'installer légalement en France, y compris par le regroupement familial", QJ["imm-quota"][1], QJ["imm-quota"][2]];
+
 /* Page « Premier vote » (#vote) : mêmes règles que les fiches, chaque fait a sa source. */
 const VOTE = {
   intro: "Voter à l'élection présidentielle suppose d'être inscrit sur les listes électorales. Les étapes ci-dessous reprennent les règles officielles, chacune avec sa source.",
@@ -2688,6 +3016,38 @@ function voteView() {
     </section>`;
 }
 
+/* Retour « J'ai compris / Je n'ai pas compris » sous chaque explication.
+   Sur le site publié, chaque retour est compté comme un événement GoatCounter anonyme
+   (compris/<id> ou incompris/<id>) ; un seul retour par mesure et par navigateur.
+   Le bloc n'apparaît que là où le retour peut être enregistré (site publié, ou fichier ouvert en local pour l'aperçu). */
+const CR_KEY = "prog2027-compris";
+const CR_ON = ["monbarometre2027.fr", "www.monbarometre2027.fr", "lucyflows-sudo.github.io"].includes(location.hostname) || location.protocol === "file:";
+let crDone = {};
+try { crDone = JSON.parse(localStorage.getItem(CR_KEY) || "{}") || {}; } catch (e) {}
+function crThanks(id, v) {
+  return v === "ok"
+    ? `<p class="cr-ok" role="status">Merci, ce retour aide à améliorer les explications.</p>`
+    : `<p class="cr-ok" role="status">Merci. Ce retour signale que l'explication doit être clarifiée. <a href="https://tally.so/r/jeBMNa?mesure=${encodeURIComponent(id)}" target="_blank" rel="noopener">Préciser ce qui n'est pas clair</a> (facultatif).</p>`;
+}
+function crBlock(id) {
+  if (!CR_ON) return "";
+  const v = crDone[id];
+  return `<div class="cr" data-cr-box="${id}">${v ? crThanks(id, v) : `<p class="cr-q" id="cr-${id}">Cette explication est-elle claire ?</p><div class="cr-b" role="group" aria-labelledby="cr-${id}"><button class="chip" data-cr="${id}" data-v="ok" data-key="cr-${id}-ok">J'ai compris</button><button class="chip" data-cr="${id}" data-v="ko" data-key="cr-${id}-ko">Je n'ai pas compris</button></div>`}</div>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cr]");
+  if (!b) return;
+  const id = b.dataset.cr, v = b.dataset.v;
+  if (crDone[id]) return;
+  crDone[id] = v;
+  try { localStorage.setItem(CR_KEY, JSON.stringify(crDone)); } catch (er) {}
+  if (window.goatcounter && window.goatcounter.count) {
+    const m = P.concat(typeof PX !== "undefined" ? PX : []).find((x) => x.id === id);
+    window.goatcounter.count({ path: (v === "ok" ? "compris/" : "incompris/") + id, title: m ? m.text : id, event: true });
+  }
+  document.querySelectorAll(`[data-cr-box="${id}"]`).forEach((box) => { box.innerHTML = crThanks(id, v); });
+});
+
 function explainBlock(id) {
   const e = EX[id];
   if (!e) return "";
@@ -2708,7 +3068,7 @@ function explainBlock(id) {
   const mo = h.moi && h.moi.length ? `<div class="exs moi"><h4>Pour moi, concrètement</h4><ul>${h.moi.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
   const jx = EXJ[id] && EXJ[id].length ? `<div class="exs moi jeu"><h4>Pour les 18-25 ans</h4><ul>${EXJ[id].map(([t, s]) => `<li>${esc(t)} ${srcChips(s)}</li>`).join("")}</ul></div>` : "";
   const tech = `<details class="tech"><summary>Chiffres officiels, situation actuelle et sources</summary>${h.bref ? `<p class="bref">${esc(h.bref)}</p>` : ""}${kf}${sec("Aujourd'hui", now, tb)}${sec("Ce que changerait la mesure", change)}${sec("Comment ça se décide", how)}${gp}<p class="exn">Point de départ officiel, pas une prévision. Chiffres vérifiés le 8 novembre 2026. « Calcul indicatif » : simple opération sur les chiffres cités.</p></details>`;
-  return `<details class="ex"><summary>Comprendre cette mesure</summary>${cl}${mo}${jx}${tech}</details>`;
+  return `<details class="ex"><summary>Comprendre cette mesure</summary>${cl}${mo}${jx}${tech}${crBlock(id)}</details>`;
 }
 
 function propCard(p) {
@@ -2724,6 +3084,11 @@ function propCard(p) {
   </div>`;
 }
 
+/* Mesure retirée du baromètre : explication seule, sans réponse à donner. */
+function outCard(p) {
+  return `<div class="q hors" id="m-${p.id}"><p class="qt">${esc(p.text)}</p><p class="note">Hors baromètre : cette mesure n'est plus posée comme question, son explication reste disponible.</p>${explainBlock(p.id)}</div>`;
+}
+
 function choixView() {
   const n = responded();
   return `
@@ -2737,7 +3102,8 @@ function choixView() {
     ${jumpRow("Aller à un thème", THEMES.filter((th) => P.some((p) => p.theme === th.id)).map((th) => ["qs-" + th.id, TS[th.id], th.name]))}
     ${THEMES.map((th) => {
       const ps = P.filter((p) => p.theme === th.id);
-      return ps.length ? `<section class="qsec" id="qs-${th.id}" tabindex="-1" aria-labelledby="q-${th.id}"><h3 id="q-${th.id}" class="hh">${ico(th.id)}${esc(th.name)}</h3>${ps.map(propCard).join("")}</section>` : "";
+      const xs = PX.filter((p) => p.theme === th.id);
+      return ps.length ? `<section class="qsec" id="qs-${th.id}" tabindex="-1" aria-labelledby="q-${th.id}"><h3 id="q-${th.id}" class="hh">${ico(th.id)}${esc(th.name)}</h3>${ps.map(propCard).join("")}${xs.length ? `<h4 class="tag mh">Pour aller plus loin, hors baromètre</h4>${xs.map(outCard).join("")}` : ""}</section>` : "";
     }).join("")}
     <p class="reset"><button class="btn" id="reset" type="button">Effacer mes réponses</button></p>
     <div class="stick"><div class="prog" aria-hidden="true"><i id="progi" style="width:${(n / P.length * 100).toFixed(1)}%"></i></div><span id="count">${countText(n)}</span><button class="go-res" data-sub="res">Voir mon résultat</button></div>`;
@@ -2865,7 +3231,7 @@ function datesBlock() {
 }
 function homeView() {
   const n = responded();
-  const ex = P.filter((p) => EX[p.id]);
+  const ex = P.concat(PX).filter((p) => EX[p.id]);
   return `
     <button class="srch-fake" type="button" data-srch="1" data-key="e-srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Rechercher un candidat, une mesure, un mot…</span></button>
     <section class="hero">
@@ -2892,7 +3258,7 @@ function homeView() {
       <h3 id="h-mes">Comprendre une mesure</h3>
       <p>Pour chacune des ${ex.length} mesures : ce qu'elle veut dire en clair, ce qu'elle changerait concrètement, puis les chiffres officiels. Un choix ouvre la mesure dans le baromètre.</p>
       <details class="how"><summary>Voir les ${ex.length} mesures, par thème</summary>
-        ${THEMES.map((th) => { const ps = ex.filter((p) => p.theme === th.id); return ps.length ? `<h4 class="tag mh">${esc(th.name)}</h4><ul class="mlist">${ps.map((p) => `<li><button class="rowb" data-measure="${p.id}" data-key="m-${p.id}"><span>${esc(p.text)}</span></button></li>`).join("")}</ul>` : ""; }).join("")}
+        ${THEMES.map((th) => { const ps = ex.filter((p) => p.theme === th.id); return ps.length ? `<h4 class="tag mh">${esc(th.name)}</h4><ul class="mlist">${ps.map((p) => `<li><button class="rowb" data-measure="${p.id}" data-key="m-${p.id}"><span>${esc(p.text)}${OUT.has(p.id) ? " (hors baromètre)" : ""}</span></button></li>`).join("")}</ul>` : ""; }).join("")}
       </details>
     </section>
     ${instBlock()}
@@ -3046,14 +3412,14 @@ function buildIndex() {
   const add = (type, w, label, sub, text, act) => { const n = norm(label + " " + text); L.push({ type, w, label, sub, act, head: norm(label), words: [...new Set(n.split(" ").filter(Boolean))], raw: text }); };
   C.forEach((c) => add("Candidats", 5, c.name, c.party, c.party + " " + pshort(c) + " " + sn(c), { go: "c-" + c.id, c }));
   THEMES.forEach((t) => add("Thèmes", 4, t.name, "Toutes les positions sur ce thème", (TS[t.id] || "") + " " + (t.ctx || ""), { go: "t-" + t.id }));
-  const pages = [["Faire mon baromètre", "40 mesures, pour ou contre", "barometre questionnaire quiz test", { go: "p" }],
+  const pages = [["Faire mon baromètre", "44 mesures, pour ou contre", "barometre questionnaire quiz test", { go: "p" }],
     ["Baromètre 18-25 ans", "Questions plus explicites, avec des exemples", "jeunes etudiants apprentis primo votant", { jeune: 1 }],
     ["Premier vote", "S'inscrire, voter, procuration", "inscription listes electorales voter procuration bureau de vote premier vote jeunes", { go: "vote" }],
     ["Les dates clés", "Parrainages, premier et second tour", "dates calendrier tour avril mai parrainages", { go: "accueil", jump: "h-dates" }],
     ["Limites de ce site", "À savoir avant de s'appuyer sur ce site", "limites sources fiabilite", { jump: "limites" }],
     ["À propos et mentions légales", "Qui a fait ce site, données personnelles", "a propos contact mentions legales editeur hebergeur", { jump: "a-propos" }]];
   pages.forEach(([l, s2, t, a]) => add("Pages", 4, l, s2, t, a));
-  P.forEach((p) => { const h = EXH[p.id] || {}; const th = THEMES.find((t) => t.id === p.theme); add("Mesures", 3, p.text, (th ? th.name + " · " : "") + (h.bref || ""), [h.bref, h.clair, (QJ[p.id] || [])[0], th && th.name].filter(Boolean).join(" "), { measure: p.id }); });
+  P.concat(PX).forEach((p) => { const h = EXH[p.id] || {}; const th = THEMES.find((t) => t.id === p.theme); add("Mesures", 3, p.text, (th ? th.name + " · " : "") + (h.bref || ""), [h.bref, h.clair, (QJ[p.id] || [])[0], th && th.name].filter(Boolean).join(" "), { measure: p.id }); });
   C.forEach((c) => THEMES.forEach((t) => (c.t[t.id] || []).forEach(([x]) => add("Positions des candidats", 2, c.name + " · " + t.name, x, x, { go: "c-" + c.id, jump: "sec-" + t.id, c }))));
   return L;
 }

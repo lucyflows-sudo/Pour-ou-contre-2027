@@ -6,7 +6,7 @@ Application web d'une seule page (un seul fichier `index.html`, ~190 Ko, sans bu
 
 ## Objectif
 1. Naviguer par thème (8) ou par candidat (15), chaque position avec sa source.
-2. Baromètre pour/contre aveugle (40 mesures, candidats non nommés pendant les choix) qui indique quel candidat est le plus proche des convictions de la personne. **Jamais une recommandation de vote.**
+2. Baromètre pour/contre aveugle (44 mesures, réponses Pour, Contre ou Sans avis ; « Sans avis » ne compte pas dans le résultat ; candidats non nommés pendant les choix) qui indique quel candidat est le plus proche des convictions de la personne. **Jamais une recommandation de vote.**
 3. Objectif principal : expliquer chaque mesure en langage simple, avec des sources officielles, et dire ce qu'elle changerait par rapport à la situation actuelle. Public visé : des adultes dès 18 ans, sans culture technique.
 
 ## Règles éditoriales (à ne pas casser)
@@ -24,7 +24,9 @@ Repères par nom (les numéros de ligne bougent) :
 - `S` : sources `S[id] = [libellé, url, "p"|"c"]`. `srcChips("id1,id2")` affiche les pastilles.
 - `C` : 15 candidats (attal, batho, becht, glucksmann, lepen, lisnard, melenchon, philippe, polony, retailleau, riner, roussel, tondelier, villepin, zemmour), ordre alphabétique par nom (de Villepin rangé à V). Champ optionnel `maj` : date de recoupement affichée dans la fiche (défaut « 8 novembre 2026 »). `PC` : couleur et nom court du parti. `PH` : photos (data URI, voir règles éditoriales).
 - Les textes qui comptent les candidats utilisent `C.length` (accueil, baromètre).
-- `P` : 40 mesures, ajoutées par `prop(id, theme, texte, positions)`.
+- `P` : 44 mesures au baromètre, ajoutées par `prop(id, theme, texte, positions)`. Répartition validée par Lara le 12 décembre 2026 : 6 questions pour retraites, santé, éducation, sécurité, immigration et économie, 4 pour écologie et institutions. Huit mesures sont sorties du baromètre (`OUT`, gardées dans `PX`) : leur explication reste visible sous « Pour aller plus loin, hors baromètre » (`outCard()`), dans la liste de l'accueil et dans la recherche.
+- Réponses : `state.ans[id]` vaut 1, -1 ou 0 (« Sans avis »). `answered()` ne compte que ±1 (calcul) ; `responded()` compte aussi les « sans avis » (progression).
+- Retour « J'ai compris / Je n'ai pas compris » (`crBlock()`, fin de chaque « Comprendre cette mesure ») : un retour par mesure et par navigateur (`localStorage` `prog2027-compris`), envoyé à GoatCounter comme événement `compris/<id>` ou `incompris/<id>`. Affiché seulement sur le site publié ou en fichier local (`CR_ON`), pas dans l'artefact. « Je n'ai pas compris » propose le formulaire Tally avec `?mesure=<id>` (champ caché `mesure` à créer dans Tally).
 - `EX[id] = {now, change, how}` : listes de `[texte, "src1,src2"]`. `EXH[id] = {bref, key:[[valeur, libellé],…], table?, clair, moi:[…]}`.
   - `clair` : explication en langage simple (2-3 phrases).
   - `moi` : « Pour moi, concrètement », 2 à 4 puces d'impact.
@@ -64,10 +66,10 @@ Si la page est republiée comme artefact : un seul fichier HTML, polices Google 
 - Après chaque modification : lancer le contrôle, pousser sur `main`, puis republier l'artefact si on le garde à jour.
 
 ## Vérification
-`tests/check.js` (Playwright, chromium) ouvre la page à 400×800 en clair et en sombre, puis contrôle : 40 fiches présentes, aucune source manquante dans `S`, pas de texte `undefined` ou `[object`, pas de débordement horizontal, aucune erreur de page. Lancer : `cd tests && node check.js` (le script lit `../index.html` et écrit une capture `home30.png` dans le dossier courant). Une erreur réseau sur les polices Google en environnement sans internet est normale.
+`tests/check.js` (Playwright, chromium) ouvre la page à 400×800 en clair et en sombre, puis contrôle : 44 fiches présentes, aucune source manquante dans `S`, pas de texte `undefined` ou `[object`, pas de débordement horizontal, aucune erreur de page. Lancer : `cd tests && node check.js` (le script lit `../index.html` et écrit une capture `home30.png` dans le dossier courant). Une erreur réseau sur les polices Google en environnement sans internet est normale.
 
 ## État au 8 novembre 2026
-- 40 mesures, toutes avec fiche (« En clair », « Pour moi, concrètement », détail sourcé).
+- 40 mesures (44 depuis le 12 décembre 2026), toutes avec fiche (« En clair », « Pour moi, concrètement », détail sourcé).
 - Réseaux sociaux avant 15 ans : loi votée le 21 juillet 2026, article 1er censuré par le Conseil constitutionnel le 14 août 2026 (décision 2026-911 DC). Le sort du reste de la loi est à vérifier sur la décision complète.
 
 ## Mise à jour du 11 décembre 2026 (candidats)
