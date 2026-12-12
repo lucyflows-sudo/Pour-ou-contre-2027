@@ -359,6 +359,10 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .cq-eq .cqp, .cq-nc .cqp, .cq-info .cqp { color: var(--muted); }
 .cq li > div { min-width: 0; }
 .cqc { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+.cqb { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 10px; padding: 10px 12px; margin: 6px 0 12px; }
+.cq .cqb ul { display: block; margin: 0; padding-left: 1.1em; list-style: disc; }
+.cq .cqb li { display: list-item; margin: 4px 0; line-height: 1.45; }
+.cqbt { font-weight: 700; margin: 0 0 4px; }
 .cqw { display: block; margin-top: 4px; font-size: .8rem; color: var(--accent); font-weight: 500; }
 .cq .cqn { margin: 10px 0 0; font-size: .78rem; color: var(--muted); }
 .exs.gap { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
@@ -3501,6 +3505,7 @@ document.addEventListener("click", (e) => {
 // Ton neutre : aucune couleur de jugement ; « non chiffré » plutôt qu'une extrapolation.
 const CQ = {
   "ret-62": {
+    bref: ["Si vous êtes né en 1969 ou après, vous pourriez partir à la retraite jusqu'à deux ans plus tôt.", "Le montant de votre pension dépendrait toujours du nombre de trimestres cotisés.", "Partir plus tôt coûte cher : il faudrait payer plus de cotisations, plus d'impôts, ou augmenter moins les pensions, selon le projet."],
     pour: ["Pouvoir partir à 62 ans (ou moins) au lieu de 64 ans pour les générations nées à partir de 1969.", "sps"],
     contre: ["Garder la montée vers 64 ans, aujourd'hui suspendue jusqu'au 1er janvier 2028.", "rin"],
     rows: [
@@ -3764,6 +3769,7 @@ const CQ = {
     ]
   },
   "eco-smic": {
+    bref: ["Si vous êtes payé au SMIC, votre salaire augmenterait, mais une partie du gain serait reprise : la prime d'activité baisserait et un peu d'impôt pourrait apparaître.", "Si vous gagnez plus que le SMIC ou si vous êtes retraité, rien ne change directement pour vous.", "Ce sont d'abord les employeurs qui paient. Le débat porte sur l'emploi et sur le coût pour l'État des baisses de cotisations qu'il accorde déjà."],
     pour: ["Augmenter fortement le SMIC, par exemple à 1 700 € nets par mois.", "dre"],
     contre: ["Garder les revalorisations habituelles (1 443 € nets par mois en 2026).", "dre"],
     rows: [
@@ -3850,6 +3856,7 @@ const CQ = {
     ]
   },
   "eg-co2": {
+    bref: ["L'essence, le fioul et le gaz coûteraient plus cher.", "Sans compensation, les ménages modestes et ceux qui vivent loin des villes perdraient le plus, par rapport à leur revenu.", "Si l'argent est reversé aux ménages modestes, la plupart d'entre eux peuvent y gagner : tout dépend du projet."],
     pour: ["Augmenter la taxe carbone ou taxer le carbone des produits importés.", "cdco2,cpTO"],
     contre: ["Garder la taxe carbone gelée à 44,6 € par tonne depuis 2018.", "cdco2"],
     rows: [
@@ -3897,7 +3904,7 @@ function cqBlock(id) {
   if (!q) return "";
   const side = (k, lab) => q[k] ? `<p class="cqs"><b>${lab}</b> ${esc(q[k][0])} ${srcChips(q[k][1])}</p>` : "";
   const rows = q.rows.map(([cat, d, t, s, who, ws]) => `<li class="cq-${d}"><span class="cqp" aria-label="${CQP[d][1]}">${CQP[d][0]}</span><div><b class="cqc">${esc(cat)}</b><span>${esc(t)} ${s ? srcChips(s) : ""}</span>${who ? `<span class="cqw">Concerne : ${esc(who)}${ws ? " " + srcChips(ws) : ""}</span>` : ""}</div></li>`).join("");
-  return `<div class="exs cq"><h4>Ce que cela changerait pour vous</h4>${side("pour", "Être pour :")}${side("contre", "Être contre :")}<p class="cqh">Si la mesure était appliquée :</p><ul>${rows}</ul><p class="cqn">${["up", "down", "eq", "nc", "info"].filter((d) => q.rows.some((r) => r[1] === d)).map((d) => CQP[d].join(" ")).join(" · ")}. Les flèches décrivent un sens, pas un jugement.</p></div>`;
+  return `<div class="exs cq"><h4>Ce que cela changerait pour vous</h4>${q.bref ? `<div class="cqb"><p class="cqbt">En bref, pour vous</p><ul>${q.bref.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}${side("pour", "Être pour :")}${side("contre", "Être contre :")}<p class="cqh">${q.bref ? "Dans le détail, chiffres sourcés :" : "Si la mesure était appliquée :"}</p><ul>${rows}</ul><p class="cqn">${["up", "down", "eq", "nc", "info"].filter((d) => q.rows.some((r) => r[1] === d)).map((d) => CQP[d].join(" ")).join(" · ")}. Les flèches décrivent un sens, pas un jugement.</p></div>`;
 }
 
 function explainBlock(id) {
