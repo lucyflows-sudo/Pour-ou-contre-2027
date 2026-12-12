@@ -36,6 +36,7 @@ Repères par nom (les numéros de ligne bougent) :
   - `clair` : explication en langage simple (2-3 phrases).
   - `moi` : « Pour moi, concrètement », 2 à 4 puces d'impact.
   - Le détail technique (`bref`, chiffres clés, `now`, `change`, `how`, À savoir) est dans un volet replié « Chiffres officiels, situation actuelle et sources ».
+- Carte d'une mesure (demande de Lara, 12 déc. 2026) : hors baromètre, toucher une mesure (`data-measure` : fiches, comparaison, liste de l'accueil) ouvre une carte par-dessus la page (`openSheet()`, `sheetHtml()`, `#sheet`) : qui est pour (violet) ou contre (rouge), puis `explainBlock` ouvert, puis « Donner mon avis dans le baromètre ». Fermeture par ×, fond, Échap ou bouton retour (entrée d'historique `history.pushState({sheet})`, `popstate`). Dans le baromètre, `data-measure` garde l'ancien comportement (aveugle).
 - `explainBlock(id)` rend le bloc, `propCard(p)` la carte d'une mesure, `homeView()` l'accueil.
 - Routage par hash ASCII : `#accueil` (défaut), `#t-<theme>`, `#c-<candidat>`, `#p` (baromètre). Fonctions `route()` et `go()`.
 - État : `state = {view, theme, cand, hidden, filterOpen, sub, ans}`. `localStorage` : `prog2027-reponses` et `prog2027-theme` (toujours en try/catch).
