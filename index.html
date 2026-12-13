@@ -917,6 +917,8 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 @media (max-width: 640px) { :where(#app, .sheet, footer) :where(p, li, dd, .qx, .qo) { text-align: start; text-align-last: auto; text-wrap: pretty; } }
 button, .chip, .tab, .src, th, td, caption, h1, h2, h3, h4, summary { -webkit-hyphens: manual; hyphens: manual; }
 h1, h2 { letter-spacing: -.015em; }
+/* Ordinateur : la phrase sous les trois tuiles de l'accueil occupe toute la largeur, sur une ligne. Téléphone inchangé. */
+@media (min-width: 900px) { .wrap .hero p.hint { max-width: none; text-align: left; hyphens: manual; -webkit-hyphens: manual; } }
 /* Encart unique « Soutenir le site » (téléphone et ordinateur) : titre, une phrase, un bouton, deux liens. */
 .wrap .hub.sout-promo { display: grid; gap: 14px; margin-top: 30px; padding: 18px; border-radius: 20px; border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 17%, var(--surface)), var(--surface) 78%); box-shadow: var(--shadow); }
 .sout-promo h3 { margin: 0 0 4px; }
