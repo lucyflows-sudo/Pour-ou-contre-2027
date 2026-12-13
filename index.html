@@ -906,6 +906,23 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 @media (max-width: 640px) { :where(#app, .sheet, footer) :where(p, li, dd, .qx, .qo) { text-align: start; text-align-last: auto; text-wrap: pretty; } }
 button, .chip, .tab, .src, th, td, caption, h1, h2, h3, h4, summary { -webkit-hyphens: manual; hyphens: manual; }
 h1, h2 { letter-spacing: -.015em; }
+/* Ordinateur : bas de l'accueil et pied de page. Un seul encart « Soutenir le site » ; les rappels répétés sont masqués. Téléphone inchangé. */
+.sout-promo { display: none; }
+@media (min-width: 900px) {
+  .sout-cta-line, .sout-line .sout-rest { display: none; }
+  .wrap .hub.sout-promo { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; margin-top: 34px; padding: 22px 28px; border-radius: 22px; border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 17%, var(--surface)), var(--surface) 78%); box-shadow: var(--shadow); }
+  .sout-promo h3 { margin: 0 0 4px; }
+  .sout-promo p { margin: 0; max-width: 62ch; }
+  .sout-promo .cta { flex: none; white-space: nowrap; }
+  footer { max-width: none; }
+}
+@media (min-width: 1100px) {
+  #app > .hub:has(> #h-mes) { grid-column: auto; }
+  footer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; margin-top: 36px; }
+  footer > p { grid-column: 1 / -1; }
+  footer .apropos { gap: 0; }
+  footer .fold, footer .fold:first-child { align-self: start; margin: 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+}
 /* Ordinateur : détail des programmes, pastilles « Aller à » sur plusieurs lignes. Téléphone inchangé. */
 @media (min-width: 900px) {
   .tdet .jump { flex-wrap: wrap; overflow: visible; gap: 8px 6px; margin-inline: 0; padding-inline: 0; }
@@ -1010,7 +1027,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: from-font; }
       <p id="credits-photo"><strong>Crédits photo.</strong> Gabriel Attal : info.gouv.fr ; Delphine Batho : Wikimedia Commons ; Olivier Becht : info.gouv.fr ; Raphaël Glucksmann : Wikimedia Commons ; Marine Le Pen : Wikimedia Commons ; David Lisnard : Revue Politique ; Jean-Luc Mélenchon : Hans Lucas ; Édouard Philippe : Wikimedia Commons ; Natacha Polony : Le Parisien ; Bruno Retailleau : Sénat ; Teddy Riner : RTL ; Fabien Roussel : La Croix ; Marine Tondelier : franceinfo ; Dominique de Villepin : Wikimedia Commons ; Éric Zemmour : Wikimedia Commons. Photos recadrées et réduites pour ce site.</p>
       <p><strong>Hébergeur.</strong> GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
     </div></details>
-    <p class="sout-line"><a href="#soutenir">Soutenir le site</a> : vos retours, le faire connaître<span id="sout-don-txt"></span>.</p>
+    <p class="sout-line"><a href="#soutenir">Soutenir le site</a><span class="sout-rest"> : vos retours, le faire connaître<span id="sout-don-txt"></span>.</span></p>
     <p class="seo-nav">Toutes les pages : <a href="https://monbarometre2027.fr/candidats/">Candidats</a> · <a href="https://monbarometre2027.fr/themes/">Thèmes</a> · <a href="https://monbarometre2027.fr/mesures/">Mesures expliquées</a> · <a href="https://monbarometre2027.fr/premier-vote/">Premier vote</a> · <a href="https://monbarometre2027.fr/plan-du-site/">Plan du site</a></p>
   </footer>
 </div>
@@ -5047,7 +5064,13 @@ function homeView() {
       </details>
     </section>
     <p class="sout-cta-line">Vos retours sont ce qui fait progresser ce site. <a href="#soutenir" data-key="e-sout">Soutenir le site</a></p>
-    ${instBlock()}`;
+    ${instBlock()}
+    ${soutPromo()}`;
+}
+
+function soutPromo() {
+  const b = DON_URL ? `<a class="cta sout-cta" href="${esc(DON_URL)}" target="_blank" rel="noopener">Faire une contribution</a>` : `<a class="cta sout-cta" href="#soutenir" data-key="e-sout2">Soutenir le site</a>`;
+  return `<section class="hub sout-promo" aria-labelledby="h-sp"><div><h3 id="h-sp">Soutenir le site</h3><p>Ce site est gratuit, sans publicité et sans compte. Une contribution libre l’aide à rester à jour jusqu’au scrutin.</p></div>${b}</section>`;
 }
 
 function renderBar() {
