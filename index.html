@@ -355,7 +355,14 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .uses button.main { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); box-shadow: 0 8px 20px -10px var(--accent); }
 .uses button.main small { color: color-mix(in srgb, var(--accent-fg) 85%, transparent); }
 .uses button.main .n { background: color-mix(in srgb, var(--accent-fg) 20%, transparent); color: var(--accent-fg); }
-@media (min-width: 720px) { .uses { grid-template-columns: repeat(3, 1fr); } .uses button { align-items: center; align-content: start; gap: 8px 12px; } .uses .n { grid-row: auto; } .uses small { grid-column: 1 / -1; } }
+@media (min-width: 720px) { .uses { grid-template-columns: repeat(2, 1fr); } .uses button { align-items: center; align-content: start; gap: 8px 12px; } .uses .n { grid-row: auto; } .uses small { grid-column: 1 / -1; } }
+@media (min-width: 1000px) { .uses { grid-template-columns: repeat(4, 1fr); } }
+.par-home .tiles { margin-top: 10px; }
+.par-all .row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.par-all .row h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.par-all .card > p:last-child { margin: 14px 0 0; }
+@media (min-width: 1100px) { .wrap .sections.par-all { display: grid; column-count: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; } .sections.par-all > .card { margin: 0; } }
+.par-hero p { margin: 8px 0 0; }
 .pick { margin: 18px 0; padding: 18px 16px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); display: grid; gap: 12px; max-width: 640px; }
 .pick h2 { font-size: 1.35rem; margin: 0; }
 .pick p { margin: 0; color: var(--muted); }
@@ -1028,7 +1035,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: from-font; }
       <p><strong>Hébergeur.</strong> GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
     </div></details>
     <p class="sout-line"><a href="#soutenir">Soutenir le site</a><span class="sout-rest"> : vos retours, le faire connaître<span id="sout-don-txt"></span>.</span></p>
-    <p class="seo-nav">Toutes les pages : <a href="https://monbarometre2027.fr/candidats/">Candidats</a> · <a href="https://monbarometre2027.fr/themes/">Thèmes</a> · <a href="https://monbarometre2027.fr/mesures/">Mesures expliquées</a> · <a href="https://monbarometre2027.fr/premier-vote/">Premier vote</a> · <a href="https://monbarometre2027.fr/plan-du-site/">Plan du site</a></p>
+    <p class="seo-nav">Toutes les pages : <a href="https://monbarometre2027.fr/candidats/">Candidats</a> · <a href="https://monbarometre2027.fr/themes/">Thèmes</a> · <a href="https://monbarometre2027.fr/mesures/">Mesures expliquées</a> · <a href="https://monbarometre2027.fr/premier-vote/">Premier vote</a> · <a href="https://monbarometre2027.fr/paroles/">Prises de parole</a> · <a href="https://monbarometre2027.fr/plan-du-site/">Plan du site</a></p>
   </footer>
 </div>
 
@@ -2180,20 +2187,38 @@ function parDate(iso) {
   return `${d === 1 ? "1er" : d} ${mois[m - 1]} ${y}`;
 }
 function parBlock(c) { return withSrc(() => parBlockRaw(c)); }
-function parBlockRaw(c) {
-  const arr = VID[c.id] || [];
-  const body = arr.length
-    ? `<ul class="vids">${arr.map(([id, t, ch, d, min]) => `<li>
+function vidList(arr) {
+  return `<ul class="vids">${arr.map(([id, t, ch, d, min]) => `<li>
         <button type="button" class="vid" data-vid="${id}" aria-label="Lire la vidéo : ${esc(t)}">
           <span class="vid-play" aria-hidden="true"></span><span class="vid-min">${min} min</span>
         </button>
         <p class="vid-t">${esc(t)}${srcChips("vd_" + id)}</p>
-        <p class="vid-m"><time datetime="${d}">${esc(parDate(d))}</time> · ${esc(ch)}</p></li>`).join("")}</ul>`
-    : `<p class="empty">Aucune vidéo récente d'un média public n'a été retrouvée.</p>`;
+        <p class="vid-m"><time datetime="${d}">${esc(parDate(d))}</time> · ${esc(ch)}</p></li>`).join("")}</ul>`;
+}
+const PAR_NOTE = `Les deux vidéos les plus récentes retrouvées où le candidat s'exprime lui-même (entretien, grand oral, discours), sans commentaire de la rédaction, sur les chaînes de médias publics ou, à défaut, d'un autre média ou de la chaîne du candidat. La vidéo ne se charge qu'au clic : aucune connexion à YouTube avant.`;
+/* Page « Les candidats s'expriment » (#paroles, demande de Lara, 13 déc. 2026) : mêmes vidéos que les fiches, 15 candidats,
+   ordre alphabétique, même présentation pour tous. */
+function parolesView() { return `
+    <section class="hero par-hero">
+      <h2 id="par-top">Les candidats s'expriment</h2>
+      <p>Au-delà des programmes, écouter chaque candidat dans ses propres mots : ses deux dernières prises de parole, en entretien, en grand oral ou en discours. Les ${C.length} candidats sont présentés de la même façon, par ordre alphabétique.</p>
+      <p class="note">${PAR_NOTE} Liste vérifiée le ${VID_MAJ}, mise à jour chaque semaine.</p>
+    </section>
+    ${jumpRow("Aller à un candidat", C.map((c) => ["sec-par-" + c.id, sn(c), c.name]))}
+    <div class="sections par-all">${C.map((c) => `
+      <section class="card" id="sec-par-${c.id}" tabindex="-1" aria-labelledby="s-par-${c.id}" style="--pc:${col(c)}">
+        <div class="row">${av(c, 44)}<h3 id="s-par-${c.id}" class="hh">${esc(c.name)} ${pill(c)}</h3></div>
+        ${withSrc(() => (VID[c.id] || []).length ? vidList(VID[c.id]) : `<p class="empty">Aucune vidéo récente retrouvée.</p>`)}
+        <p><button class="btn more" type="button" data-go="c-${c.id}" data-key="par-f-${c.id}">Voir la fiche de ${esc(c.name)}</button></p>
+      </section>`).join("")}</div>`; }
+function parBlockRaw(c) {
+  const arr = VID[c.id] || [];
+  const body = arr.length ? vidList(arr) : `<p class="empty">Aucune vidéo récente d'un média public n'a été retrouvée.</p>`;
   const lack = arr.length === 1 ? `<p class="note">Une seule vidéo récente retrouvée.</p>` : "";
   return `<h3 id="s-paroles" class="hh">Dernières prises de parole en vidéo</h3>
     ${body}${lack}
-    <p class="note">Les deux vidéos les plus récentes retrouvées où le candidat s'exprime lui-même (entretien, grand oral, discours), sans commentaire de la rédaction, sur les chaînes de médias publics ou, à défaut, d'un autre média ou de la chaîne du candidat. La vidéo ne se charge qu'au clic : aucune connexion à YouTube avant. Liste vérifiée le ${VID_MAJ}, mise à jour chaque semaine.</p>`;
+    <p class="note">${PAR_NOTE} Liste vérifiée le ${VID_MAJ}, mise à jour chaque semaine.</p>
+    <p><button class="btn more" type="button" data-go="paroles" data-key="par-all">Écouter les ${C.length} candidats</button></p>`;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-vid]");
@@ -5042,9 +5067,16 @@ function homeView() {
       <div class="uses" role="group" aria-label="Ce que permet ce site">
         <button class="main" type="button" data-go="p" data-key="e-p"><span class="n" aria-hidden="true">1</span><b>${n ? "Reprendre mon baromètre" : "Faire le baromètre"}</b><small>${n ? esc(countText(n)) + "." : P.length + " mesures, pour ou contre : voir de quel candidat on se sent le plus proche."}</small></button>
         <button type="button" data-uses="h-mes" data-key="e-mes"><span class="n" aria-hidden="true">2</span><b>Comprendre les mesures</b><small>Chacune expliquée en clair, avec ce qu'elle changerait et ses sources.</small></button>
-        <button type="button" data-go="vote" data-key="e-vote0"><span class="n" aria-hidden="true">3</span><b>Préparer son vote</b><small>Inscription avant le 12 mars 2027, procuration, déroulement des deux tours.</small></button>
+        <button type="button" data-go="paroles" data-key="e-par0"><span class="n" aria-hidden="true">3</span><b>Écouter les candidats</b><small>Leurs dernières prises de parole en vidéo : entretiens, grands oraux, discours.</small></button>
+        <button type="button" data-go="vote" data-key="e-vote0"><span class="n" aria-hidden="true">4</span><b>Préparer son vote</b><small>Inscription avant le 12 mars 2027, procuration, déroulement des deux tours.</small></button>
       </div>
       <p class="hint">Positions de ${C.length} candidats, toutes sourcées. Les candidats ne sont pas nommés pendant les choix. Aucune recommandation de vote.</p>
+    </section>
+    <section class="hub par-home" aria-labelledby="h-par">
+      <h3 id="h-par">Les candidats s'expriment</h3>
+      <p>Au-delà des programmes, écouter chaque candidat dans ses propres mots : ses deux dernières prises de parole en vidéo, présentées de la même façon pour les ${C.length} candidats.</p>
+      <div class="tiles cands">${C.map((c) => `<button class="tile" data-go="paroles-${c.id}" data-key="e-par-${c.id}" aria-label="${esc(c.name)} : prises de parole en vidéo">${av(c, 40)}<span class="tx"><b>${esc(c.name)}</b><small>${(VID[c.id] || []).length} vidéo${(VID[c.id] || []).length > 1 ? "s" : ""}</small></span></button>`).join("")}</div>
+      <p class="mxlink"><button class="btn" type="button" data-go="paroles" data-key="e-par-all">Écouter tous les candidats</button></p>
     </section>
     <section class="hub" aria-labelledby="h-th">
       <h3 id="h-th">Explorer par thème</h3>
@@ -5100,7 +5132,7 @@ function renderBar() {
 
 function render() {
   renderBar();
-  document.getElementById("app").innerHTML = state.view === "home" ? homeView() : state.view === "vote" ? voteView() : state.view === "sout" ? soutView() : state.view === "theme" ? themeView() : state.view === "cand" ? candView() : (state.sub === "res" ? resView() : choixView());
+  document.getElementById("app").innerHTML = state.view === "home" ? homeView() : state.view === "vote" ? voteView() : state.view === "sout" ? soutView() : state.view === "paroles" ? parolesView() : state.view === "theme" ? themeView() : state.view === "cand" ? candView() : (state.sub === "res" ? resView() : choixView());
   if (lastFocus) {
     const el = document.querySelector(`[data-key="${lastFocus}"]`);
     if (el) el.focus({ preventScroll: true });
@@ -5114,7 +5146,7 @@ let tocItems = [];
 function buildToc() {
   const app = document.getElementById("app");
   const row = app.querySelector(".jump");
-  const NAMES = { "h-th": "Découvrir les thèmes", "h-ca": "Découvrir les candidats", "h-mes": "Comprendre une mesure", "h-inst": "Le rôle du président après l'élection", "h-dates": "Les dates clés" };
+  const NAMES = { "h-par": "Les candidats s'expriment", "h-th": "Découvrir les thèmes", "h-ca": "Découvrir les candidats", "h-mes": "Comprendre une mesure", "h-inst": "Le rôle du président après l'élection", "h-dates": "Les dates clés" };
   let items = row ? [...row.querySelectorAll("[data-jump]")].map((b) => [b.dataset.jump, b.getAttribute("aria-label") || b.textContent.trim()])
     : [...app.querySelectorAll("h2[id], h3[id]")].map((h) => [h.id, NAMES[h.id] || (h.childNodes[0] && h.childNodes[0].textContent || h.textContent).trim()]);
   items = items.filter(([id, t]) => t && document.getElementById(id));
@@ -5232,6 +5264,7 @@ function buildIndex() {
   const pages = [["Faire mon baromètre", "48 mesures, pour ou contre", "barometre questionnaire quiz test", { go: "p" }],
     ["Baromètre 18-25 ans", "Questions plus explicites, avec des exemples", "jeunes etudiants apprentis primo votant", { jeune: 1 }],
     ["Premier vote", "S'inscrire, voter, procuration", "inscription listes electorales voter procuration bureau de vote premier vote jeunes", { go: "vote" }],
+    ["Les candidats s'expriment", "Prises de parole en vidéo des 15 candidats", "paroles parole video videos entretien entretiens interview discours grand oral ecouter candidats", { go: "paroles" }],
     ["Soutenir le site", "Le faire connaître, le corriger, y contribuer", "soutenir soutien don dons contribuer contribution aider participer financer", { go: "soutenir" }],
     ["Les dates clés", "Parrainages, premier et second tour", "dates calendrier tour avril mai parrainages", { go: "accueil", jump: "h-dates" }],
     ["Limites de ce site", "À savoir avant de s'appuyer sur ce site", "limites sources fiabilite", { jump: "limites" }],
@@ -5374,6 +5407,7 @@ function route(fresh) {
   if (h === "p") { state.view = "baro"; }
   else if (h === "vote") { state.view = "vote"; }
   else if (h === "soutenir") { state.view = "sout"; }
+  else if (h === "paroles" || (h.startsWith("paroles-") && C.some((c) => "paroles-" + c.id === h))) { state.view = "paroles"; if (h !== "paroles") pendingJump = "sec-par-" + h.slice(8); }
   else if (h.startsWith("t-") && THEMES.some((t) => "t-" + t.id === h)) { state.view = "theme"; state.theme = h.slice(2); }
   else if (h.startsWith("c-") && C.some((c) => "c-" + c.id === h)) { state.view = "cand"; state.cand = h.slice(2); }
   else if (h === "matrice") { state.view = "cand"; state.cand = "__m"; state.fromMx = false; }

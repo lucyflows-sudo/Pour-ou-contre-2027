@@ -10,7 +10,7 @@ const { chromium } = require("playwright");
 const ROOT = path.resolve(__dirname, "../..");
 const SITE = "https://monbarometre2027.fr";
 const NAME = "Mon baromètre 2027";
-const GEN = ["candidats", "mesures", "themes", "premier-vote", "plan-du-site"];
+const GEN = ["candidats", "mesures", "themes", "premier-vote", "paroles", "plan-du-site"];
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const cut = (s, n = 155) => { s = String(s).replace(/\s+/g, " ").trim(); if (s.length <= n) return s; const t = s.slice(0, n - 1); return t.slice(0, t.lastIndexOf(" ")).replace(/[ ,;:.(]+$/, "") + "…"; };
@@ -33,7 +33,7 @@ async function loadData() {
   await p.route(/^https?:/, (r) => r.abort());
   await p.goto("file://" + path.join(ROOT, "index.html"));
   const d = await p.evaluate(() => ({
-    THEMES, S, C, P, PX, EX, EXH, EXJ, VOTE, PC, CQ: typeof CQ === "undefined" ? {} : CQ,
+    THEMES, S, C, P, PX, EX, EXH, EXJ, VOTE, PC, CQ: typeof CQ === "undefined" ? {} : CQ, VID: typeof VID === "undefined" ? {} : VID, VID_MAJ: typeof VID_MAJ === "undefined" ? "" : VID_MAJ,
     ogImage: (document.querySelector('meta[property="og:image"]') || {}).content || "",
   }));
   await b.close();
@@ -41,7 +41,7 @@ async function loadData() {
 }
 
 function render(d) {
-  const { THEMES, S, C, P, PX, EX, EXH, EXJ, VOTE, PC, CQ } = d;
+  const { THEMES, S, C, P, PX, EX, EXH, EXJ, VOTE, PC, CQ, VID, VID_MAJ } = d;
   const AR = { up: "↑", down: "↓", eq: "=", nc: "?", info: "i" };
   const ALL = [...P.map((x) => ({ ...x, out: false })), ...PX.map((x) => ({ ...x, out: true }))];
   const TH = Object.fromEntries(THEMES.map((t) => [t.id, t]));
@@ -103,7 +103,7 @@ ${srcBlock()}
 </main>
 <footer class="foot wrap">
 <p>${NAME} est une initiative citoyenne et indépendante. Chaque position est accompagnée de sa source : pastille pleine pour la presse ou une source officielle, pointillés pour un comparateur en ligne ou un think-tank. Le baromètre indique de quelles positions publiques on se rapproche ; ce n'est jamais une recommandation de vote.</p>
-<p><a href="/">Accueil</a> · <a href="/#p">Baromètre</a> · <a href="/candidats/">Candidats</a> · <a href="/mesures/">Mesures</a> · <a href="/themes/">Thèmes</a> · <a href="/premier-vote/">Premier vote</a> · <a href="/plan-du-site/">Plan du site</a> · <a href="/#a-propos">À propos et mentions légales</a></p>
+<p><a href="/">Accueil</a> · <a href="/#p">Baromètre</a> · <a href="/candidats/">Candidats</a> · <a href="/mesures/">Mesures</a> · <a href="/themes/">Thèmes</a> · <a href="/premier-vote/">Premier vote</a> · <a href="/paroles/">Prises de parole</a> · <a href="/plan-du-site/">Plan du site</a> · <a href="/#a-propos">À propos et mentions légales</a></p>
 </footer>
 <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://monbarometre2027.goatcounter.com/count"></script>
 </body>
@@ -233,10 +233,19 @@ ${VOTE.steps.map(([id, t, items]) => `<section id="${id}"><h2>${esc(t)}</h2><ul>
 <p class="actions"><a class="cta" href="/#p">Faire le baromètre</a> <a class="btn" href="/mesures/">Les mesures expliquées</a></p></section>` });
 
   /* Plan du site */
+  /* Les candidats s'expriment : prises de parole en vidéo (liens vers les vidéos, lecture sur le site) */
+  const mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  const fdate = (iso) => { const [y, m, dd] = iso.split("-").map(Number); return `${dd === 1 ? "1er" : dd} ${mois[m - 1]} ${y}`; };
+  page({ url: "/paroles/", title: ttl(`Les candidats s'expriment : vidéos 2027 | ${NAME}`, `Les candidats s'expriment : vidéos 2027`),
+    desc: fit([`Les dernières prises de parole en vidéo des ${C.length} candidats à la présidentielle 2027 : entretiens, grands oraux, discours.`, "Même présentation pour tous, par ordre alphabétique."]),
+    crumbs: [home, ["Les candidats s'expriment", "/paroles/"]],
+    body: `<h1>Les candidats s'expriment</h1><p class="lead">Au-delà des programmes, écouter chaque candidat dans ses propres mots : ses deux dernières prises de parole en vidéo (entretien, grand oral, discours), sans commentaire de la rédaction. Les ${C.length} candidats sont présentés de la même façon, par ordre alphabétique. Liste vérifiée le ${esc(VID_MAJ)}, mise à jour chaque semaine. <a href="/#paroles">Lire les vidéos sur le site</a>.</p>
+${C.map((c) => `<section><h2><a href="/candidats/${c.id}/">${esc(c.name)}</a> <small>${esc(party(c))}</small></h2><ul>${(VID[c.id] || []).map(([id, t, ch, dd, min]) => `<li><a href="https://www.youtube.com/watch?v=${id}" rel="noopener">${esc(t)}</a> : ${fdate(dd)}, ${esc(ch)}, ${min} min</li>`).join("") || "<li>Aucune vidéo récente retrouvée.</li>"}</ul></section>`).join("\n")}` });
+
   page({ url: "/plan-du-site/", title: `Plan du site | ${NAME}`, desc: `Toutes les pages de ${NAME} : candidats, thèmes, mesures expliquées et premier vote.`,
     crumbs: [home, ["Plan du site", "/plan-du-site/"]],
     body: `<h1>Plan du site</h1>
-<section><h2>Application</h2><ul><li><a href="/">Accueil</a></li><li><a href="/#p">Le baromètre</a></li><li><a href="/premier-vote/">Premier vote</a></li></ul></section>
+<section><h2>Application</h2><ul><li><a href="/">Accueil</a></li><li><a href="/#p">Le baromètre</a></li><li><a href="/premier-vote/">Premier vote</a></li><li><a href="/paroles/">Les candidats s'expriment</a></li></ul></section>
 <section><h2><a href="/candidats/">Candidats</a></h2><ul>${C.map((c) => `<li><a href="/candidats/${c.id}/">${esc(c.name)}</a></li>`).join("")}</ul></section>
 <section><h2><a href="/themes/">Thèmes</a></h2><ul>${THEMES.map((t) => `<li><a href="/themes/${t.id}/">${esc(t.name)}</a></li>`).join("")}</ul></section>
 <section><h2><a href="/mesures/">Mesures</a></h2><ul>${ALL.map((m) => `<li><a href="/mesures/${m.id}/">${esc(m.text)}</a></li>`).join("")}</ul></section>` });
