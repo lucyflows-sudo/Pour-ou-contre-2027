@@ -51,9 +51,20 @@ function render(d) {
   const maj = (c) => c.maj || "8 novembre 2026";
   const files = {};
 
-  const chips = (ids) => (ids || "").split(",").map((x) => S[x.trim()]).filter(Boolean)
-    .map((s) => `<a class="src ${s[2]}" href="${esc(s[1])}" rel="noopener" title="${s[2] === "c" ? "Comparateur en ligne, à recouper avec le site du candidat" : "Source presse ou officielle"}">${esc(s[0])}</a>`).join(" ");
-  const li = ([t, s]) => `<li>${esc(t)} ${chips(s)}</li>`;
+  /* Sources regroupées (demande de Lara, 13 déc. 2026) : notes numérotées dans le texte, liste « Sources » en bas de page.
+     Le collecteur est vidé par page() ; le corps d'une page est toujours construit juste avant son appel. */
+  let cur = { list: [], idx: {} };
+  const chips = (ids) => {
+    const ns = (ids || "").split(",").map((x) => x.trim()).filter((id) => S[id]).map((id) => cur.idx[id] || (cur.idx[id] = cur.list.push(id)));
+    if (!ns.length) return "";
+    return `<sup class="fn">${[...new Set(ns)].sort((x, y) => x - y).map((n) => `<a href="#src-${n}" aria-label="Source ${n}">${n}</a>`).join("<i>,</i>")}</sup>`;
+  };
+  const srcBlock = () => {
+    const c = cur; cur = { list: [], idx: {} };
+    if (!c.list.length) return "";
+    return `<section class="srcbox" id="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ol>${c.list.map((id, i) => { const s = S[id]; return `<li id="src-${i + 1}"><a class="src ${s[2]}" href="${esc(s[1])}" rel="noopener" title="${s[2] === "c" ? "Comparateur en ligne, à recouper avec le site du candidat" : "Source presse ou officielle"}">${esc(s[0])}</a></li>`; }).join("")}</ol></section>`;
+  };
+  const li = ([t, s]) => `<li>${esc(t)}${chips(s)}</li>`;
 
   function page({ url, title, desc, crumbs, body, ld = [] }) {
     const bc = { "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -88,6 +99,7 @@ ${lds}
 <main class="wrap">
 <nav class="crumbs" aria-label="Fil d'Ariane">${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${u}">${esc(n)}</a>`).join(" › ")}</nav>
 ${body}
+${srcBlock()}
 </main>
 <footer class="foot wrap">
 <p>${NAME} est une initiative citoyenne et indépendante. Chaque position est accompagnée de sa source : pastille pleine pour la presse ou une source officielle, pointillés pour un comparateur en ligne ou un think-tank. Le baromètre indique de quelles positions publiques on se rapproche ; ce n'est jamais une recommandation de vote.</p>
@@ -119,7 +131,7 @@ ${body}
 <p class="actions"><a class="cta" href="/#c-${c.id}">Voir la fiche dans l'application</a> <a class="btn" href="/#p">Faire le baromètre</a></p>
 ${themes.map((t) => `<section><h2>${esc(t.name)}</h2><ul>${c.t[t.id].map(li).join("")}</ul><p class="more"><a href="/themes/${t.id}/">Comparer les candidats sur le thème ${esc(lc1(t.name))}</a></p></section>`).join("")}
 <section><h2>Ses positions sur les mesures du baromètre</h2>
-${ms.length ? `<ul class="pos">${ms.map((m) => `<li><span class="tag ${m.st[c.id][0] === 1 ? "pour" : "contre"}">${posLabel(m.st[c.id][0])}</span> <a href="/mesures/${m.id}/">${esc(m.text)}</a>${m.st[c.id][2] ? ` : ${esc(m.st[c.id][2])}` : ""} ${chips(m.st[c.id][1])}</li>`).join("")}</ul>` : `<p>Aucune position comparable n'a été documentée sur les mesures du baromètre. Cela ne signifie pas un désaccord : une position peut exister sans avoir été trouvée.</p>`}
+${ms.length ? `<ul class="pos">${ms.map((m) => `<li><span class="tag ${m.st[c.id][0] === 1 ? "pour" : "contre"}">${posLabel(m.st[c.id][0])}</span> <a href="/mesures/${m.id}/">${esc(m.text)}</a>${m.st[c.id][2] ? ` : ${esc(m.st[c.id][2])}` : ""}${chips(m.st[c.id][1])}</li>`).join("")}</ul>` : `<p>Aucune position comparable n'a été documentée sur les mesures du baromètre. Cela ne signifie pas un désaccord : une position peut exister sans avoir été trouvée.</p>`}
 </section>
 <nav class="pn">${pv ? `<a href="/candidats/${pv.id}/">← ${esc(pv.name)}</a>` : "<span></span>"}${nx ? `<a href="/candidats/${nx.id}/">${esc(nx.name)} →</a>` : ""}</nav>
 <nav class="more"><p>Les autres candidats, par ordre alphabétique : ${C.filter((x) => x.id !== c.id).map((x) => `<a href="/candidats/${x.id}/">${esc(x.name)}</a>`).join(" · ")}</p></nav>`;
@@ -137,7 +149,7 @@ ${ms.length ? `<ul class="pos">${ms.map((m) => `<li><span class="tag ${m.st[c.id
     const now = keep(e.now), change = keep(e.change), how = keep(e.how);
     const sec = (title, arr, extra = "") => (arr.length || extra) ? `<section><h2>${title}</h2>${arr.length ? `<ul>${arr.map(li).join("")}</ul>` : ""}${extra}</section>` : "";
     const pour = C.filter((c) => m.st[c.id] && m.st[c.id][0] === 1), contre = C.filter((c) => m.st[c.id] && m.st[c.id][0] === -1), sans = C.filter((c) => !m.st[c.id]);
-    const posList = (arr) => `<ul class="pos">${arr.map((c) => `<li><a href="/candidats/${c.id}/">${esc(c.name)}</a> (${esc(party(c))})${m.st[c.id][2] ? ` : ${esc(m.st[c.id][2])}` : ""} ${chips(m.st[c.id][1])}</li>`).join("")}</ul>`;
+    const posList = (arr) => `<ul class="pos">${arr.map((c) => `<li><a href="/candidats/${c.id}/">${esc(c.name)}</a> (${esc(party(c))})${m.st[c.id][2] ? ` : ${esc(m.st[c.id][2])}` : ""}${chips(m.st[c.id][1])}</li>`).join("")}</ul>`;
     const tb = h.table ? `<table><tbody>${h.table.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table>` : "";
     const kf = h.key ? `<div class="kf">${h.key.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>` : "";
     const sibs = ALL.filter((x) => x.theme === m.theme && x.id !== m.id);
