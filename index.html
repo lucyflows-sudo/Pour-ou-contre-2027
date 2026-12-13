@@ -851,6 +851,11 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 @media (max-width: 480px) { .cqb li { text-align: start; -webkit-hyphens: manual; hyphens: manual; } }
 button, .chip, .tab, .src, th, td, caption, h1, h2, h3, h4, summary { -webkit-hyphens: manual; hyphens: manual; }
 h1, h2 { letter-spacing: -.015em; }
+/* Ordinateur : détail des programmes, pastilles « Aller à » sur plusieurs lignes. Téléphone inchangé. */
+@media (min-width: 900px) {
+  .tdet .jump { flex-wrap: wrap; overflow: visible; gap: 8px 6px; margin-inline: 0; padding-inline: 0; }
+  .tdet .jump > span { width: 100%; padding: 0 0 2px; }
+}
 /* Ordinateur : « Explorer par thème » en grille régulière de cartes (icône, thème, nombre de mesures). Téléphone inchangé. */
 @media (min-width: 900px) {
   .tiles.thband { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -1944,13 +1949,6 @@ function themeView() {
     ${cmpBlock(th)}
     <details class="tdet" id="tdet" ${state.detOpen || !P.some((p) => p.theme === th.id) ? "open" : ""}><summary>Le détail des programmes, candidat par candidat</summary>
     ${shown.length > 1 ? jumpRow("Aller à un candidat", shown.map((c) => ["cd-" + c.id, sn(c), c.name])) : ""}
-    <details class="filter" id="filter" ${state.filterOpen ? "open" : ""}>
-      <summary>Candidats affichés (${shown.length} sur ${C.length})</summary>
-      <div class="filter-grid">
-        ${C.map((c) => `<label for="f-${c.id}"><input type="checkbox" id="f-${c.id}" data-filter="${c.id}" ${state.hidden.has(c.id) ? "" : "checked"}> ${esc(c.name)}</label>`).join("")}
-        <button class="btn" id="show-all" type="button">Tout afficher</button>
-      </div>
-    </details>
     <div class="grid">
       ${shown.map((c) => `
         <article class="card" id="cd-${c.id}" tabindex="-1">
