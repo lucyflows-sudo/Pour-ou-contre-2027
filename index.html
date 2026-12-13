@@ -1050,6 +1050,7 @@ const THEMES = [
 const S = {
   lcpHer: ["LCP (héritages et droits de succession : les propositions des candidats, 27 août 2026)", "https://lcp.fr/actualites/heritages-et-droits-de-succession-que-proposent-les-candidats-a-l-election", "p"],
   psGL: ["Public Sénat (fiscalité, école, immigration : ce que propose Raphaël Glucksmann, 24 août 2026)", "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann", "p"],
+  phEn: ["Édouard Philippe, programme : énergie (mis à jour le 18 novembre 2026)", "https://www.edouardphilippe.fr/programme/energie", "p"],
   lfiMig: ["L'Avenir en commun 2027, chap. « Les nouvelles coopérations de la diplomatie altermondialiste » (section « Pour une politique migratoire humaniste et réaliste »)", "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/", "p"],
   lfiEga: ["L'Avenir en commun 2027, chap. « Faire triompher l'égalité contre le racisme et les discriminations »", "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4", "p"],
   lfiCh2: ["L'Avenir en commun 2027, chap. « Partager les richesses »", "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2", "p"],
@@ -1559,7 +1560,8 @@ const C = [
         ["Aucun nouvel impôt pendant cinq ans ; fiscalité de l'assurance-vie inchangée.", "phCP,afer"]
       ],
       ecologie: [
-        ["Fonds unique d'adaptation au changement climatique doté de 2 Md€ par an.", "eu"]
+        ["Fonds unique d'adaptation au changement climatique doté de 2 Md€ par an.", "eu"],
+        ["Relancer le nucléaire (8 EPR supplémentaires en plus des 6 déjà prévus) et développer les renouvelables « là où elles sont efficaces ».", "phEn"]
       ],
       institutions: [
         ["Vise un rassemblement de la droite et du centre.", "eu"],
@@ -2420,7 +2422,8 @@ prop("eg-nuc", "ecologie", "Sortir progressivement du nucléaire", {
   lisnard: [-1, "voLI", "Réacteurs prolongés jusqu'à 60 ans, EPR et mini-réacteurs"],
   villepin: [-1, "voVIc,ppVI", "Poursuivre les six EPR2"],
   polony: [-1, "srPO", "Renationaliser EDF, défendre le nucléaire"],
-  becht: [-1, "bcEN", "S'appuyer sur le nucléaire pour sortir des fossiles"]
+  becht: [-1, "bcEN", "S'appuyer sur le nucléaire pour sortir des fossiles"],
+  philippe: [-1, "phEn", "Relance du nucléaire : 8 EPR supplémentaires en plus des 6 prévus"]
 });
 prop("eg-enr", "ecologie", "Développer massivement les énergies renouvelables", {
   melenchon: [1, "lcpm", "100 % d'énergies renouvelables au plus tard en 2060"],
