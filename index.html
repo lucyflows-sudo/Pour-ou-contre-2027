@@ -106,6 +106,22 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .src.c { border-style: dashed; }
 a.src:hover { color: var(--accent); border-color: var(--accent); }
 
+/* Notes de sources et bloc « Sources » regroupé en bas de chaque élément */
+sup.fn { font-size: .68em; line-height: 0; vertical-align: super; margin-left: .15em; white-space: nowrap; font-family: var(--mono); font-weight: 600; }
+sup.fn i { font-style: normal; color: var(--muted); }
+sup.fn button { all: unset; cursor: pointer; color: var(--accent); padding: 4px 1px; margin: -4px 0; }
+sup.fn button:hover { text-decoration: underline; }
+sup.fn button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 2px; }
+details.srcbox { margin: 12px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: .78rem; color: var(--muted); text-align: start; hyphens: manual; }
+details.srcbox > summary { cursor: pointer; padding: 4px 0; font-weight: 600; list-style: none; }
+details.srcbox > summary::-webkit-details-marker { display: none; }
+details.srcbox > summary::before { content: "▸"; display: inline-block; margin-right: 6px; transition: transform .15s; }
+details.srcbox[open] > summary::before { transform: rotate(90deg); }
+details.srcbox .srcn { font-weight: 400; }
+details.srcbox ol { margin: 4px 0 2px; padding-left: 1.6em; display: grid; gap: 5px; }
+details.srcbox li { padding-left: 2px; text-align: start; hyphens: manual; }
+details.srcbox li::marker { font-family: var(--mono); font-size: .72rem; color: var(--accent); }
+details.srcbox li.on .src { border-color: var(--accent); color: var(--accent); }
 .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 4px; background: var(--soft); border-radius: 10px; }
 .tab, .chip {
   font: inherit; color: inherit; cursor: pointer;
@@ -1775,10 +1791,50 @@ let lastFocus = null;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 
+/* Sources regroupées (demande de Lara, 13 déc. 2026) : dans un élément (fiche, mesure, thème…), chaque fait porte
+   une note numérotée discrète ; les sources sont listées une fois, en bas, dans un bloc « Sources » replié.
+   Même source = même numéro dans l'élément. Hors élément (collecteur absent), les pastilles restent affichées. */
+let SRCCTX = null, SRCUID = 0;
 function srcChips(ids) {
-  const h = srcList(ids);
-  return h ? `<span class="srcs">${h}</span>` : "";
+  const ctx = SRCCTX;
+  if (!ctx) { const h = srcList(ids); return h ? `<span class="srcs">${h}</span>` : ""; }
+  const ns = ids.split(",").map((x) => x.trim()).filter((id) => S[id]).map((id) => {
+    let n = ctx.idx[id];
+    if (!n) { n = ctx.idx[id] = ctx.list.push(id); }
+    return n;
+  });
+  if (!ns.length) return "";
+  const uniq = [...new Set(ns)].sort((a, b) => a - b);
+  return `<sup class="fn">${uniq.map((n) => `<button type="button" data-fn="${ctx.uid}-${n}" aria-label="Source ${n}, voir le bloc Sources">${n}</button>`).join("<i>,</i>")}</sup>`;
 }
+/* Exécute fn avec un collecteur propre ; renvoie [html, bloc « Sources »] (bloc vide s'il n'y a aucune source). */
+function srcScope(fn, label) {
+  const prev = SRCCTX, ctx = SRCCTX = { uid: ++SRCUID, list: [], idx: {} };
+  let html;
+  try { html = fn(); } finally { SRCCTX = prev; }
+  if (!ctx.list.length) return [html, ""];
+  const lis = ctx.list.map((id, i) => {
+    const s = S[id], n = i + 1;
+    const title = s[2] === "c" ? "Comparateur en ligne, à recouper avec le site du candidat" : "Source presse ou officielle";
+    return `<li id="sr-${ctx.uid}-${n}" value="${n}"><a class="src ${s[2]}" href="${esc(s[1])}" target="_blank" rel="noopener" title="${title}">${esc(s[0])}</a></li>`;
+  }).join("");
+  return [html, `<details class="srcbox" id="sb-${ctx.uid}"><summary>Sources${label ? " " + label : ""} <span class="srcn">(${ctx.list.length})</span></summary><ol>${lis}</ol></details>`];
+}
+/* Variante : le bloc remplace le marqueur <!--SRC--> du html produit (sinon il est ajouté à la fin). */
+const srcPlace = (fn, label) => { const [h, b] = srcScope(fn, label); return h.includes("<!--SRC-->") ? h.replace("<!--SRC-->", b) : h + b; };
+const withSrc = (fn, label) => { const [h, b] = srcScope(fn, label); return h + b; };
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-fn]");
+  if (!b) return;
+  e.preventDefault();
+  const [uid, n] = b.dataset.fn.split("-");
+  const box = document.getElementById("sb-" + uid), li = document.getElementById(`sr-${uid}-${n}`);
+  if (!box || !li) return;
+  box.open = true;
+  box.querySelectorAll("li.on").forEach((x) => x.classList.remove("on"));
+  li.classList.add("on");
+  li.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
 function srcList(ids) {
   return ids.split(",").map((id) => {
     const s = S[id.trim()];
@@ -1788,13 +1844,14 @@ function srcList(ids) {
   }).filter(Boolean).join(" ");
 }
 
-function facts(c, theme) {
+function facts(c, theme) { return withSrc(() => factsRaw(c, theme)); }
+function factsRaw(c, theme) {
   const items = c.t[theme.id] || [];
   const note = c.n && c.n[theme.id];
   const noteSrc = c.nsrc && c.nsrc[theme.id];
   let html = "";
   if (items.length) {
-    html += `<ul class="facts">${items.map(([t, s]) => `<li>${esc(t)} ${srcChips(s)}</li>`).join("")}</ul>`;
+    html += `<ul class="facts">${items.map(([t, s]) => `<li>${esc(t)}${srcChips(s)}</li>`).join("")}</ul>`;
   } else {
     html += `<p class="empty">Pas de position précise trouvée dans les sources consultées.</p>`;
   }
@@ -2013,6 +2070,9 @@ function baroPos(c, th) {
 
 function candView() {
   if (state.cand === "__m") return matrixView();
+  return srcPlace(candViewRaw);
+}
+function candViewRaw() {
   const c = C.find((x) => x.id === state.cand);
   const sd = solid(c);
   return `
@@ -2020,6 +2080,7 @@ function candView() {
       <div class="row">${av(c, 68)}<div class="who"><h2>${esc(c.name)}</h2>${pill(c)}${c.party !== pshort(c) ? `<span class="party">${esc(c.party)}</span>` : ""}</div></div>
       <p>${esc(c.status)} ${c.sources ? srcChips(c.sources.join(",")) : ""}</p>
       <p class="note">Solidité : ${sd.n} fait${sd.n > 1 ? "s" : ""} sur ${sd.m} appuyé${sd.n > 1 ? "s" : ""} par au moins une source de presse ; les autres ne reposent que sur des comparateurs. Données recoupées le ${esc(c.maj || "8 novembre 2026")}.</p>
+      <!--SRC-->
       <p><button class="btn" type="button" data-go="matrice" data-key="c-mx">Voir tous les candidats, thème par thème</button></p>
     </div>
     ${jumpRow("Aller à un thème", THEMES.map((th) => ["sec-" + th.id, TS[th.id], th.name]))}
@@ -3696,15 +3757,17 @@ const VOTE = {
     "Les Français établis à l'étranger (listes consulaires) relèvent de règles particulières, non détaillées ici."
   ]
 };
-function voteView() {
+function voteView() { return srcPlace(voteViewRaw); }
+function voteViewRaw() {
   return `
     <section class="hero vote-hero">
       <h2 id="v-top">Premier vote&nbsp;: s'inscrire et voter en 2027</h2>
       <p>${esc(VOTE.intro)}</p>
       <dl class="dates">${VOTE.dates.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
-      <p class="hint">Dates annoncées par le Gouvernement ${srcChips(VOTE.datesSrc)}</p>
+      <p class="hint">Dates annoncées par le Gouvernement${srcChips(VOTE.datesSrc)}</p>
     </section>
-    ${VOTE.steps.map(([id, t, items]) => `<section class="hub inst" aria-labelledby="${id}"><h3 id="${id}">${esc(t)}</h3><ul>${items.map(([x, s]) => `<li>${esc(x)} ${srcChips(s)}</li>`).join("")}</ul></section>`).join("")}
+    ${VOTE.steps.map(([id, t, items]) => `<section class="hub inst" aria-labelledby="${id}"><h3 id="${id}">${esc(t)}</h3><ul>${items.map(([x, s]) => `<li>${esc(x)}${srcChips(s)}</li>`).join("")}</ul></section>`).join("")}
+    <!--SRC-->
     <section class="hub inst" aria-labelledby="v-gap"><h3 id="v-gap">À savoir</h3><div class="exs gap"><ul>${VOTE.gaps.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></section>
     <section class="hub" aria-labelledby="v-next"><h3 id="v-next">Et ensuite ?</h3>
       <p>Le baromètre existe en version 18-25 ans : les mêmes ${P.length} mesures, formulées de façon plus explicite, avec un exemple lié à la situation d'un étudiant, d'un apprenti ou d'un jeune actif. Aucune recommandation de vote.</p>
@@ -3734,7 +3797,8 @@ const SOUT = {
     ["Pas de réduction d'impôt.", "La réduction d'impôt pour dons est réservée aux dons faits à des associations ou organismes d'intérêt général. Ce site étant édité par un particulier, une contribution n'y ouvre pas droit.", "spdon"]
   ]
 };
-function soutView() {
+function soutView() { return srcPlace(soutViewRaw); }
+function soutViewRaw() {
   const don = !!DON_URL;
   const card = (n, t, p, btn) => `<div class="sout-c"><span class="n" aria-hidden="true">${n}</span><div><h3>${esc(t)}</h3><p>${esc(p)}</p>${btn}</div></div>`;
   return `
@@ -3749,7 +3813,7 @@ function soutView() {
       ${don ? card(3, "Contribuer financièrement", "Une contribution libre, ponctuelle et entièrement facultative, du montant de votre choix, qui sert uniquement à couvrir les frais du site. Le paiement est traité par une plateforme spécialisée : aucune coordonnée bancaire ne transite par ce site.", `<a class="cta sout-cta" href="${esc(DON_URL)}" target="_blank" rel="noopener">Faire une contribution</a>`) : ""}
     </section>
     ${don ? `<section class="hub inst" aria-labelledby="s-use"><h3 id="s-use">À quoi servent les contributions</h3><ul>${SOUT.usage.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>
-    <section class="hub inst" aria-labelledby="s-neu"><h3 id="s-neu">Ce qu'une contribution ne change pas</h3><ul>${SOUT.neutre.map(([b, t, s]) => `<li><b>${esc(b)}</b> ${esc(t)} ${s ? srcChips(s) : ""}</li>`).join("")}</ul></section>` : ""}
+    <section class="hub inst" aria-labelledby="s-neu"><h3 id="s-neu">Ce qu'une contribution ne change pas</h3><ul>${SOUT.neutre.map(([b, t, s]) => `<li><b>${esc(b)}</b> ${esc(t)} ${s ? srcChips(s) : ""}</li>`).join("")}</ul><!--SRC--></section>` : ""}
     <section class="hub" aria-labelledby="s-merci"><h3 id="s-merci">Merci</h3><p>À toutes celles et ceux qui partagent ce site, proposent une amélioration${don ? " ou contribuent à son fonctionnement" : ""} : c'est grâce à eux qu'il peut rester exact, indépendant et ouvert à tous.</p></section>`;
 }
 if (DON_URL) {
@@ -4350,12 +4414,16 @@ const CQP = { up: ["↑", "hausse"], down: ["↓", "baisse"], eq: ["=", "inchang
 function cqBlock(id) {
   const q = CQ[id];
   if (!q) return "";
-  const side = (k, lab) => q[k] ? `<p class="cqs"><b>${lab}</b> ${esc(q[k][0])} ${srcChips(q[k][1])}</p>` : "";
+  const side = (k, lab) => q[k] ? `<p class="cqs"><b>${lab}</b> ${esc(q[k][0])}${srcChips(q[k][1])}</p>` : "";
   const rows = q.rows.map(([cat, d, t, s, who, ws]) => `<li class="cq-${d}"><span class="cqp" aria-label="${CQP[d][1]}">${CQP[d][0]}</span><div><b class="cqc">${esc(cat)}</b><span>${esc(t)} ${s ? srcChips(s) : ""}</span>${who ? `<span class="cqw">Concerne : ${esc(who)}${ws ? " " + srcChips(ws) : ""}</span>` : ""}</div></li>`).join("");
   return `<div class="exs cq"><h4>Ce que cela changerait pour vous</h4>${q.bref ? `<div class="cqb"><p class="cqbt">En bref, pour vous</p><ul>${q.bref.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}${side("pour", "Être pour :")}${side("contre", "Être contre :")}<p class="cqh">${q.bref ? "Dans le détail, chiffres sourcés :" : "Si la mesure était appliquée :"}</p><ul>${rows}</ul><p class="cqn">${["up", "down", "eq", "nc", "info"].filter((d) => q.rows.some((r) => r[1] === d)).map((d) => CQP[d].join(" ")).join(" · ")}. Les flèches décrivent un sens, pas un jugement.</p></div>`;
 }
 
 function explainBlock(id) {
+  const [h, b] = srcScope(() => explainRaw(id));
+  return h.replace("<!--SRC-->", b);
+}
+function explainRaw(id) {
   const e = EX[id];
   if (!e) return "";
   const h = EXH[id] || {};
@@ -4364,7 +4432,7 @@ function explainBlock(id) {
   const now = keep(e.now);
   const change = keep(e.change);
   const how = keep(e.how);
-  const li = ([t, s]) => `<li>${esc(t)} ${srcChips(s)}</li>`;
+  const li = ([t, s]) => `<li>${esc(t)}${srcChips(s)}</li>`;
   const sec = (title, arr, extra) => (arr.length || extra)
     ? `<div class="exs"><h4>${title}</h4>${arr.length ? `<ul>${arr.map(li).join("")}</ul>` : ""}${extra || ""}</div>`
     : "";
@@ -4373,21 +4441,22 @@ function explainBlock(id) {
   const gp = gaps.length ? `<div class="exs gap"><h4>À savoir</h4><ul>${gaps.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
   const cl = h.clair ? `<div class="exs clair"><h4>En clair</h4><p>${esc(h.clair)}</p></div>` : "";
   const mo = !CQ[id] && h.moi && h.moi.length ? `<div class="exs moi"><h4>Pour moi, concrètement</h4><ul>${h.moi.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
-  const jx = EXJ[id] && EXJ[id].length ? `<div class="exs moi jeu"><h4>Pour les 18-25 ans</h4><ul>${EXJ[id].map(([t, s]) => `<li>${esc(t)} ${srcChips(s)}</li>`).join("")}</ul></div>` : "";
+  const jx = EXJ[id] && EXJ[id].length ? `<div class="exs moi jeu"><h4>Pour les 18-25 ans</h4><ul>${EXJ[id].map(([t, s]) => `<li>${esc(t)}${srcChips(s)}</li>`).join("")}</ul></div>` : "";
   const tech = `<details class="tech"><summary>Chiffres officiels, situation actuelle et sources</summary>${h.bref ? `<p class="bref">${esc(h.bref)}</p>` : ""}${kf}${sec("Aujourd'hui", now, tb)}${sec("Ce que changerait la mesure", change)}${sec("Comment ça se décide", how)}${gp}<p class="exn">Point de départ officiel, pas une prévision. Chiffres vérifiés le 8 novembre 2026. « Calcul indicatif » : simple opération sur les chiffres cités.</p></details>`;
-  return `<details class="ex"><summary>Comprendre cette mesure</summary>${cl}${cqBlock(id)}${mo}${jx}${tech}${crBlock(id)}</details>`;
+  return `<details class="ex"><summary>Comprendre cette mesure</summary>${cl}${cqBlock(id)}${mo}${jx}${tech}<!--SRC-->${crBlock(id)}</details>`;
 }
 
-function propCard(p) {
+function propCard(p) { return srcPlace(() => propCardRaw(p)); }
+function propCardRaw(p) {
   const a = state.ans[p.id];
   return `<div class="q" id="m-${p.id}">
-    <div class="qrow"><div>${state.jeune && QJ[p.id] ? `<p class="qt" id="qt-${p.id}">${esc(QJ[p.id][0])}</p><p class="qx">${esc(QJ[p.id][1])} ${srcChips(QJ[p.id][2])}</p><p class="qo">Formulation d'origine : ${esc(p.text)}</p>` : `<p class="qt" id="qt-${p.id}">${esc(p.text)}</p>`}</div>${shareMBtn(p)}</div>
+    <div class="qrow"><div>${state.jeune && QJ[p.id] ? `<p class="qt" id="qt-${p.id}">${esc(QJ[p.id][0])}</p><p class="qx">${esc(QJ[p.id][1])}${srcChips(QJ[p.id][2])}</p><p class="qo">Formulation d'origine : ${esc(p.text)}</p>` : `<p class="qt" id="qt-${p.id}">${esc(p.text)}</p>`}</div>${shareMBtn(p)}</div>
     <div class="qa" role="group" aria-labelledby="qt-${p.id}">
       <button class="opt" data-ans="${p.id}" data-v="1" data-key="a-${p.id}-pour" aria-pressed="${a === 1}">Pour</button>
       <button class="opt" data-ans="${p.id}" data-v="-1" data-key="a-${p.id}-contre" aria-pressed="${a === -1}">Contre</button>
       <button class="opt nv" data-ans="${p.id}" data-v="0" data-key="a-${p.id}-sans" aria-pressed="${a === 0}">Sans avis</button>
     </div>
-    ${explainBlock(p.id)}
+    ${explainBlock(p.id)}<!--SRC-->
   </div>`;
 }
 
@@ -4490,7 +4559,8 @@ function themeSplit(r) {
 const cellPct = (A, D) => A + D ? `<b>${pct(A / (A + D))}</b><small>${A}/${A + D}</small>` : `<span class="nil">–</span>`;
 
 /* Ligne de candidat : synthèse (rang, taux, accords et désaccords) ; dépliée, le pourquoi : par thème, désaccords, accords, sans avis. */
-function candRow(rs, r, n) {
+function candRow(rs, r, n) { return srcPlace(() => candRowRaw(rs, r, n)); }
+function candRowRaw(rs, r, n) {
   const ths = themeSplit(r).filter((x) => x.A + x.D);
   const grp = (xs, k, t) => xs.length ? `<h4 class="tag g-${k}">${t} (${xs.length})</h4><ul class="why">${xs.map(rowLi).join("")}</ul>` : "";
   const us = r.rows.filter((x) => x.k === "u");
@@ -4508,6 +4578,7 @@ function candRow(rs, r, n) {
       ${grp(r.rows.filter((x) => x.k === "a"), "a", "✓ Accords")}
       ${grp(r.nv, "n", "○ Ses mesures où vous êtes sans avis, non comptées")}
       ${us.length ? `<p class="unk"><b>Pas de position comparable documentée (${us.length}) :</b> ${us.map((x) => esc(x.p.text)).join(" ; ")}.</p>` : ""}
+      <!--SRC-->
     </div>
   </details></li>`;
 }
@@ -4776,14 +4847,15 @@ const INST = {
     "Un engagement de campagne n'est pas une mesure acquise : selon les cas, sa mise en œuvre dépend aussi du Sénat, du Conseil constitutionnel, des marges budgétaires ou du droit européen."
   ]
 };
-function instBlock() {
+function instBlock() { return srcPlace(instBlockRaw); }
+function instBlockRaw() {
   return `
     <section class="hub inst" aria-labelledby="h-inst">
       <h3 id="h-inst">Après l'élection : le président ne décide pas seul</h3>
       <details class="how"><summary>Comprendre le rôle du Gouvernement et le vote des lois</summary>
         <p>${esc(INST.clair)}</p>
-        ${INST.parts.map(([t, items]) => `<h4>${esc(t)}</h4><ul>${items.map(([x, src]) => `<li>${esc(x)} ${srcChips(src)}</li>`).join("")}</ul>`).join("")}
-        <div class="exs gap"><h4>À savoir</h4><ul>${INST.gaps.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
+        ${INST.parts.map(([t, items]) => `<h4>${esc(t)}</h4><ul>${items.map(([x, src]) => `<li>${esc(x)}${srcChips(src)}</li>`).join("")}</ul>`).join("")}
+        <!--SRC--><div class="exs gap"><h4>À savoir</h4><ul>${INST.gaps.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
       </details>
     </section>`;
 }
