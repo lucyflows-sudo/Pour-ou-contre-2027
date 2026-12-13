@@ -720,6 +720,11 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .sout-use p:first-of-type { margin-top: 0; }
 .sout-use .sout-cta { margin-top: 4px; }
 .sout-note { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+.sout-ck { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; gap: 8px; }
+.sout-ck li { position: relative; padding-left: 26px; font-weight: 600; text-align: start; hyphens: manual; }
+.sout-ck li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+.sout-more { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+.sout-more > summary { cursor: pointer; font-weight: 700; color: var(--accent); }
 .sout-trust h4 { margin: 18px 0 6px; font-size: 1rem; }
 .sout-trust h3 + h4 { margin-top: 8px; }
 .sout-cta-line { text-align: left !important; hyphens: manual !important; margin: 12px 0 0 !important; font-size: .9rem; color: var(--muted); font-weight: 400 !important; }
@@ -3903,6 +3908,12 @@ S.spdon = ["Service-public.gouv.fr", "https://www.service-public.gouv.fr/particu
 const SOUT = {
   intro: "Mon baromètre 2027 est une initiative citoyenne : gratuite, sans publicité ni compte à créer, elle le restera. Il est conçu et tenu à jour à titre bénévole par un particulier, sans le concours d'aucune organisation, et n'a d'autre vocation que d'informer.",
   introDon: "Pour rester à jour jusqu'au scrutin et continuer d'aider les citoyens à se tenir informés, cette initiative a besoin du soutien de ses lecteurs\u00a0: une contribution financière libre, mais aussi vos retours et un partage autour de vous.",
+  introShort: "Une initiative citoyenne, gratuite et sans publicité, qui n'a d'autre vocation que d'informer.",
+  usageShort: "Ce site est à but non lucratif, mais il a besoin d'un financement pour rester à jour et toucher le plus grand nombre.",
+  usageList: ["Le maintenir à jour jusqu'au second tour", "Couvrir ses frais : outil d'IA, nom de domaine, outils en ligne", "Le faire connaître au plus grand nombre"],
+  checks: ["Aucun paiement sur ce site", "Montant libre, sans obligation", "Un seul lien officiel : ko-fi.com/monbarometre2027", "Aucune contrepartie, aucune influence sur le contenu"],
+  cardRetours: "Une amélioration, une correction, une source plus récente : chaque proposition est examinée. Aucun nom ni compte demandé.",
+  cardPartage: "Le site se diffuse de proche en proche : un partage auprès d'amis ou d'une classe compte beaucoup.",
   usageIntro: "Ce site est une initiative citoyenne à but non lucratif, mais il nécessite un financement personnel. Un soutien financier permet de le faire vivre, de le maintenir à jour et de le faire connaître, pour aider le plus grand nombre à se tenir informé jusqu'au second tour.",
   introSans: "Chacun peut contribuer à le faire vivre, à sa mesure : d'abord par ses retours, essentiels pour l'améliorer, puis en le faisant connaître.",
   usage: [
@@ -3932,19 +3943,19 @@ function soutViewRaw() {
   return `
     <section class="hero sout-hero">
       <h2 id="s-top">Soutenir le site</h2>
-      <p>${esc(SOUT.intro)}</p>
+      <p>${esc(don ? SOUT.introShort : SOUT.intro)}</p>
       ${don ? "" : `<p>${esc(SOUT.introSans)}</p>`}
     </section>
     <div class="sout-grid">
-    ${don ? `<section class="hub inst sout-use" aria-labelledby="s-use"><h3 id="s-use">À quoi servent les contributions</h3><p>${esc(SOUT.usageIntro)}</p><ul>${SOUT.usage.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p><a class="cta sout-cta" href="${esc(DON_URL)}" target="_blank" rel="noopener">Faire une contribution</a></p><p class="sout-note">Contribution libre, ponctuelle et facultative, du montant de votre choix. Le paiement est traité par une plateforme spécialisée : aucune coordonnée bancaire ne transite par ce site.</p></section>` : ""}
+    ${don ? `<section class="hub inst sout-use" aria-labelledby="s-use"><h3 id="s-use">À quoi servent les contributions</h3><p>${esc(SOUT.usageShort)}</p><ul>${SOUT.usageList.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p><a class="cta sout-cta" href="${esc(DON_URL)}" target="_blank" rel="noopener">Faire une contribution</a></p><p class="sout-note">Paiement sécurisé par Ko-fi. Aucune donnée bancaire sur ce site.</p></section>` : ""}
     <section class="hub sout" aria-label="${don ? 'Autres façons d’aider' : 'Comment soutenir le site'}">
       ${don ? `<h3 class="sout-h">Autres façons d’aider</h3>` : ""}
-      ${card(1, "Faire vos retours", "Ce sont vos retours qui font progresser ce site : une amélioration à suggérer, une correction à apporter, une source plus récente, une mesure qui manque. Chaque proposition est examinée, en priorité lorsqu'elle s'appuie sur une source. Aucun nom ni compte n'est demandé.", `<a class="sout-b" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou une correction</a>`)}
-      ${card(2, "Le faire connaître", "Le site ne dispose d'aucun budget de communication : il ne se diffuse que de proche en proche. Un partage auprès d'amis, d'une classe ou d'une association compte davantage que tout le reste.", `<div class="shsite"><button type="button" class="shr-jump" data-shsite="1" data-key="s-share">${SHARE_IC}<span>Partager le site</span></button><span></span></div>`)}
+      ${card(1, "Faire vos retours", SOUT.cardRetours, `<a class="sout-b" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou une correction</a>`)}
+      ${card(2, "Le faire connaître", SOUT.cardPartage, `<div class="shsite"><button type="button" class="shr-jump" data-shsite="1" data-key="s-share">${SHARE_IC}<span>Partager le site</span></button><span></span></div>`)}
     </section>
-    ${don ? `<section class="hub inst sout-trust" aria-labelledby="s-sec"><h3 id="s-sec">En toute transparence</h3><h4>Contribuer en toute sécurité</h4><ul>${SOUT.secu.map(([b, t]) => `<li><b>${esc(b)}</b> ${esc(t)}</li>`).join("")}</ul><h4>Ce qu'une contribution ne change pas</h4><ul>${SOUT.neutre.map(([b, t, s]) => `<li><b>${esc(b)}</b> ${esc(t)} ${s ? srcChips(s) : ""}</li>`).join("")}</ul><!--SRC--></section>` : ""}
+    ${don ? `<section class="hub inst sout-trust" aria-labelledby="s-sec"><h3 id="s-sec">Contribuer en confiance</h3><ul class="sout-ck">${SOUT.checks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><details class="sout-more"><summary>En savoir plus</summary><h4>Contribuer en toute sécurité</h4><ul>${SOUT.secu.map(([b, t]) => `<li><b>${esc(b)}</b> ${esc(t)}</li>`).join("")}</ul><h4>Ce qu'une contribution ne change pas</h4><ul>${SOUT.neutre.map(([b, t, s]) => `<li><b>${esc(b)}</b> ${esc(t)} ${s ? srcChips(s) : ""}</li>`).join("")}</ul><!--SRC--></details></section>` : ""}
     </div>
-    <section class="hub" aria-labelledby="s-merci"><h3 id="s-merci">Merci</h3><p>À toutes celles et ceux qui partagent ce site, proposent une amélioration${don ? " ou contribuent à son fonctionnement" : ""} : c'est grâce à eux qu'il peut rester exact, indépendant et ouvert à tous.</p></section>`;
+    <section class="hub" aria-labelledby="s-merci"><h3 id="s-merci">Merci</h3><p>Merci à celles et ceux qui partagent ce site, proposent une amélioration${don ? " ou y contribuent" : ""}.</p></section>`;
 }
 if (DON_URL) {
   const a = document.getElementById("indep-don"), b = document.getElementById("sout-don-txt");
