@@ -164,6 +164,11 @@ details.filter summary { cursor: pointer; font-weight: 600; width: fit-content; 
 }
 .card header { display: flex; flex-direction: column; gap: 2px; }
 .party { font-family: var(--mono); font-size: .75rem; color: var(--muted); letter-spacing: .02em; }
+#sec-paroles { column-span: all; }
+.par { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.par li { min-width: 0; overflow-wrap: anywhere; }
+.par p { margin: 0; }
+.par .par-h { font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: 3px; text-align: start; hyphens: manual; }
 .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .facts li { position: relative; padding-left: 16px; min-width: 0; overflow-wrap: anywhere; }
 .facts li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; background: var(--accent); }
@@ -2068,6 +2073,69 @@ function baroPos(c, th) {
   return `<div class="bpos">${k.length ? `<ul>${k.map((p) => { const y = p.st[c.id][0] > 0; return `<li><button type="button" class="${y ? "y" : "n"}" data-measure="${p.id}" aria-label="${y ? "Pour" : "Contre"} : ${esc(p.text)}. Comprendre cette mesure"><b aria-hidden="true">${y ? "✓ Pour" : "✕ Contre"}</b><span>${esc(p.text)}</span></button></li>`; }).join("")}</ul>` : ""}${u ? `<p>${k.length ? `Position non connue sur ${u} autre${u > 1 ? "s" : ""} mesure${u > 1 ? "s" : ""} du baromètre.` : `Aucune position connue sur les ${ps.length} mesures du baromètre de ce thème.`}</p>` : ""}</div>`;
 }
 
+/* ---- Dernières prises de parole (demande de Lara, 13 déc. 2026) ----
+   PAR[candidat] = [[date ISO, format, média, résumé factuel en deux phrases, id de source], …], plus récente d'abord.
+   Règles : deux entrées au plus par candidat, pas de commentaire, source = presse ou chaîne publique ;
+   « aucune retrouvée » est dit tel quel. Mise à jour par la veille du lundi. */
+S.pr_e1 = ["Public Sénat : grand oral des candidats sur les services publics (12 nov. 2026)", "https://publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics", "p"];
+S.pr_e2 = ["LCP : grand oral devant l'Association de la presse présidentielle (7 déc. 2026)", "https://lcp.fr/actualites/presse-presidentielle-ce-qu-il-faut-retenir-du-grand-oral-des-candidats-a-l-elysee", "p"];
+S.pr_at = ["LCP : conférence de presse de Gabriel Attal (2 déc. 2026)", "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne", "p"];
+S.pr_be = ["Sud Radio : Olivier Becht, « Le Grand Matin Week-End » (11 oct. 2026)", "https://www.sudradio.fr/politique/olivier-becht-je-suis-candidat-a-lelection-presidentielle-et-jirai-jusquau-bout", "p"];
+S.pr_lp = ["La Gazette France (dépêche) : entretien de Marine Le Pen au Grand Continent (9 déc. 2026)", "https://www.lagazettefrance.fr/article/le-pen-toujours-pour-le-referendum-d-initiative-populaire-mais-a-partir-de-2-millions-de-signatures", "p"];
+S.pr_li = ["Belga (DH) : David Lisnard dans « L'heure de vérité » sur France 2 (10 déc. 2026)", "https://www.dhnet.be/dernieres-depeches/2026/12/10/presidentielle-lisnard-se-pose-en-meilleur-antidote-contre-les-extremes-CWOOO44Z6VC3PLZAMNIKGGB6RY/", "p"];
+S.pr_po1 = ["LCP : Natacha Polony confirme sa candidature sur France Inter (14 oct. 2026)", "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808", "p"];
+S.pr_po2 = ["Sud Radio : Natacha Polony, « Le Grand Matin » (15 sept. 2026)", "https://www.sudradio.fr/sud-radio/natacha-polony-je-lance-un-appel-aux-orphelins-de-la-politique", "p"];
+S.pr_ri = ["LCP : Teddy Riner annonce sa candidature (9 nov. 2026)", "https://lcp.fr/actualites/le-judoka-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-de-2027-444920", "p"];
+S.pr_ro = ["La Gazette France (dépêche AFP) : lettre ouverte de Fabien Roussel (1er déc. 2026)", "https://www.lagazettefrance.fr/article/presidentielle-sans-les-juger-roussel-cherche-a-convaincre-les-electeurs-qui-voteraient-rn", "p"];
+S.pr_to = ["Public Sénat : Marine Tondelier, matinale (5 nov. 2026)", "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-personne-ne-gagnera-seul-assure-marine-tondelier", "p"];
+S.pr_vi = ["LCP : Dominique de Villepin, « Conversation française » (1er déc. 2026)", "https://lcp.fr/actualites/presidentielle-2027-pour-dominique-de-villepin-david-lisnard-n-a-aucune-chance-d-arriver", "p"];
+const GO2 = "Grand oral devant l'Association de la presse présidentielle", GO1 = "Grand oral sur les services publics, Radio France et franceinfo";
+const PAR = {
+  attal: [["2026-12-07", GO2, "LCP", "Il défend un accès régulier, direct et contradictoire du président à la presse, estimant que la communication ne peut pas remplacer l'information. Il présente les influenceurs comme un outil de communication, non comme des journalistes.", "pr_e2"],
+          ["2026-12-02", "Conférence de presse de présentation de son projet", "LCP", "Il demande qu'un mode de départage soit décidé d'ici Noël ; à défaut, il propose en janvier une réunion des candidats opposés au RN et à LFI. Il dit qu'il ne se retire pas malgré sa place dans les sondages.", "pr_at"]],
+  batho: [],
+  becht: [["2026-10-11", "Sud Radio, « Le Grand Matin Week-End »", "Sud Radio", "Il annonce sa candidature et défend une refondation du modèle français autour de son « Projet France » et d'un contrat de travail portable. Il soutient le fond de la contestation lycéenne contre Parcoursup.", "pr_be"]],
+  glucksmann: [["2026-12-07", GO2, "LCP", "Il dit qu'il serait un président respectueux des libertés publiques, dont celle de la presse. Ses remarques ont surtout porté sur les positions de Jean-Luc Mélenchon et de Marine Le Pen en matière de politique étrangère.", "pr_e2"],
+               ["2026-11-12", GO1, "Public Sénat", "Il dénonce une bureaucratie qu'il juge excessive, tout en reconnaissant la crise des services publics. Il propose une hausse de 10 % de la rémunération des enseignants et le remplacement de Parcoursup.", "pr_e1"]],
+  lepen: [["2026-12-09", "Entretien au Grand Continent", "La Gazette France", "Elle maintient le référendum d'initiative populaire, avec un seuil relevé à deux millions de signatures, et exclut qu'il puisse modifier la Constitution. Elle dit vouloir maintenir l'immunité présidentielle.", "pr_lp"],
+          ["2026-12-07", GO2, "LCP", "Elle promet une « liberté totale » aux journalistes si elle est élue et deux conférences de presse présidentielles par an. Elle dit que la publication d'éléments issus de secrets d'enquête divulgués serait punie pénalement.", "pr_e2"]],
+  lisnard: [["2026-12-10", "France 2, « L'heure de vérité »", "Belga (DH)", "Il se présente comme une alternative aux extrêmes et défend une réduction des dépenses publiques. Il juge qu'une désindexation partielle des retraites au-dessus de 2 200 euros serait la moins douloureuse.", "pr_li"]],
+  melenchon: [["2026-12-07", GO2, "LCP", "Il promet de briser les « monopoles » médiatiques par une loi interdisant la concentration des médias, et propose un conseil de déontologie du journalisme. Il défend la décision de son mouvement d'écarter deux journalistes auteurs de La Meute.", "pr_e2"],
+              ["2026-11-12", GO1, "Public Sénat", "Il promet d'investir 22 milliards d'euros dans les services publics dès les premiers mois de son quinquennat. Il veut rétablir le baccalauréat professionnel en quatre ans et fermer certaines écoles professionnelles privées.", "pr_e1"]],
+  philippe: [["2026-12-07", GO2, "LCP", "Il dit que la relation du président avec les journalistes doit être institutionnelle plutôt qu'amicale. Il défend les conférences de presse et s'oppose à la privatisation de l'audiovisuel public.", "pr_e2"],
+             ["2026-11-12", GO1, "Public Sénat", "Il mise sur la technologie et la réorganisation plutôt que sur de nouveaux recrutements, et propose la fusion de certaines agences. Il défend le retour des peines planchers.", "pr_e1"]],
+  polony: [["2026-10-14", "France Inter, « La Grande Matinale »", "LCP", "Elle confirme sa candidature à l'élection présidentielle de 2027. Elle doit encore réunir les 500 parrainages d'élus nécessaires.", "pr_po1"],
+           ["2026-09-15", "Sud Radio, « Le Grand Matin »", "Sud Radio", "Elle lance un appel aux « orphelins de la politique », sans confirmer alors sa candidature. Elle défend une ligne de gaullisme social et de souveraineté, et rejette tout rapprochement avec le Rassemblement national.", "pr_po2"]],
+  retailleau: [["2026-12-07", GO2, "LCP", "Il désigne Jean-Luc Mélenchon comme le candidat qui menace le plus la liberté de la presse. Il expose son projet de dissoudre l'Assemblée nationale au lendemain du départ d'Emmanuel Macron, avec des législatives les 6 et 13 juin 2027.", "pr_e2"],
+               ["2026-11-12", GO1, "Public Sénat", "Il veut ne pas remplacer 400 000 fonctionnaires, estimant que l'intelligence artificielle et la réorganisation permettraient des économies. Il propose de réduire le nombre d'agences de l'État et de créer des écoles publiques autonomes.", "pr_e1"]],
+  riner: [["2026-11-09", "Annonce en vidéo et interview au Parisien", "LCP", "Il annonce sa candidature à l'élection présidentielle de 2027. Il dit vouloir répondre au malaise de la jeunesse et de la population, et doit encore obtenir les 500 parrainages d'élus.", "pr_ri"]],
+  roussel: [["2026-12-01", "Lettre ouverte avant son meeting d'Avion", "La Gazette France (AFP)", "Il s'adresse aux électeurs déçus par la gauche, qu'il dit vouloir convaincre « sans les juger, sans les insulter ». Il réaffirme son soutien au nucléaire.", "pr_ro"],
+            ["2026-11-12", GO1, "Public Sénat", "Il propose de recruter près de 500 000 fonctionnaires en cinq ans et une hausse immédiate de 10 % du point d'indice. Il veut abroger la réforme Blanquer et recruter 60 000 policiers, gendarmes et douaniers supplémentaires.", "pr_e1"]],
+  tondelier: [["2026-11-12", GO1, "Public Sénat", "Elle défend entre 250 000 et 350 000 créations de postes publics et un renforcement des moyens de la justice. Elle propose d'encadrer l'installation des médecins dans les zones déjà bien dotées.", "pr_e1"],
+              ["2026-11-05", "Public Sénat, matinale", "Public Sénat", "Elle dit soutenir toujours une candidature commune à gauche, estimant que « personne ne gagnera seul ». Elle indique que les Écologistes pourraient se retirer sans dynamique ni perspective d'alliance ; les adhérents se prononcent du 10 au 13 décembre.", "pr_to"]],
+  villepin: [["2026-12-07", GO2, "LCP", "Il veut mettre fin à l'« hyperprésidence » et tenir des conférences de presse régulières. Il s'interroge sur la progression de David Lisnard sur les réseaux sociaux et appelle à surveiller d'éventuelles manipulations.", "pr_e2"],
+             ["2026-12-01", "LCP, « Conversation française »", "LCP", "Il range David Lisnard, Marine Le Pen et Jean-Luc Mélenchon parmi les figures populistes de la campagne. Il doute que David Lisnard puisse conquérir le pouvoir, jugeant sa ligne de baisse des dépenses défavorable à la justice sociale.", "pr_vi"]],
+  zemmour: [["2026-12-07", GO2, "LCP", "Il demande la privatisation totale de l'audiovisuel public et l'égalité de droits entre influenceurs et journalistes accrédités. Il juge que les réseaux sociaux rompent avec l'idéologie dominante qu'il attribue à la presse.", "pr_e2"],
+            ["2026-11-12", GO1, "Public Sénat", "Il propose de supprimer 800 000 postes publics en cinq ans, en protégeant enseignants, policiers, militaires et soignants. Il veut mettre fin au collège unique et recruter 40 000 surveillants pénitentiaires.", "pr_e1"]]
+};
+const PAR_MAJ = "13 décembre 2026";
+function parDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const mois = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  return `${d === 1 ? "1er" : d} ${mois[m - 1]} ${y}`;
+}
+function parBlock(c) { return withSrc(() => parBlockRaw(c)); }
+function parBlockRaw(c) {
+  const arr = PAR[c.id] || [];
+  const body = arr.length
+    ? `<ul class="par">${arr.map(([d, fmt, , txt, src]) => `<li><p class="par-h"><time datetime="${d}">${esc(parDate(d))}</time> · ${esc(fmt)}</p><p>${esc(txt)}${srcChips(src)}</p></li>`).join("")}</ul>`
+    : `<p class="empty">Aucune prise de parole récente vérifiée n'a été retrouvée dans la presse ou sur les chaînes publiques.</p>`;
+  const lack = arr.length === 1 ? `<p class="note">Une seule prise de parole récente retrouvée dans les sources consultées.</p>` : "";
+  return `<h3 id="s-paroles" class="hh">Dernières prises de parole</h3>
+    ${body}${lack}
+    <p class="note">Les deux plus récentes retrouvées dans la presse ou sur les chaînes publiques, résumées sans commentaire, la plus récente en premier. Liste vérifiée le ${PAR_MAJ}, mise à jour chaque semaine.</p>`;
+}
+
 function candView() {
   if (state.cand === "__m") return matrixView();
   return srcPlace(candViewRaw);
@@ -2083,6 +2151,7 @@ function candViewRaw() {
       <!--SRC-->
       <p><button class="btn" type="button" data-go="matrice" data-key="c-mx">Voir tous les candidats, thème par thème</button></p>
     </div>
+    <div class="sections"><section class="card" id="sec-paroles" tabindex="-1" aria-labelledby="s-paroles">${parBlock(c)}</section></div>
     ${jumpRow("Aller à un thème", THEMES.map((th) => ["sec-" + th.id, TS[th.id], th.name]))}
     <div class="sections">
       ${THEMES.map((th) => `
