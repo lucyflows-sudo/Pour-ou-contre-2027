@@ -2084,38 +2084,38 @@ function baroPos(c, th) {
    VID[candidat] = [[id YouTube, titre tel que publié, chaîne, date ISO (heure de Paris), durée en minutes], …], plus récente d'abord.
    Règles : deux vidéos au plus par candidat, chaîne d'un média public (franceinfo, France Inter, France Télévisions) en priorité,
    sinon autre média ou chaîne du candidat (dit sur la fiche) ; vidéos publiques et intégrables vérifiées le 13 déc. 2026.
-   Le titre est celui de la chaîne, jamais réécrit. Aucune connexion à YouTube avant le clic (lecteur youtube-nocookie.com). */
+   Intitulé neutre (format et chaîne) : jamais le titre d'origine de la chaîne, qui peut être éditorialisé. Seulement des vidéos où le candidat s'exprime (entretien, discours, grand oral), pas de commentaire ni de montage d'actualité. Aucune connexion à YouTube avant le clic (lecteur youtube-nocookie.com). */
 const VID = {
-  attal: [["4AEkESZE6pM", "« Je considère qu’on ne peut pas faire confiance au RN » (Gabriel Attal)", "franceinfo", "2026-12-09", 24],
-          ["zi7drTEs_1w", "Services publics : Les propositions du candidat Gabriel Attal", "franceinfo", "2026-11-12", 40]],
-  batho: [["pgEI3bpI5JM", "Nous allons relever le drapeau de l’écologie en France", "Delphine Batho (chaîne de la candidate)", "2026-12-13", 24],
-          ["K8_1whQek38", "Affaire Lyhanna, présidentielle 2027… Le « 8h30 franceinfo » de Delphine Batho", "franceinfo", "2026-06-07", 21]],
-  becht: [["L0gdUZjlvVw", "Violences contre le Canon français : « On est au bord de la guerre civile » (Olivier Becht)", "Europe 1", "2026-11-29", 2],
-          ["a40RIKY6h_M", "Présidentielle 2027 : « C’est presque un devoir de proposer une autre alternative », Olivier Becht", "Europe 1", "2026-11-08", 7]],
-  glucksmann: [["0jIWvrEfwpc", "Aléas climatiques, jeunesse, TikTok : Raphaël Glucksmann répond aux Français (bonus)", "franceinfo", "2026-12-12", 28],
-               ["IGCbHBdbQqk", "Guerres, immigration, salaires… Raphaël Glucksmann répond à toutes les questions des Français", "franceinfo", "2026-12-08", 37]],
-  lepen: [["D6mGE17CFjM", "« Nous avons le droit de critiquer les journalistes » (Marine Le Pen)", "franceinfo", "2026-12-07", 26],
-          ["rbz45koL_oc", "Marine Le Pen invitée de Franc-Jeu en intégralité (France 2 / France Inter)", "Marine Le Pen (chaîne de la candidate)", "2026-11-22", 39]],
-  lisnard: [["STiJWAERCFo", "« L’Heure de vérité » avec David Lisnard", "franceinfo", "2026-12-10", 158],
-            ["6YU_GcMirI8", "« On ne peut plus se permettre d’arriver divisés au premier tour » (David Lisnard)", "franceinfo", "2026-11-25", 17]],
-  melenchon: [["lWJMgCcH5NU", "Jean-Luc Mélenchon évoque « des erreurs de modération » après les révélations de Mediapart", "franceinfo", "2026-12-10", 2],
-              ["VGO6eNiVlfg", "Presse : « Les groupes seront brisés » (Jean-Luc Mélenchon)", "franceinfo", "2026-12-07", 15]],
-  philippe: [["bZfori3hMI4", "Édouard Philippe : « Je traverse une campagne difficile »", "franceinfo et France Inter", "2026-12-06", 25],
-             ["nfxgMO91DQI", "« Mon objectif est simple : rétablir l’ordre » : Édouard Philippe dévoile son programme pour 2027", "franceinfo", "2026-11-18", 25]],
-  polony: [["Gz4I9laePOw", "Natacha Polony : « David Lisnard n’est que la déclinaison des politiques menées depuis 30 ans »", "franceinfo", "2026-12-12", 12],
-           ["DiV3iFSSOUs", "Candidate à la présidentielle, Natacha Polony détaille sa vision pour la France dans le Grand enjeu", "franceinfo", "2026-10-25", 33]],
-  retailleau: [["A60cvjlDgsg", "Bruno Retailleau : « Me ranger derrière David Lisnard ? Nous verrons »", "franceinfo", "2026-12-05", 21],
-               ["qDdkIQ_x04A", "Services publics : Les propositions du candidat Bruno Retailleau", "franceinfo", "2026-11-12", 40]],
-  riner: [["b95MYZXEWfM", "Teddy Riner : « Ma première guerre sera de m’occuper des Français »", "franceinfo", "2026-11-29", 16],
-          ["GCicGyaIJGo", "Teddy Riner : « Les réseaux sociaux, c’est pas la vraie vie, ça ne fait pas des électeurs »", "franceinfo", "2026-11-29", 27]],
-  roussel: [["8lTpPb8sZJE", "Fabien Roussel : « Un candidat unique de la gauche, ça ne permet pas de gagner »", "franceinfo", "2026-12-03", 41],
-            ["OhDnmJpFZvA", "Services publics : Les propositions du candidat Fabien Roussel", "franceinfo", "2026-11-12", 40]],
-  tondelier: [["V8bj9qXlQEY", "Marine Tondelier se rallie à Jean-Luc Mélenchon : « Je fais le choix de la responsabilité »", "franceinfo", "2026-12-02", 24],
-              ["LDbHatAQQ78", "Marine Tondelier : « Teddy Riner ? De ce que j’ai entendu, c’est quand même bien de droite »", "franceinfo", "2026-11-15", 48]],
-  villepin: [["O1q4G73IuRY", "« La France est aujourd’hui déclassée, pas à la hauteur de ce qu’elle devrait être » (D. de Villepin)", "franceinfo", "2026-12-13", 19],
-             ["LG9rIgqWa50", "« Le RN ne saurait être mis à égalité avec d’autres partis » (Dominique de Villepin)", "franceinfo", "2026-11-23", 39]],
-  zemmour: [["Wa7lxaOF5Wg", "Lettre ouverte Pascal Praud : « Avec des amis comme ça, tu n’as pas besoin d’ennemis » (Éric Zemmour)", "franceinfo", "2026-11-29", 48],
-            ["S2OuKlPzeqg", "Services publics : Les propositions du candidat Éric Zemmour", "franceinfo", "2026-11-12", 40]]
+  attal: [["4AEkESZE6pM", "Entretien du 8h30 de franceinfo", "franceinfo", "2026-12-09", 24],
+           ["gHEjiMPY5BI", "« L’Heure de vérité », France 2", "franceinfo", "2026-11-20", 156]],
+  batho: [["pgEI3bpI5JM", "Prise de parole de la candidate", "Delphine Batho (chaîne de la candidate)", "2026-12-13", 24],
+           ["K8_1whQek38", "Entretien du 8h30 de franceinfo", "franceinfo", "2026-06-07", 21]],
+  becht: [["a40RIKY6h_M", "Entretien, Europe 1", "Europe 1", "2026-11-08", 7],
+           ["CWjAEo0JmuQ", "Entretien, « Le Grand Matin Week-End »", "Sud Radio", "2026-10-11", 16]],
+  glucksmann: [["IGCbHBdbQqk", "« La parole est à vous », France 3", "franceinfo", "2026-12-08", 37],
+                ["UTdHJUoZyPk", "Grand oral sur les services publics", "franceinfo", "2026-11-12", 40]],
+  lepen: [["D6mGE17CFjM", "Entretien devant l’Association de la presse présidentielle", "franceinfo", "2026-12-07", 26],
+           ["rbz45koL_oc", "« Franc-Jeu », France 2 et France Inter", "Marine Le Pen (chaîne de la candidate)", "2026-11-22", 39]],
+  lisnard: [["STiJWAERCFo", "« L’Heure de vérité », France 2", "franceinfo", "2026-12-10", 158],
+             ["6YU_GcMirI8", "« 2027 France », France 2 et franceinfo", "franceinfo", "2026-11-25", 17]],
+  melenchon: [["VGO6eNiVlfg", "Entretien devant l’Association de la presse présidentielle", "franceinfo", "2026-12-07", 15],
+               ["8n6OJd3kzXM", "Grand oral sur les services publics", "franceinfo", "2026-11-12", 42]],
+  philippe: [["bZfori3hMI4", "« Franc-Jeu », France 2 et France Inter", "franceinfo et France Inter", "2026-12-06", 25],
+              ["rvBF25qV2Y8", "Grand oral sur les services publics", "franceinfo", "2026-11-12", 37]],
+  polony: [["Gz4I9laePOw", "Invitée politique de franceinfo", "franceinfo", "2026-12-12", 12],
+            ["DiV3iFSSOUs", "« Le Grand enjeu », franceinfo", "franceinfo", "2026-10-25", 33]],
+  retailleau: [["A60cvjlDgsg", "Entretien du 7 h 40 de franceinfo", "franceinfo", "2026-12-05", 21],
+                ["qDdkIQ_x04A", "Grand oral sur les services publics", "franceinfo", "2026-11-12", 40]],
+  riner: [["b95MYZXEWfM", "Entretien, franceinfo", "franceinfo", "2026-11-29", 16],
+           ["GCicGyaIJGo", "Entretien, franceinfo", "franceinfo", "2026-11-29", 27]],
+  roussel: [["8lTpPb8sZJE", "« 2027 France », franceinfo et France 2", "franceinfo", "2026-12-03", 41],
+             ["OhDnmJpFZvA", "Grand oral sur les services publics", "franceinfo", "2026-11-12", 40]],
+  tondelier: [["V8bj9qXlQEY", "Entretien, franceinfo", "franceinfo", "2026-12-02", 24],
+               ["9NJML3gNzIU", "Grand oral sur les services publics", "franceinfo", "2026-11-12", 40]],
+  villepin: [["O1q4G73IuRY", "Invité politique de franceinfo", "franceinfo", "2026-12-13", 19],
+              ["LG9rIgqWa50", "« 2027 France », France 2 et franceinfo", "franceinfo", "2026-11-23", 39]],
+  zemmour: [["Wa7lxaOF5Wg", "« Le Grand enjeu », franceinfo", "franceinfo", "2026-11-29", 48],
+             ["S2OuKlPzeqg", "Grand oral sur les services publics", "franceinfo", "2026-11-12", 40]]
 };
 Object.entries(VID).forEach(([cid, arr]) => arr.forEach(([id, t, ch, d]) => {
   S["vd_" + id] = [`${ch.replace(/ \(chaîne.*\)$/, "")} sur YouTube : ${t}, ${parDate(d)}`, "https://www.youtube.com/watch?v=" + id, "p"];
@@ -2140,7 +2140,7 @@ function parBlockRaw(c) {
   const lack = arr.length === 1 ? `<p class="note">Une seule vidéo récente retrouvée.</p>` : "";
   return `<h3 id="s-paroles" class="hh">Dernières prises de parole en vidéo</h3>
     ${body}${lack}
-    <p class="note">Les deux plus récentes retrouvées sur les chaînes de médias publics (franceinfo, France Inter) ou, à défaut, d'un autre média ou de la chaîne du candidat, avec leur titre d'origine. La vidéo ne se charge qu'au clic : aucune connexion à YouTube avant. Liste vérifiée le ${VID_MAJ}, mise à jour chaque semaine.</p>`;
+    <p class="note">Les deux vidéos les plus récentes retrouvées où le candidat s'exprime lui-même (entretien, grand oral, discours), sans commentaire de la rédaction, sur les chaînes de médias publics ou, à défaut, d'un autre média ou de la chaîne du candidat. La vidéo ne se charge qu'au clic : aucune connexion à YouTube avant. Liste vérifiée le ${VID_MAJ}, mise à jour chaque semaine.</p>`;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-vid]");
