@@ -877,6 +877,8 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .srcs .src { vertical-align: baseline; }
 /* Colonnes très étroites sur téléphone (« En bref, pour vous ») : le justifié y creuserait des trous, on garde le fer à gauche. */
 @media (max-width: 480px) { .cqb li { text-align: start; -webkit-hyphens: manual; hyphens: manual; } }
+/* Téléphone (demande de Lara, 13 déc. 2026) : colonnes étroites, le justifié y crée des espaces inutiles. Fer à gauche, césure gardée. */
+@media (max-width: 640px) { :where(#app, .sheet, footer) :where(p, li, dd, .qx, .qo) { text-align: start; text-align-last: auto; text-wrap: pretty; } }
 button, .chip, .tab, .src, th, td, caption, h1, h2, h3, h4, summary { -webkit-hyphens: manual; hyphens: manual; }
 h1, h2 { letter-spacing: -.015em; }
 /* Ordinateur : détail des programmes, pastilles « Aller à » sur plusieurs lignes. Téléphone inchangé. */
