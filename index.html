@@ -389,6 +389,36 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top .yr { color: #FF6B6B; } }
 @media (max-width: 640px) { .topr { gap: 8px; } .top .logo { height: 32px; } .top h1 a { gap: 6px; } .top .lg-t { font-size: 1.02rem; line-height: 1.1; } .top .yr { display: block; } }
 .top .eyebrow { margin: 0; }
+/* Ordinateur (>= 900 px) : colonne centrée alignée sur l'en-tête, « Suivre » et boutons sur la ligne du titre. Téléphone inchangé. */
+@media (min-width: 900px) {
+  .wrap { max-width: 1560px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .top { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 14px; row-gap: 2px; align-items: center; }
+  .top .topr, .top .topsub { display: contents; }
+  .top h1 { grid-column: 1; grid-row: 1; white-space: nowrap; }
+  .top .eyebrow { grid-column: 1 / -1; grid-row: 2; }
+  .top .follow { grid-column: 2; grid-row: 1; padding-right: 14px; margin-right: 0; border-right: 1px solid var(--line); }
+  .wrap :is(.sections, .qsec, .baro, .how, .rtw, .rlist, .entry, .hub, .pn, .cand-hero, .avis-home, .avis-line, .shr, .srch-fake, .tgrid, .rleg, .rst, .hero, .mxw, .mxn, .profile, .head, .hub) { max-width: none; }
+  .head > p, .head > .ask { max-width: 80ch; }
+  footer { max-width: 120ch; }
+  .top .topbtns { grid-column: 3; grid-row: 1; }
+}
+/* Grand écran (>= 1100 px) : la page occupe la largeur, les listes passent sur plusieurs colonnes, les lignes de texte restent courtes. */
+@media (min-width: 1100px) {
+  #app { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; align-items: start; }
+  #app > * { grid-column: 1 / -1; min-width: 0; }
+  #app > .hub:has(> .thband), #app > .hub.keydates { grid-column: auto; }
+  .wrap .sections { display: block; column-count: 2; column-gap: 28px; }
+  .sections > .card { break-inside: avoid; margin: 0 0 16px; }
+  #app > .qsec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; align-items: start; }
+  #app > .qsec > .hh { grid-column: 1 / -1; }
+  .wrap .baro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; align-items: start; }
+  #app > section:has(> .cmp) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; align-items: start; }
+  #app > section:has(> .cmp) > :not(.cmp) { grid-column: 1 / -1; }
+  #app > .hub.inst, #app > .hub.sout { grid-column: auto; }
+  #app > .hub.sout { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  #app > .hero + .hub.inst ~ .hub:not(.inst) { grid-column: 1 / -1; }
+}
+@media (min-width: 1400px) { .tiles.cands { grid-template-columns: repeat(5, minmax(0, 1fr)); } .hero h2 { max-width: 44ch; } .hero p { max-width: 90ch; } }
 /* Réseaux sociaux (demande de Lara, 13 déc. 2026) : Instagram et TikTok dans l’en-tête, à droite de la ligne d’accroche. */
 .topsub { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
 .topsub .eyebrow { min-width: 0; }
