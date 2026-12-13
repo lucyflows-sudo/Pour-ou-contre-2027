@@ -24,7 +24,7 @@ jobs:
       - run: node tools/seo/build.js
       - name: Enregistrer les pages si elles ont changé
         run: |
-          git add -A candidats mesures themes premier-vote plan-du-site sitemap.xml robots.txt tools/seo/lastmod.json
+          git add -A candidats mesures themes premier-vote paroles plan-du-site sitemap.xml robots.txt tools/seo/lastmod.json
           if git diff --cached --quiet; then echo "Rien à mettre à jour."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
