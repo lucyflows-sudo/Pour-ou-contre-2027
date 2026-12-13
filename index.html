@@ -975,7 +975,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: from-font; }
     <div class="foldb">
       <p><strong>Qui a fait ce site ?</strong> Ce site est une initiative citoyenne, indépendante et personnelle. Il part d'un constat : les programmes électoraux sont souvent difficiles d'accès, et leurs conséquences concrètes rarement expliquées. Il cherche à éclairer, mesure par mesure, ce que chaque proposition pourrait apporter au pays et changer dans la vie de chacun, afin d'aborder le scrutin de 2027 en connaissance de cause. Sa conception a bénéficié de l'appui d'outils d'intelligence artificielle. Chaque information renvoie à sa source ; malgré le soin apporté aux vérifications, des erreurs peuvent subsister.</p>
       <p><strong>Indépendance.</strong> Ce site n'entretient aucun lien avec un parti, un candidat, un média ou une organisation, et ne reçoit aucun financement<span id="indep-don"></span>. Il ne formule aucune consigne de vote : le baromètre se borne à indiquer de quelles positions publiques on se rapproche.</p>
-      <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'affiche aucune publicité. Sa fréquentation est mesurée avec GoatCounter, un outil sans cookie qui ne conserve ni l'adresse IP ni aucune donnée permettant d'identifier un visiteur : seuls des totaux anonymes sont gardés (pages vues, site de provenance, type d'appareil, et nombre de réponses « J'ai compris » ou « Je n'ai pas compris » données sous chaque explication). Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, et la police de caractères est fournie par Google Fonts.</p>
+      <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'affiche aucune publicité. Sa fréquentation est mesurée avec GoatCounter, un outil sans cookie qui ne conserve ni l'adresse IP ni aucune donnée permettant d'identifier un visiteur : seuls des totaux anonymes sont gardés (pages vues, site de provenance, type d'appareil, et nombre de réponses « J'ai compris » ou « Je n'ai pas compris » données sous chaque explication). Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, et la police de caractères est fournie par Google Fonts.<span id="don-rgpd"></span></p>
       <p><strong>Signaler une erreur ou proposer une amélioration.</strong> Un formulaire en ligne permet de le faire sans créer de compte ni donner son nom. Les propositions accompagnées d'une source sont examinées en priorité.</p>
       <p><a href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Ouvrir le formulaire de suggestions</a> · <button class="btn" type="button" id="fb-reopen">Afficher l'étiquette « Mon avis »</button></p>
       <p><strong>Mise à jour.</strong> Positions des candidats recoupées au 8 novembre 2026 ; liste des candidats actualisée le 11 décembre 2026.</p>
@@ -3876,10 +3876,10 @@ function voteViewRaw() {
 /* Page « Soutenir le site » (#soutenir, demande de Lara du 12 déc. 2026).
    Aucun nom affiché. Le volet financier n'apparaît que lorsque DON_URL est renseigné
    (page de contribution créée par l'éditrice) ; sans lui, la page ne propose que le partage et les signalements. */
-const DON_URL = "";
+const DON_URL = "https://ko-fi.com/monbarometre2027";
 S.spdon = ["Service-public.gouv.fr", "https://www.service-public.gouv.fr/particuliers/vosdroits/F426", "p"];
 const SOUT = {
-  intro: "Mon baromètre 2027 est gratuit, sans publicité ni compte à créer, et le restera. Il est conçu et tenu à jour à titre bénévole par un particulier, sans le concours d'aucune organisation.",
+  intro: "Mon baromètre 2027 est gratuit, sans publicité ni compte à créer, et le restera. Il est conçu et tenu à jour à titre bénévole par un particulier, sans le concours d'aucune organisation, et n'a d'autre vocation que d'informer.",
   introDon: "Chacun peut contribuer à le faire vivre, à sa mesure : en le faisant connaître, en aidant à le corriger ou, pour qui le souhaite, par une contribution financière libre.",
   introSans: "Chacun peut contribuer à le faire vivre, à sa mesure : d'abord par ses retours, essentiels pour l'améliorer, puis en le faisant connaître.",
   usage: [
@@ -3887,6 +3887,13 @@ const SOUT = {
     "Les corrections et les mises à jour, jusqu'au second tour\u00a0: suivi des programmes et des candidatures, vérification des sources, prise en compte des corrections proposées.",
     "Le nom de domaine monbarometre2027.fr, à renouveler chaque année.",
     "Les autres frais de maintenance\u00a0: outils en ligne (formulaire de suggestions, mesure d'audience anonyme) lorsque leur offre gratuite ne suffit plus, et l'hébergement, aujourd'hui gratuit, s'il devenait payant."
+  ],
+  secu: [
+    ["Aucun paiement sur ce site.", "Le bouton ouvre la page Ko-fi dans un nouvel onglet. Ce site ne demande ni carte bancaire, ni nom, ni adresse, ni compte."],
+    ["Une plateforme répandue.", "Ko-fi est un service de contributions en ligne largement utilisé. Le paiement est traité par ses prestataires (carte bancaire ou PayPal), et c'est la politique de confidentialité de Ko-fi qui s'applique."],
+    ["Libre et ponctuel.", "Le montant est de votre choix et rien n'est obligatoire. Une contribution ponctuelle ne se renouvelle pas d'elle-même."],
+    ["Un seul lien officiel.", "Le seul lien de contribution de ce site est ko-fi.com/monbarometre2027. Le site ne sollicite jamais de contribution par message, par courriel ou sur les réseaux sociaux : toute demande de ce genre doit être ignorée."],
+    ["Aucune contrepartie.", "Le site reste entièrement gratuit et identique pour tous."]
   ],
   neutre: [
     ["Aucune contrepartie.", "Une contribution n'ouvre aucun accès réservé : l'intégralité du site reste gratuite et identique pour tous.", ""],
@@ -3910,7 +3917,8 @@ function soutViewRaw() {
       ${card(2, "Le faire connaître", "Le site ne dispose d'aucun budget de communication : il ne se diffuse que de proche en proche. Un partage auprès d'amis, d'une classe ou d'une association compte davantage que tout le reste.", `<div class="shsite"><button type="button" class="shr-jump" data-shsite="1" data-key="s-share">${SHARE_IC}<span>Partager le site</span></button><span></span></div>`)}
       ${don ? card(3, "Contribuer financièrement", "Une contribution libre, ponctuelle et entièrement facultative, du montant de votre choix, qui sert uniquement à couvrir les frais du site. Le paiement est traité par une plateforme spécialisée : aucune coordonnée bancaire ne transite par ce site.", `<a class="cta sout-cta" href="${esc(DON_URL)}" target="_blank" rel="noopener">Faire une contribution</a>`) : ""}
     </section>
-    ${don ? `<section class="hub inst" aria-labelledby="s-use"><h3 id="s-use">À quoi servent les contributions</h3><ul>${SOUT.usage.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>
+    ${don ? `<section class="hub inst" aria-labelledby="s-sec"><h3 id="s-sec">Contribuer en toute sécurité</h3><ul>${SOUT.secu.map(([b, t]) => `<li><b>${esc(b)}</b> ${esc(t)}</li>`).join("")}</ul></section>
+    <section class="hub inst" aria-labelledby="s-use"><h3 id="s-use">À quoi servent les contributions</h3><ul>${SOUT.usage.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>
     <section class="hub inst" aria-labelledby="s-neu"><h3 id="s-neu">Ce qu'une contribution ne change pas</h3><ul>${SOUT.neutre.map(([b, t, s]) => `<li><b>${esc(b)}</b> ${esc(t)} ${s ? srcChips(s) : ""}</li>`).join("")}</ul><!--SRC--></section>` : ""}
     <section class="hub" aria-labelledby="s-merci"><h3 id="s-merci">Merci</h3><p>À toutes celles et ceux qui partagent ce site, proposent une amélioration${don ? " ou contribuent à son fonctionnement" : ""} : c'est grâce à eux qu'il peut rester exact, indépendant et ouvert à tous.</p></section>`;
 }
@@ -3918,6 +3926,8 @@ if (DON_URL) {
   const a = document.getElementById("indep-don"), b = document.getElementById("sout-don-txt");
   if (a) a.textContent = " de leur part ; il n'accepte que des contributions libres de lecteurs, sans contrepartie (voir « Soutenir le site »)";
   if (b) b.textContent = " ou y contribuer";
+  const c = document.getElementById("don-rgpd");
+  if (c) c.textContent = " Les contributions facultatives sont traitées par Ko-fi, plateforme tierce, et son prestataire de paiement : ce site ne reçoit ni ne conserve aucune coordonnée bancaire, ni le nom des contributeurs ; la politique de confidentialité de Ko-fi s'applique au paiement.";
 }
 
 /* Retour « J'ai compris / Je n'ai pas compris » sous chaque explication.
