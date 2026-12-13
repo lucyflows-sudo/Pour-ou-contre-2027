@@ -406,12 +406,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (min-width: 1100px) {
   #app { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; align-items: start; }
   #app > * { grid-column: 1 / -1; min-width: 0; }
-  #app > .hub:has(> .thband), #app > .hub.keydates { grid-column: auto; }
   .wrap .sections { display: block; column-count: 2; column-gap: 28px; }
   .sections > .card { break-inside: avoid; margin: 0 0 16px; }
-  #app > .qsec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; align-items: start; }
-  #app > .qsec > .hh { grid-column: 1 / -1; }
-  .wrap .baro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; align-items: start; }
+  /* Baromètre : une seule colonne centrée, confortable à lire, qui reste dans l'écran même quand une mesure est dépliée. */
+  #app > .qsec, #app > .head:has(.vline) { width: 100%; max-width: 860px; margin-inline: auto; }
+  #app > .jump:has(+ .qsec) { max-width: 860px; margin-inline: auto; width: 100%; }
+  #app > .pick { margin-inline: auto; }
+  /* Résultat : colonne centrée de 980 px pour garder le nom et le pourcentage proches. */
+  #app:has(> .rlist) > * { width: 100%; max-width: 980px; margin-inline: auto; }
   #app > section:has(> .cmp) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; align-items: start; }
   #app > section:has(> .cmp) > :not(.cmp) { grid-column: 1 / -1; }
   #app > .hub.inst, #app > .hub.sout { grid-column: auto; }
@@ -849,6 +851,15 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 @media (max-width: 480px) { .cqb li { text-align: start; -webkit-hyphens: manual; hyphens: manual; } }
 button, .chip, .tab, .src, th, td, caption, h1, h2, h3, h4, summary { -webkit-hyphens: manual; hyphens: manual; }
 h1, h2 { letter-spacing: -.015em; }
+/* Ordinateur : « Explorer par thème » en grille régulière de cartes (icône, thème, nombre de mesures). Téléphone inchangé. */
+@media (min-width: 900px) {
+  .tiles.thband { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .thband .tile { width: auto; padding: 12px 14px; border-radius: var(--r); min-height: 64px; box-shadow: var(--shadow); }
+  .thband .tile small { display: block; }
+  .thband .tile .ico { width: 36px; height: 36px; border-radius: 10px; flex: none; }
+  .thband .tile .ico svg { width: 20px; height: 20px; }
+  .thband .tile b { font-size: .95rem; }
+}
 a { text-underline-offset: 3px; text-decoration-thickness: from-font; }
 ::selection { background: color-mix(in srgb, var(--accent) 26%, transparent); }
 </style>
