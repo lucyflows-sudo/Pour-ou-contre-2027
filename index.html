@@ -703,7 +703,20 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .sout-line { margin: 14px 0 0; font-size: .875rem; color: var(--muted); }
 .sout-line a { color: var(--accent); font-weight: 600; }
 .sout-h { margin: 0 0 4px; font-size: 1.15rem; }
-.sout-use { border-left: 4px solid var(--accent); }
+.sout-use { border-left: 4px solid var(--accent); padding: 18px 20px 18px 22px; border-radius: 16px; background: var(--surface); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sout-trust { padding: 18px 20px 18px 22px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.sout-grid { display: grid; gap: 16px; margin-top: 20px; }
+.sout-grid > section { margin: 0; }
+@media (min-width: 900px) {
+  .sout-hero { max-width: none; }
+  .sout-hero p { max-width: 78ch; text-align: start; hyphens: manual; font-size: 1.05rem; }
+  .sout-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 24px; align-items: start; }
+  .sout-grid .sout-use { grid-column: 1; grid-row: 1; }
+  .sout-grid .sout { grid-column: 1; grid-row: 2; }
+  .sout-grid .sout-trust { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 84px; }
+  .sout-grid :where(p, li) { text-align: start; hyphens: manual; }
+  .sout-use h3 { font-size: 1.25rem; }
+}
 .sout-use p:first-of-type { margin-top: 0; }
 .sout-use .sout-cta { margin-top: 4px; }
 .sout-note { font-size: .85rem; color: var(--muted); margin-top: 10px; }
@@ -3922,6 +3935,7 @@ function soutViewRaw() {
       <p>${esc(SOUT.intro)}</p>
       ${don ? "" : `<p>${esc(SOUT.introSans)}</p>`}
     </section>
+    <div class="sout-grid">
     ${don ? `<section class="hub inst sout-use" aria-labelledby="s-use"><h3 id="s-use">À quoi servent les contributions</h3><p>${esc(SOUT.usageIntro)}</p><ul>${SOUT.usage.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p><a class="cta sout-cta" href="${esc(DON_URL)}" target="_blank" rel="noopener">Faire une contribution</a></p><p class="sout-note">Contribution libre, ponctuelle et facultative, du montant de votre choix. Le paiement est traité par une plateforme spécialisée : aucune coordonnée bancaire ne transite par ce site.</p></section>` : ""}
     <section class="hub sout" aria-label="${don ? 'Autres façons d’aider' : 'Comment soutenir le site'}">
       ${don ? `<h3 class="sout-h">Autres façons d’aider</h3>` : ""}
@@ -3929,6 +3943,7 @@ function soutViewRaw() {
       ${card(2, "Le faire connaître", "Le site ne dispose d'aucun budget de communication : il ne se diffuse que de proche en proche. Un partage auprès d'amis, d'une classe ou d'une association compte davantage que tout le reste.", `<div class="shsite"><button type="button" class="shr-jump" data-shsite="1" data-key="s-share">${SHARE_IC}<span>Partager le site</span></button><span></span></div>`)}
     </section>
     ${don ? `<section class="hub inst sout-trust" aria-labelledby="s-sec"><h3 id="s-sec">En toute transparence</h3><h4>Contribuer en toute sécurité</h4><ul>${SOUT.secu.map(([b, t]) => `<li><b>${esc(b)}</b> ${esc(t)}</li>`).join("")}</ul><h4>Ce qu'une contribution ne change pas</h4><ul>${SOUT.neutre.map(([b, t, s]) => `<li><b>${esc(b)}</b> ${esc(t)} ${s ? srcChips(s) : ""}</li>`).join("")}</ul><!--SRC--></section>` : ""}
+    </div>
     <section class="hub" aria-labelledby="s-merci"><h3 id="s-merci">Merci</h3><p>À toutes celles et ceux qui partagent ce site, proposent une amélioration${don ? " ou contribuent à son fonctionnement" : ""} : c'est grâce à eux qu'il peut rester exact, indépendant et ouvert à tous.</p></section>`;
 }
 if (DON_URL) {
