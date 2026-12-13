@@ -15,6 +15,17 @@ const GEN = ["candidats", "mesures", "themes", "premier-vote", "plan-du-site"];
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const cut = (s, n = 155) => { s = String(s).replace(/\s+/g, " ").trim(); if (s.length <= n) return s; const t = s.slice(0, n - 1); return t.slice(0, t.lastIndexOf(" ")).replace(/[ ,;:.(]+$/, "") + "…"; };
 const lc1 = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+/* Résumé : phrases entières seulement, jamais coupé en plein milieu (sauf si la première phrase seule dépasse). */
+const fit = (parts, n = 155) => { let out = ""; for (const p of parts.filter(Boolean)) { const t = out ? out + " " + p : p; if (t.length <= n) out = t; else { if (!out) out = cut(p, n); break; } } return out; };
+const first = (s) => { const m = String(s || "").trim().match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : String(s || "").trim(); };
+/* Titre : 60 caractères au plus, la marque en suffixe si elle tient. */
+const ttl = (...opts) => { for (const o of opts) if (o.length <= 60) return o; return cut(opts[opts.length - 1].replace(/ \| .*$/, ""), 60); };
+const strip = (t) => String(t).replace(/\s*\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+const crypto = require("crypto");
+const pick = (opts, n = 155) => opts.find((o) => o.length <= n) || cut(opts[opts.length - 1], n);
+/* Titres courts des mesures (tools/seo/titres.json) : une mesure absente garde son intitulé, raccourci au besoin. */
+let SHORT = {};
+try { SHORT = JSON.parse(fs.readFileSync(path.join(__dirname, "titres.json"), "utf8")); } catch (e) {}
 
 async function loadData() {
   const b = await chromium.launch();
@@ -63,6 +74,12 @@ function render(d) {
 <meta property="og:url" content="${SITE}${url}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">${og}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">${d.ogImage ? `\n<meta name="twitter:image" content="${esc(d.ogImage)}">` : ""}
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/seo.css">
 ${lds}
 </head>
@@ -91,8 +108,11 @@ ${body}
     const themes = THEMES.filter((t) => (c.t[t.id] || []).length);
     const ms = ALL.filter((m) => m.st[c.id]);
     const pv = C[i - 1], nx = C[i + 1];
-    const first = themes.length ? c.t[themes[0].id][0][0] : "";
-    const desc = cut(`${c.name} (${party(c)}) : ses propositions pour la présidentielle 2027, thème par thème, chacune avec sa source. ${first}`);
+    const nT = `${themes.length} thème${themes.length > 1 ? "s" : ""}`, nM = `${ms.length} mesure${ms.length > 1 ? "s" : ""}`;
+    const desc = pick([
+      `Programme de ${c.name} (${party(c)}) pour la présidentielle 2027 : propositions sur ${nT}${ms.length ? `, positions sur ${nM}` : ""}, chacune sourcée.`,
+      `Programme de ${c.name} (${party(c)}) pour la présidentielle 2027 : ${nT}${ms.length ? `, ${nM}` : ""}, avec sources.`,
+      `Programme de ${c.name} pour la présidentielle 2027, avec sources.`]);
     const body = `
 <h1>${esc(c.name)} : ses propositions pour la présidentielle 2027</h1>
 <p class="lead"><strong>${esc(party(c))}</strong>. ${esc(c.status || "")} Positions recoupées au ${esc(maj(c))}.</p>
@@ -101,8 +121,9 @@ ${themes.map((t) => `<section><h2>${esc(t.name)}</h2><ul>${c.t[t.id].map(li).joi
 <section><h2>Ses positions sur les mesures du baromètre</h2>
 ${ms.length ? `<ul class="pos">${ms.map((m) => `<li><span class="tag ${m.st[c.id][0] === 1 ? "pour" : "contre"}">${posLabel(m.st[c.id][0])}</span> <a href="/mesures/${m.id}/">${esc(m.text)}</a>${m.st[c.id][2] ? ` : ${esc(m.st[c.id][2])}` : ""} ${chips(m.st[c.id][1])}</li>`).join("")}</ul>` : `<p>Aucune position comparable n'a été documentée sur les mesures du baromètre. Cela ne signifie pas un désaccord : une position peut exister sans avoir été trouvée.</p>`}
 </section>
-<nav class="pn">${pv ? `<a href="/candidats/${pv.id}/">← ${esc(pv.name)}</a>` : "<span></span>"}${nx ? `<a href="/candidats/${nx.id}/">${esc(nx.name)} →</a>` : ""}</nav>`;
-    page({ url, title: `${c.name} : programme présidentielle 2027 | ${NAME}`, desc, crumbs: [home, ["Candidats", "/candidats/"], [c.name, url]], body,
+<nav class="pn">${pv ? `<a href="/candidats/${pv.id}/">← ${esc(pv.name)}</a>` : "<span></span>"}${nx ? `<a href="/candidats/${nx.id}/">${esc(nx.name)} →</a>` : ""}</nav>
+<nav class="more"><p>Les autres candidats, par ordre alphabétique : ${C.filter((x) => x.id !== c.id).map((x) => `<a href="/candidats/${x.id}/">${esc(x.name)}</a>`).join(" · ")}</p></nav>`;
+    page({ url, title: ttl(`${c.name} : programme présidentielle 2027 | ${NAME}`, `${c.name} : programme présidentielle 2027`, `${c.name} : programme 2027`), desc, crumbs: [home, ["Candidats", "/candidats/"], [c.name, url]], body,
       ld: [{ "@context": "https://schema.org", "@type": "WebPage", name: `${c.name} : ses propositions pour la présidentielle 2027`, inLanguage: "fr",
         about: { "@type": "Person", name: c.name, affiliation: party(c) }, isPartOf: { "@type": "WebSite", name: NAME, url: SITE + "/" } }] });
   });
@@ -120,7 +141,9 @@ ${ms.length ? `<ul class="pos">${ms.map((m) => `<li><span class="tag ${m.st[c.id
     const tb = h.table ? `<table><tbody>${h.table.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table>` : "";
     const kf = h.key ? `<div class="kf">${h.key.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>` : "";
     const sibs = ALL.filter((x) => x.theme === m.theme && x.id !== m.id);
-    const desc = cut(`${m.text} : ce que changerait cette mesure, expliqué simplement, et la position des candidats à la présidentielle 2027. ${h.clair || ""}`);
+    const base = SHORT[m.id] || strip(m.text);
+    const cl = first(h.clair), pc = `${pour.length} candidat${pour.length > 1 ? "s" : ""} pour, ${contre.length} contre : leurs positions sourcées pour la présidentielle 2027.`;
+    const desc = pick([`${cl} ${pc}`, `${base} : ce que changerait cette mesure, expliqué simplement. ${pc}`, `${base} : ce que changerait cette mesure, expliqué simplement, avec les positions des candidats.`, `Ce que changerait cette mesure, expliqué simplement, avec les positions des candidats à la présidentielle 2027.`]);
     const body = `
 <p class="eyebrow"><a href="/themes/${t.id}/">${esc(t.name)}</a>${m.out ? " · hors baromètre" : ""}</p>
 <h1>${esc(m.text)}</h1>
@@ -138,8 +161,9 @@ ${sec("Ce que changerait la mesure", change)}
 ${sec("Comment ça se décide", how)}
 ${gaps.length ? `<section class="gap"><h2>À savoir</h2><ul>${gaps.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
 <p class="hint">Point de départ officiel, pas une prévision. « Calcul indicatif » : simple opération sur les chiffres cités.</p>
-${sibs.length ? `<section><h2>Autres mesures : ${esc(lc1(t.name))}</h2><ul>${sibs.map((x) => `<li><a href="/mesures/${x.id}/">${esc(x.text)}</a></li>`).join("")}</ul></section>` : ""}`;
-    page({ url, title: `${cut(m.text, 70)} : qui propose quoi en 2027 ? | ${NAME}`, desc, crumbs: [home, ["Mesures", "/mesures/"], [cut(m.text, 60), url]], body });
+${sibs.length ? `<section><h2>Autres mesures : ${esc(lc1(t.name))}</h2><ul>${sibs.map((x) => `<li><a href="/mesures/${x.id}/">${esc(x.text)}</a></li>`).join("")}</ul></section>` : ""}
+<nav class="more"><p>Autres thèmes : ${THEMES.filter((x) => x.id !== t.id).map((x) => `<a href="/themes/${x.id}/">${esc(x.name)}</a>`).join(" · ")}</p></nav>`;
+    page({ url, title: ttl(`${base} : pour ou contre ? | ${NAME}`, `${base} : pour ou contre ?`, `${base} | ${NAME}`, base), desc, crumbs: [home, ["Mesures", "/mesures/"], [cut(base, 60), url]], body });
   });
 
   /* Thèmes */
@@ -157,22 +181,22 @@ ${sibs.length ? `<section><h2>Autres mesures : ${esc(lc1(t.name))}</h2><ul>${sib
 ${cs.map((c) => `<h3><a href="/candidats/${c.id}/">${esc(c.name)}</a> <small>${esc(party(c))}</small></h3><ul>${c.t[t.id].map(li).join("")}</ul>`).join("")}
 </section>
 <nav class="more"><p>Autres thèmes : ${THEMES.filter((x) => x.id !== t.id).map((x) => `<a href="/themes/${x.id}/">${esc(x.name)}</a>`).join(" · ")}</p></nav>`;
-    page({ url, title: `${t.name} : les programmes comparés, présidentielle 2027 | ${NAME}`,
-      desc: cut(`${t.name} : les propositions des candidats à la présidentielle 2027 comparées, chacune avec sa source, et les mesures expliquées simplement. ${t.ctx}`),
+    page({ url, title: ttl(`${t.name} : programmes 2027 comparés | ${NAME}`, `${t.name} : programmes présidentielle 2027`, `${t.name} : programmes 2027`),
+      desc: fit([first(t.ctx), `Propositions des candidats à la présidentielle 2027, comparées et sourcées.`]),
       crumbs: [home, ["Thèmes", "/themes/"], [t.name, url]], body });
   });
 
   /* Pages d'index */
-  page({ url: "/candidats/", title: `Les candidats à la présidentielle 2027 et leurs programmes | ${NAME}`,
-    desc: cut(`Les ${C.length} candidats à la présidentielle 2027 couverts par ${NAME}, par ordre alphabétique : leurs propositions thème par thème, chacune avec sa source.`),
+  page({ url: "/candidats/", title: ttl(`Candidats à la présidentielle 2027 : programmes | ${NAME}`, `Candidats à la présidentielle 2027 : programmes`),
+    desc: fit([`Les ${C.length} candidats à la présidentielle 2027, par ordre alphabétique : leurs propositions thème par thème, chacune avec sa source.`]),
     crumbs: [home, ["Candidats", "/candidats/"]],
     body: `<h1>Les candidats à la présidentielle 2027</h1><p class="lead">${C.length} candidats, par ordre alphabétique de nom. Chaque fiche suit la même structure.</p><ul class="grid">${C.map((c) => `<li><a href="/candidats/${c.id}/"><b>${esc(c.name)}</b><span>${esc(party(c))}</span></a></li>`).join("")}</ul>` });
-  page({ url: "/mesures/", title: `Les mesures des programmes 2027 expliquées simplement | ${NAME}`,
-    desc: cut(`${ALL.length} mesures des programmes de la présidentielle 2027 expliquées en langage simple : ce qu'elles changeraient, pour qui, et quels candidats les défendent.`),
+  page({ url: "/mesures/", title: ttl(`Mesures des programmes 2027 expliquées | ${NAME}`, `Mesures des programmes 2027 expliquées`),
+    desc: fit([`${ALL.length} mesures des programmes de la présidentielle 2027 expliquées en langage simple : ce qu'elles changeraient et quels candidats les défendent.`]),
     crumbs: [home, ["Mesures", "/mesures/"]],
     body: `<h1>Les mesures des programmes 2027, expliquées</h1><p class="lead">Pour chaque mesure : une explication simple, ce qu'elle changerait concrètement, et la position documentée de chaque candidat.</p>${THEMES.map((t) => `<section><h2><a href="/themes/${t.id}/">${esc(t.name)}</a></h2><ul>${ALL.filter((m) => m.theme === t.id).map((m) => `<li><a href="/mesures/${m.id}/">${esc(m.text)}</a>${m.out ? " (hors baromètre)" : ""}</li>`).join("")}</ul></section>`).join("")}` });
-  page({ url: "/themes/", title: `Comparer les programmes 2027 par thème | ${NAME}`,
-    desc: cut(`Comparer les programmes de la présidentielle 2027 par thème : ${THEMES.map((t) => lc1(t.name)).join(", ")}.`),
+  page({ url: "/themes/", title: ttl(`Programmes 2027 comparés par thème | ${NAME}`, `Programmes 2027 comparés par thème`),
+    desc: pick([`Comparer les programmes de la présidentielle 2027 par thème : ${THEMES.map((t) => lc1(t.name)).join(", ")}.`, `Comparer les programmes de la présidentielle 2027 thème par thème : retraites, santé, éducation, immigration, économie, écologie.`]),
     crumbs: [home, ["Thèmes", "/themes/"]],
     body: `<h1>Comparer les programmes 2027 par thème</h1><ul class="grid">${THEMES.map((t) => `<li><a href="/themes/${t.id}/"><b>${esc(t.name)}</b><span>${esc(t.ctx)}</span></a></li>`).join("")}</ul>` });
 
@@ -184,8 +208,8 @@ ${cs.map((c) => `<h3><a href="/candidats/${c.id}/">${esc(c.name)}</a> <small>${e
   const faq = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "fr",
     mainEntity: [{ "@type": "Question", name: "Quelles sont les dates de l'élection présidentielle 2027 ?", acceptedAnswer: { "@type": "Answer", text: VOTE.dates.map(([a, b]) => `${a} : ${b}`).join(". ") + "." } },
       ...VOTE.steps.map((s) => ({ "@type": "Question", name: qOf(s), acceptedAnswer: { "@type": "Answer", text: s[2].map(([x]) => x).join(" ") } }))] };
-  page({ url: "/premier-vote/", title: `Premier vote en 2027 : s'inscrire et voter, étape par étape | ${NAME}`,
-    desc: cut(`Premier vote à la présidentielle 2027 : vérifier son inscription, s'inscrire avant le ${VOTE.dates[0][1]}, voter ou donner procuration. Les règles officielles, sourcées.`),
+  page({ url: "/premier-vote/", title: ttl(`Premier vote 2027 : s'inscrire et voter | ${NAME}`, `Premier vote 2027 : s'inscrire et voter`),
+    desc: fit([`Premier vote à la présidentielle 2027 : vérifier son inscription, s'inscrire avant le ${VOTE.dates[0][1]}, voter ou donner procuration.`, `Les règles officielles, sourcées.`]),
     crumbs: [home, ["Premier vote", "/premier-vote/"]], ld: [faq],
     body: `<h1>Premier vote : s'inscrire et voter en 2027</h1>
 <p class="lead">${esc(VOTE.intro)}</p>
@@ -217,11 +241,22 @@ ${VOTE.steps.map(([id, t, items]) => `<section id="${id}"><h2>${esc(t)}</h2><ul>
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, "index.html"), html);
   }
+  /* lastmod : la date ne change que si le contenu de la page a vraiment changé (empreinte gardée dans lastmod.json). */
+  const LM = path.join(__dirname, "lastmod.json");
+  let lm = {};
+  try { lm = JSON.parse(fs.readFileSync(LM, "utf8")); } catch (e) {}
+  const today = new Date().toISOString().slice(0, 10);
+  const sources = { "/": fs.readFileSync(path.join(ROOT, "index.html"), "utf8"), ...files };
+  const next = {};
+  for (const [u, html] of Object.entries(sources)) {
+    const h = crypto.createHash("sha1").update(html).digest("hex").slice(0, 12);
+    next[u] = lm[u] && lm[u].h === h ? lm[u] : { h, d: today };
+  }
+  fs.writeFileSync(LM, JSON.stringify(next, null, 1) + "\n");
   const urls = ["/", ...Object.keys(files)];
-  const prio = (u) => (u === "/" ? "1.0" : u === "/premier-vote/" || u.split("/").length === 3 ? "0.8" : "0.6");
   fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE}${u}</loc><priority>${prio(u)}</priority></url>`).join("\n")}
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${next[u].d}</lastmod></url>`).join("\n")}
 </urlset>
 `);
   fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
