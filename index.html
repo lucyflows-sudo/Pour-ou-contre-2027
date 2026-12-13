@@ -1023,6 +1023,8 @@ const THEMES = [
 const S = {
   lcpHer: ["LCP (héritages et droits de succession : les propositions des candidats, 27 août 2026)", "https://lcp.fr/actualites/heritages-et-droits-de-succession-que-proposent-les-candidats-a-l-election", "p"],
   psGL: ["Public Sénat (fiscalité, école, immigration : ce que propose Raphaël Glucksmann, 24 août 2026)", "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann", "p"],
+  lfiMig: ["L'Avenir en commun 2027, chap. « Les nouvelles coopérations de la diplomatie altermondialiste » (section « Pour une politique migratoire humaniste et réaliste »)", "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/", "p"],
+  lfiEga: ["L'Avenir en commun 2027, chap. « Faire triompher l'égalité contre le racisme et les discriminations »", "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4", "p"],
   lfiCh2: ["L'Avenir en commun 2027, chap. « Partager les richesses »", "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2", "p"],
   fh1: ["La France humaniste, programme, chap. 1 (héritage et impôt sur la fortune)", "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html", "p"],
   neSUC: ["Nouvelle Énergie (droits de succession : positions de David Lisnard)", "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-droits-de-succession/", "p"],
@@ -1465,7 +1467,12 @@ const C = [
       securite: [
         ["Brevet obligatoire de formation à la lutte contre les discriminations pour les policiers.", "lcpm"]
       ],
-      immigration: [],
+      immigration: [
+        ["Régulariser les travailleurs, étudiants et parents d'enfants scolarisés sans papiers ; faciliter l'accès aux visas et faire de la carte de séjour de dix ans le titre de référence.", "lfiMig"],
+        ["Fermer les centres de rétention administrative et les remplacer par d'autres dispositifs ; abroger les dernières lois sur l'asile et l'immigration et la circulaire dite « Retailleau ».", "lfiMig"],
+        ["Garantir l'accès à l'aide médicale d'État (AME) ; refuser l'application du pacte européen sur la migration et l'asile.", "lfiMig"],
+        ["Garantir le droit du sol intégral à tous les enfants nés en France et instituer le droit de vote des étrangers aux élections locales.", "lfiEga"]
+      ],
       economie: [
         ["SMIC porté immédiatement à 1 700 € nets ; point d'indice des fonctionnaires et APL revalorisés de 10 %.", "lcpm"],
         ["ISF avec volet climatique, impôt sur le revenu à 14 tranches, suppression de la flat tax, taxe Zucman conservée.", "lcpm"],
@@ -2285,7 +2292,8 @@ prop("imm-ds", "immigration", "Supprimer le droit du sol ou mettre fin à son ap
   lepen: [1, "voLPi", "Suppression"],
   zemmour: [1, "stZE", "Suppression"],
   lisnard: [1, "neIM", "Fin de l'automaticité"],
-  batho: [-1, "fvBA", "Opposée à sa restriction"]
+  batho: [-1, "fvBA", "Opposée à sa restriction"],
+  melenchon: [-1, "lfiEga", "Droit du sol intégral garanti"]
 });
 prop("imm-rf", "immigration", "Supprimer ou restreindre fortement le regroupement familial", {
   lepen: [1, "voLPi", "Y mettre fin"],
@@ -2310,12 +2318,14 @@ prop("imm-ame", "immigration", "Supprimer l'aide médicale d'État (AME) ou la l
   lepen: [1, "mvLP"],
   retailleau: [1, "ora"],
   zemmour: [1, "zmPR", "Suppression"],
-  lisnard: [1, "neIM", "Remplacée par une aide d'urgence"]
+  lisnard: [1, "neIM", "Remplacée par une aide d'urgence"],
+  melenchon: [-1, "lfiMig", "Accès à l'AME garanti"]
 });
 prop("imm-reg", "immigration", "Régulariser des travailleurs sans-papiers", {
   glucksmann: [1, "wgl"],
   attal: [1, "frAT", "Régularisations professionnelles ciblées"],
-  lisnard: [-1, "cxLI", "Plus aucune régularisation après une entrée illégale"]
+  lisnard: [-1, "cxLI", "Plus aucune régularisation après une entrée illégale"],
+  melenchon: [1, "lfiMig", "Travailleurs, étudiants, parents d'enfants scolarisés"]
 });
 prop("imm-exp", "immigration", "Expulser systématiquement les étrangers délinquants ou sous obligation de quitter le territoire", {
   lepen: [1, "mlpOR", "Expulsion automatique et définitive des étrangers délinquants"],
