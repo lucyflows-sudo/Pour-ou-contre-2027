@@ -455,8 +455,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   #app:has(> .rlist) > * { width: 100%; max-width: 980px; margin-inline: auto; }
   #app > section:has(> .cmp) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; align-items: start; }
   #app > section:has(> .cmp) > :not(.cmp) { grid-column: 1 / -1; }
-  #app > .hub.inst, #app > .hub.sout { grid-column: auto; }
-  #app > .hub.sout { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  #app > .hub.inst { grid-column: auto; }
   #app > .hero + .hub.inst ~ .hub:not(.inst) { grid-column: 1 / -1; }
 }
 @media (min-width: 1400px) { .tiles.cands { grid-template-columns: repeat(5, minmax(0, 1fr)); } .hero h2 { max-width: 44ch; } .hero p { max-width: 90ch; } }
@@ -701,45 +700,6 @@ footer .apropos { margin-top: 0; padding-top: 12px; }
 .srch-fake:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .srch-fake + .hero { margin-top: 14px; }
 .shsite.solo { margin: 0 0 26px; }
-.sout { gap: 12px; }
-.sout-c { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 16px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); }
-.sout-c .n { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); }
-.sout-c h3 { margin: 0 0 4px; font-size: 1.05rem; }
-.sout-c p { margin: 0 0 12px; }
-.sout-c > div { min-width: 0; }
-.sout-b { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 600; text-decoration: none; }
-.sout-cta { display: inline-flex; align-items: center; text-decoration: none; }
-.sout-hero p + p { margin-top: 8px; }
-.sout-a { color: var(--accent); font-weight: 600; font-size: .875rem; }
-.sout-line { margin: 14px 0 0; font-size: .875rem; color: var(--muted); }
-.sout-line a { color: var(--accent); font-weight: 600; }
-.sout-h { margin: 0 0 4px; font-size: 1.15rem; }
-.sout-use { border-left: 4px solid var(--accent); padding: 18px 20px 18px 22px; border-radius: 16px; background: var(--surface); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.sout-trust { padding: 18px 20px 18px 22px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
-.sout-grid { display: grid; gap: 16px; margin-top: 20px; }
-.sout-grid > section { margin: 0; }
-@media (min-width: 900px) {
-  .sout-hero { max-width: none; }
-  .sout-hero p { max-width: 78ch; text-align: start; hyphens: manual; font-size: 1.05rem; }
-  .sout-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 24px; align-items: start; }
-  .sout-grid .sout-use { grid-column: 1; grid-row: 1; }
-  .sout-grid .sout { grid-column: 1; grid-row: 2; }
-  .sout-grid .sout-trust { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 84px; }
-  .sout-grid :where(p, li) { text-align: start; hyphens: manual; }
-  .sout-use h3 { font-size: 1.25rem; }
-}
-.sout-use p:first-of-type { margin-top: 0; }
-.sout-use .sout-cta { margin-top: 4px; }
-.sout-note { font-size: .85rem; color: var(--muted); margin-top: 10px; }
-.sout-ck { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; gap: 8px; }
-.sout-ck li { position: relative; padding-left: 26px; font-weight: 600; text-align: start; hyphens: manual; }
-.sout-ck li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
-.sout-more { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
-.sout-more > summary { cursor: pointer; font-weight: 700; color: var(--accent); }
-.sout-trust h4 { margin: 18px 0 6px; font-size: 1rem; }
-.sout-trust h3 + h4 { margin-top: 8px; }
-.sout-cta-line { text-align: left !important; hyphens: manual !important; margin: 12px 0 0 !important; font-size: .9rem; color: var(--muted); font-weight: 400 !important; }
-.sout-cta-line a { color: var(--accent); font-weight: 700; white-space: nowrap; }
 @media (max-width: 640px) {
   .hero { padding: 18px 16px; gap: 10px; border-radius: 20px; }
   .hero h2 { font-size: 1.5rem; line-height: 1.15; }
@@ -919,20 +879,7 @@ button, .chip, .tab, .src, th, td, caption, h1, h2, h3, h4, summary { -webkit-hy
 h1, h2 { letter-spacing: -.015em; }
 /* Ordinateur : la phrase sous les trois tuiles de l'accueil occupe toute la largeur, sur une ligne. Téléphone inchangé. */
 @media (min-width: 900px) { .wrap .hero p.hint { max-width: none; text-align: left; hyphens: manual; -webkit-hyphens: manual; } }
-/* Encart unique « Soutenir le site » (téléphone et ordinateur) : titre, une phrase, un bouton, deux liens. */
-.wrap .hub.sout-promo { display: grid; gap: 14px; margin-top: 30px; padding: 18px; border-radius: 20px; border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 17%, var(--surface)), var(--surface) 78%); box-shadow: var(--shadow); }
-.sout-promo h3 { margin: 0 0 4px; }
-.sout-promo h3 a { color: inherit; text-decoration: none; }
-.sout-promo p { margin: 0; }
-.sout-promo .sp-a { display: grid; gap: 10px; }
-.sout-promo .sp-c { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 700; text-decoration: none; box-shadow: var(--shadow); }
-.sout-promo .sp-c span:last-child { color: var(--accent); }
-.sout-promo .sp-c:hover { border-color: var(--accent); }
-.sout-promo .sp-c:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (min-width: 900px) {
-  .wrap .hub.sout-promo { gap: 16px; margin-top: 34px; padding: 22px 28px; border-radius: 22px; }
-  .sout-promo p { max-width: 62ch; }
-  .sout-promo .sp-a { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   footer { max-width: none; }
 }
 @media (min-width: 1100px) {
@@ -1037,8 +984,8 @@ a { text-underline-offset: 3px; text-decoration-thickness: from-font; }
     <details class="fold apropos" id="a-propos"><summary><h2 id="a-propos-titre">À propos et mentions légales</h2></summary>
     <div class="foldb">
       <p><strong>Qui a fait ce site ?</strong> Ce site est une initiative citoyenne, indépendante et personnelle. Il part d'un constat : les programmes électoraux sont souvent difficiles d'accès, et leurs conséquences concrètes rarement expliquées. Il cherche à éclairer, mesure par mesure, ce que chaque proposition pourrait apporter au pays et changer dans la vie de chacun, afin d'aborder le scrutin de 2027 en connaissance de cause. Sa conception a bénéficié de l'appui d'outils d'intelligence artificielle. Chaque information renvoie à sa source ; malgré le soin apporté aux vérifications, des erreurs peuvent subsister.</p>
-      <p><strong>Indépendance.</strong> Ce site n'entretient aucun lien avec un parti, un candidat, un média ou une organisation, et ne reçoit aucun financement<span id="indep-don"></span>. Il ne formule aucune consigne de vote : le baromètre se borne à indiquer de quelles positions publiques on se rapproche.</p>
-      <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'affiche aucune publicité. Sa fréquentation est mesurée avec GoatCounter, un outil sans cookie qui ne conserve ni l'adresse IP ni aucune donnée permettant d'identifier un visiteur : seuls des totaux anonymes sont gardés (pages vues, site de provenance, type d'appareil, et nombre de réponses « J'ai compris » ou « Je n'ai pas compris » données sous chaque explication). Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, et la police de caractères est fournie par Google Fonts.<span id="don-rgpd"></span></p>
+      <p><strong>Indépendance.</strong> Ce site n'entretient aucun lien avec un parti, un candidat, un média ou une organisation, et ne reçoit aucun financement. Il ne formule aucune consigne de vote : le baromètre se borne à indiquer de quelles positions publiques on se rapproche.</p>
+      <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'affiche aucune publicité. Sa fréquentation est mesurée avec GoatCounter, un outil sans cookie qui ne conserve ni l'adresse IP ni aucune donnée permettant d'identifier un visiteur : seuls des totaux anonymes sont gardés (pages vues, site de provenance, type d'appareil, et nombre de réponses « J'ai compris » ou « Je n'ai pas compris » données sous chaque explication). Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, et la police de caractères est fournie par Google Fonts.</p>
       <p><strong>Signaler une erreur ou proposer une amélioration.</strong> Un formulaire en ligne permet de le faire sans créer de compte ni donner son nom. Les propositions accompagnées d'une source sont examinées en priorité.</p>
       <p><a href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Ouvrir le formulaire de suggestions</a> · <button class="btn" type="button" id="fb-reopen">Afficher l'étiquette « Mon avis »</button></p>
       <p><strong>Mise à jour.</strong> Positions des candidats recoupées au 8 novembre 2026 ; liste des candidats actualisée le 11 décembre 2026.</p>
@@ -3956,71 +3903,6 @@ function voteViewRaw() {
     </section>`;
 }
 
-/* Page « Soutenir le site » (#soutenir, demande de Lara du 12 déc. 2026).
-   Aucun nom affiché. Le volet financier n'apparaît que lorsque DON_URL est renseigné
-   (page de contribution créée par l'éditrice) ; sans lui, la page ne propose que le partage et les signalements. */
-const DON_URL = "https://ko-fi.com/monbarometre2027";
-S.spdon = ["Service-public.gouv.fr", "https://www.service-public.gouv.fr/particuliers/vosdroits/F426", "p"];
-const SOUT = {
-  intro: "Mon baromètre 2027 est une initiative citoyenne : gratuite, sans publicité ni compte à créer, elle le restera. Il est conçu et tenu à jour à titre bénévole par un particulier, sans le concours d'aucune organisation, et n'a d'autre vocation que d'informer.",
-  introDon: "Pour rester à jour jusqu'au scrutin et continuer d'aider les citoyens à se tenir informés, cette initiative a besoin du soutien de ses lecteurs\u00a0: une contribution financière libre, mais aussi vos retours et un partage autour de vous.",
-  introShort: "Une initiative citoyenne, gratuite et sans publicité, qui n'a d'autre vocation que d'informer.",
-  usageShort: "Ce site est à but non lucratif, mais il a besoin d'un financement pour rester à jour et toucher le plus grand nombre.",
-  usageList: ["Le maintenir à jour jusqu'au second tour", "Couvrir ses frais : outil d'IA, nom de domaine, outils en ligne", "Le faire connaître au plus grand nombre"],
-  checks: ["Aucun paiement sur ce site", "Montant libre, sans obligation", "Un seul lien officiel : ko-fi.com/monbarometre2027", "Aucune contrepartie, aucune influence sur le contenu"],
-  cardRetours: "Une amélioration, une correction, une source plus récente : chaque proposition est examinée. Aucun nom ni compte demandé.",
-  cardPartage: "Le site se diffuse de proche en proche : un partage auprès d'amis ou d'une classe compte beaucoup.",
-  usageIntro: "Ce site est une initiative citoyenne à but non lucratif, mais il nécessite un financement personnel. Un soutien financier permet de le faire vivre, de le maintenir à jour et de le faire connaître, pour aider le plus grand nombre à se tenir informé jusqu'au second tour.",
-  introSans: "Chacun peut contribuer à le faire vivre, à sa mesure : d'abord par ses retours, essentiels pour l'améliorer, puis en le faisant connaître.",
-  usage: [
-    "Le faire connaître au plus grand nombre : un site que personne ne trouve n'informe personne.",
-    "L'abonnement mensuel à l'outil d'intelligence artificielle qui aide à rechercher, recouper et mettre en forme les informations du site.",
-    "Les corrections et les mises à jour, jusqu'au second tour\u00a0: suivi des programmes et des candidatures, vérification des sources, prise en compte des corrections proposées.",
-    "Le nom de domaine monbarometre2027.fr, à renouveler chaque année.",
-    "Les autres frais de maintenance\u00a0: outils en ligne (formulaire de suggestions, mesure d'audience anonyme) lorsque leur offre gratuite ne suffit plus, et l'hébergement, aujourd'hui gratuit, s'il devenait payant."
-  ],
-  secu: [
-    ["Aucun paiement sur ce site.", "Le bouton ouvre la page Ko-fi dans un nouvel onglet. Ce site ne demande ni carte bancaire, ni nom, ni adresse, ni compte."],
-    ["Une plateforme répandue.", "Ko-fi est un service de contributions en ligne largement utilisé. Le paiement est traité par ses prestataires (carte bancaire ou PayPal), et c'est la politique de confidentialité de Ko-fi qui s'applique."],
-    ["Libre et ponctuel.", "Le montant est de votre choix et rien n'est obligatoire. Une contribution ponctuelle ne se renouvelle pas d'elle-même."],
-    ["Un seul lien officiel.", "Le seul lien de contribution de ce site est ko-fi.com/monbarometre2027. Le site ne sollicite jamais de contribution par message, par courriel ou sur les réseaux sociaux : toute demande de ce genre doit être ignorée."]
-  ],
-  neutre: [
-    ["Aucune contrepartie.", "Une contribution n'ouvre aucun accès réservé : l'intégralité du site reste gratuite et identique pour tous.", ""],
-    ["Aucune influence sur le contenu.", "Les positions recensées, les explications, le calcul du baromètre et l'ordre alphabétique des candidats ne dépendent en rien des contributions reçues.", ""],
-    ["Aucun lien avec la campagne.", "Les contributions ne financent ni candidat, ni parti, ni campagne.", ""],
-    ["Pas de réduction d'impôt.", "La réduction d'impôt pour dons est réservée aux dons faits à des associations ou organismes d'intérêt général. Ce site étant édité par un particulier, une contribution n'y ouvre pas droit.", "spdon"]
-  ]
-};
-function soutView() { return srcPlace(soutViewRaw); }
-function soutViewRaw() {
-  const don = !!DON_URL;
-  const card = (n, t, p, btn) => `<div class="sout-c"><span class="n" aria-hidden="true">${n}</span><div><h3>${esc(t)}</h3><p>${esc(p)}</p>${btn}</div></div>`;
-  return `
-    <section class="hero sout-hero">
-      <h2 id="s-top">Soutenir le site</h2>
-      <p>${esc(don ? SOUT.introShort : SOUT.intro)}</p>
-      ${don ? "" : `<p>${esc(SOUT.introSans)}</p>`}
-    </section>
-    <div class="sout-grid">
-    ${don ? `<section class="hub inst sout-use" aria-labelledby="s-use"><h3 id="s-use">À quoi servent les contributions</h3><p>${esc(SOUT.usageShort)}</p><ul>${SOUT.usageList.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p><a class="cta sout-cta" href="${esc(DON_URL)}" target="_blank" rel="noopener">Faire une contribution</a></p><p class="sout-note">Paiement sécurisé par Ko-fi. Aucune donnée bancaire sur ce site.</p></section>` : ""}
-    <section class="hub sout" aria-label="${don ? 'Autres façons d’aider' : 'Comment soutenir le site'}">
-      ${don ? `<h3 class="sout-h">Autres façons d’aider</h3>` : ""}
-      ${card(1, "Faire vos retours", SOUT.cardRetours, `<a class="sout-b" href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Proposer une amélioration ou une correction</a>`)}
-      ${card(2, "Le faire connaître", SOUT.cardPartage, `<div class="shsite"><button type="button" class="shr-jump" data-shsite="1" data-key="s-share">${SHARE_IC}<span>Partager le site</span></button><span></span></div>`)}
-    </section>
-    ${don ? `<section class="hub inst sout-trust" aria-labelledby="s-sec"><h3 id="s-sec">Contribuer en confiance</h3><ul class="sout-ck">${SOUT.checks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><details class="sout-more"><summary>En savoir plus</summary><h4>Contribuer en toute sécurité</h4><ul>${SOUT.secu.map(([b, t]) => `<li><b>${esc(b)}</b> ${esc(t)}</li>`).join("")}</ul><h4>Ce qu'une contribution ne change pas</h4><ul>${SOUT.neutre.map(([b, t, s]) => `<li><b>${esc(b)}</b> ${esc(t)} ${s ? srcChips(s) : ""}</li>`).join("")}</ul><!--SRC--></details></section>` : ""}
-    </div>
-    <section class="hub" aria-labelledby="s-merci"><h3 id="s-merci">Merci</h3><p>Merci à celles et ceux qui partagent ce site, proposent une amélioration${don ? " ou y contribuent" : ""}.</p></section>`;
-}
-if (DON_URL) {
-  const a = document.getElementById("indep-don"), b = document.getElementById("sout-don-txt");
-  if (a) a.textContent = " de leur part ; il n'accepte que des contributions libres de lecteurs, sans contrepartie (voir « Soutenir le site »)";
-  if (b) b.textContent = " ou y contribuer";
-  const c = document.getElementById("don-rgpd");
-  if (c) c.textContent = " Les contributions facultatives sont traitées par Ko-fi, plateforme tierce, et son prestataire de paiement : ce site ne reçoit ni ne conserve aucune coordonnée bancaire, ni le nom des contributeurs ; la politique de confidentialité de Ko-fi s'applique au paiement.";
-}
-
 /* Retour « J'ai compris / Je n'ai pas compris » sous chaque explication.
    Sur le site publié, chaque retour est compté comme un événement GoatCounter anonyme
    (compris/<id> ou incompris/<id>) ; un seul retour par mesure et par navigateur.
@@ -5106,13 +4988,7 @@ function homeView() {
         ${THEMES.map((th) => { const ps = ex.filter((p) => p.theme === th.id); return ps.length ? `<h4 class="tag mh">${esc(th.name)}</h4><ul class="mlist">${ps.map((p) => `<li><button class="rowb" data-measure="${p.id}" data-key="m-${p.id}"><span>${esc(p.text)}${OUT.has(p.id) ? " (hors baromètre)" : ""}</span></button></li>`).join("")}</ul>` : ""; }).join("")}
       </details>
     </section>
-    ${instBlock()}
-    ${soutPromo()}`;
-}
-
-function soutPromo() {
-  const card = (href, label, ext) => `<a class="sp-c" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}><span>${esc(label)}</span><span aria-hidden="true">→</span></a>`;
-  return `<section class="hub sout-promo" aria-labelledby="h-sp"><div class="sp-t"><h3 id="h-sp"><a href="#soutenir" data-key="e-sout">Soutenir le site</a></h3><p>Ce site est gratuit, sans publicité et sans compte. Une contribution libre l’aide à rester à jour jusqu’au scrutin.</p></div><div class="sp-a">${DON_URL ? card(DON_URL, "Faire une contribution", true) : ""}${card("https://tally.so/r/jeBMNa", "Faire vos retours", true)}${card("#soutenir", "Le faire connaître", false)}</div></section>`;
+    ${instBlock()}`;
 }
 
 function renderBar() {
@@ -5142,7 +5018,7 @@ function renderBar() {
 
 function render() {
   renderBar();
-  document.getElementById("app").innerHTML = state.view === "home" ? homeView() : state.view === "vote" ? voteView() : state.view === "sout" ? soutView() : state.view === "paroles" ? parolesView() : state.view === "theme" ? themeView() : state.view === "cand" ? candView() : (state.sub === "res" ? resView() : choixView());
+  document.getElementById("app").innerHTML = state.view === "home" ? homeView() : state.view === "vote" ? voteView() : state.view === "paroles" ? parolesView() : state.view === "theme" ? themeView() : state.view === "cand" ? candView() : (state.sub === "res" ? resView() : choixView());
   if (lastFocus) {
     const el = document.querySelector(`[data-key="${lastFocus}"]`);
     if (el) el.focus({ preventScroll: true });
@@ -5275,7 +5151,6 @@ function buildIndex() {
     ["Baromètre 18-25 ans", "Questions plus explicites, avec des exemples", "jeunes etudiants apprentis primo votant", { jeune: 1 }],
     ["Premier vote", "S'inscrire, voter, procuration", "inscription listes electorales voter procuration bureau de vote premier vote jeunes", { go: "vote" }],
     ["Les candidats s'expriment", "Prises de parole en vidéo des 15 candidats", "paroles parole video videos entretien entretiens interview discours grand oral ecouter candidats", { go: "paroles" }],
-    ["Soutenir le site", "Le faire connaître, le corriger, y contribuer", "soutenir soutien don dons contribuer contribution aider participer financer", { go: "soutenir" }],
     ["Les dates clés", "Parrainages, premier et second tour", "dates calendrier tour avril mai parrainages", { go: "accueil", jump: "h-dates" }],
     ["Limites de ce site", "À savoir avant de s'appuyer sur ce site", "limites sources fiabilite", { jump: "limites" }],
     ["À propos et mentions légales", "Qui a fait ce site, données personnelles", "a propos contact mentions legales editeur hebergeur", { jump: "a-propos" }]];
@@ -5416,7 +5291,6 @@ function route(fresh) {
   const backY = fresh !== true && history.state && typeof history.state.y === "number" ? history.state.y : null;
   if (h === "p") { state.view = "baro"; }
   else if (h === "vote") { state.view = "vote"; }
-  else if (h === "soutenir") { state.view = "sout"; }
   else if (h === "paroles" || (h.startsWith("paroles-") && C.some((c) => "paroles-" + c.id === h))) { state.view = "paroles"; if (h !== "paroles") pendingJump = "sec-par-" + h.slice(8); }
   else if (h.startsWith("t-") && THEMES.some((t) => "t-" + t.id === h)) { state.view = "theme"; state.theme = h.slice(2); }
   else if (h.startsWith("c-") && C.some((c) => "c-" + c.id === h)) { state.view = "cand"; state.cand = h.slice(2); }
