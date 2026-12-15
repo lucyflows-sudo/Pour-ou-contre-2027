@@ -4761,7 +4761,7 @@ document.addEventListener("click", async (e) => {
   const inp = st.querySelector("input"); if (inp) { inp.focus(); inp.select(); }
 });
 
-/* « Partager le site » (page Soutenir ; retiré de l'accueil le 12 déc. à la demande de Lara), accroche choisie par Lara, passée au vouvoiement le 12 déc. : « Et vous, voulez-vous comprendre ? ». */
+/* « Partager le site » (bouton discret en bas de l'accueil, 15 déc. ; aucun volet don), accroche choisie par Lara, passée au vouvoiement le 12 déc. : « Et vous, voulez-vous comprendre ? ». */
 const SITE_TXT = "Présidentielle 2027 : et vous, voulez-vous comprendre ? Les mesures des programmes expliquées simplement, sources à l'appui. Faites votre baromètre :";
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-shsite]");
@@ -4988,7 +4988,8 @@ function homeView() {
         ${THEMES.map((th) => { const ps = ex.filter((p) => p.theme === th.id); return ps.length ? `<h4 class="tag mh">${esc(th.name)}</h4><ul class="mlist">${ps.map((p) => `<li><button class="rowb" data-measure="${p.id}" data-key="m-${p.id}"><span>${esc(p.text)}${OUT.has(p.id) ? " (hors baromètre)" : ""}</span></button></li>`).join("")}</ul>` : ""; }).join("")}
       </details>
     </section>
-    ${instBlock()}`;
+    ${instBlock()}
+    <div class="shsite solo" style="justify-content:center"><button type="button" class="shr-jump" data-shsite="1" data-key="s-share">${SHARE_IC}<span>Partager le site</span></button><span></span></div>`;
 }
 
 function renderBar() {
