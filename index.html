@@ -172,6 +172,7 @@ details.filter summary { cursor: pointer; font-weight: 600; width: fit-content; 
 .vids li { min-width: 0; }
 .vid { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; cursor: pointer; background: linear-gradient(135deg, #2b2160, #4a3a9a); color: #fff; padding: 0; }
 .vid:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vid-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .vid-play { position: absolute; inset: 0; margin: auto; width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.95); }
 .vid-play::after { content: ""; position: absolute; left: 23px; top: 17px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #2b2160; }
 .vid-min { position: absolute; right: 8px; bottom: 8px; font-size: .75rem; font-weight: 600; background: rgba(0,0,0,.6); padding: 2px 7px; border-radius: 6px; }
@@ -360,6 +361,15 @@ footer .apropos a.formbtn { display: inline-flex; align-items: center; text-deco
 .uses button.main .n { background: color-mix(in srgb, var(--accent-fg) 20%, transparent); color: var(--accent-fg); }
 @media (min-width: 720px) { .uses { grid-template-columns: repeat(2, 1fr); } .uses button { align-items: center; align-content: start; gap: 8px 12px; } .uses .n { grid-row: auto; } .uses small { grid-column: 1 / -1; } }
 @media (min-width: 1000px) { .uses { grid-template-columns: repeat(4, 1fr); } }
+.par-home .pcards { display: flex; gap: 12px; overflow-x: auto; margin: 10px -16px 0; padding: 4px 16px 10px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.par-home .pcards::-webkit-scrollbar { display: none; }
+.pcard { flex: none; width: 250px; scroll-snap-align: start; display: grid; gap: 8px; align-content: start; padding: 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.pcard .pc-h { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.pcard .pc-h .tx { display: grid; min-width: 0; }
+.pcard .pc-h small { color: var(--muted); font-size: .78rem; }
+.pcard .pc-t { margin: 0; font-size: .82rem; color: var(--muted); text-align: start; hyphens: manual; }
+@media (min-width: 900px) { .wrap .par-home .pcards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; } .pcard { width: auto; } }
+@media (min-width: 900px) and (max-width: 1099px) { .wrap .par-home .pcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .par-home .tiles { margin-top: 10px; }
 .par-all .row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .par-all .row h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -985,7 +995,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: from-font; }
     <div class="foldb">
       <p><strong>Qui a fait ce site ?</strong> Ce site est une initiative citoyenne, indépendante et personnelle. Il part d'un constat : les programmes électoraux sont souvent difficiles d'accès, et leurs conséquences concrètes rarement expliquées. Il cherche à éclairer, mesure par mesure, ce que chaque proposition pourrait apporter au pays et changer dans la vie de chacun, afin d'aborder le scrutin de 2027 en connaissance de cause. Sa conception a bénéficié de l'appui d'outils d'intelligence artificielle. Chaque information renvoie à sa source ; malgré le soin apporté aux vérifications, des erreurs peuvent subsister.</p>
       <p><strong>Indépendance.</strong> Ce site n'entretient aucun lien avec un parti, un candidat, un média ou une organisation, et ne reçoit aucun financement. Il ne formule aucune consigne de vote : le baromètre se borne à indiquer de quelles positions publiques on se rapproche.</p>
-      <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'affiche aucune publicité. Sa fréquentation est mesurée avec GoatCounter, un outil sans cookie qui ne conserve ni l'adresse IP ni aucune donnée permettant d'identifier un visiteur : seuls des totaux anonymes sont gardés (pages vues, site de provenance, type d'appareil, et nombre de réponses « J'ai compris » ou « Je n'ai pas compris » données sous chaque explication). Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, et la police de caractères est fournie par Google Fonts.</p>
+      <p><strong>Données personnelles.</strong> Aucune donnée d'identification n'est demandée, et le site n'affiche aucune publicité. Sa fréquentation est mesurée avec GoatCounter, un outil sans cookie qui ne conserve ni l'adresse IP ni aucune donnée permettant d'identifier un visiteur : seuls des totaux anonymes sont gardés (pages vues, site de provenance, type d'appareil, et nombre de réponses « J'ai compris » ou « Je n'ai pas compris » données sous chaque explication). Les réponses au baromètre et la préférence d'affichage (clair ou sombre) sont conservées dans le seul navigateur de l'utilisateur et ne sont transmises à personne ; il suffit d'effacer les données du site pour les supprimer. Comme pour tout site, l'hébergeur enregistre les connexions (adresse IP) à des fins techniques, la police de caractères est fournie par Google Fonts, et les aperçus des vidéos de prise de parole sont des images fournies par YouTube (Google), chargées à l'affichage ; la lecture d'une vidéo n'est lancée qu'au clic, avec un lecteur sans cookie.</p>
       <p><strong>Signaler une erreur ou proposer une amélioration.</strong> Un formulaire en ligne permet de le faire sans créer de compte ni donner son nom. Les propositions accompagnées d'une source sont examinées en priorité.</p>
       <p><a href="https://tally.so/r/jeBMNa" target="_blank" rel="noopener">Ouvrir le formulaire de suggestions</a> · <button class="btn" type="button" id="fb-reopen">Afficher l'étiquette « Mon avis »</button></p>
       <p><strong>Mise à jour.</strong> Positions des candidats recoupées au 8 novembre 2026 ; liste des candidats actualisée le 11 décembre 2026.</p>
@@ -2102,7 +2112,7 @@ function baroPos(c, th) {
    VID[candidat] = [[id YouTube, titre tel que publié, chaîne, date ISO (heure de Paris), durée en minutes], …], plus récente d'abord.
    Règles : deux vidéos au plus par candidat, chaîne d'un média public (franceinfo, France Inter, France Télévisions) en priorité,
    sinon autre média ou chaîne du candidat (dit sur la fiche) ; vidéos publiques et intégrables vérifiées le 13 déc. 2026.
-   Intitulé neutre (format et chaîne) : jamais le titre d'origine de la chaîne, qui peut être éditorialisé. Seulement des vidéos où le candidat s'exprime (entretien, discours, grand oral), pas de commentaire ni de montage d'actualité. Aucune connexion à YouTube avant le clic (lecteur youtube-nocookie.com). */
+   Intitulé neutre (format et chaîne) : jamais le titre d'origine de la chaîne, qui peut être éditorialisé. Seulement des vidéos où le candidat s'exprime (entretien, discours, grand oral), pas de commentaire ni de montage d'actualité. Aperçus : miniatures i.ytimg.com (chargées à l'affichage, mentionné dans PAR_NOTE et « Données personnelles ») ; la vidéo ne se charge qu'au clic (lecteur youtube-nocookie.com). */
 const VID = {
   attal: [["4AEkESZE6pM", "Entretien du 8h30 de franceinfo", "franceinfo", "2026-12-09", 24],
            ["gHEjiMPY5BI", "« L’Heure de vérité », France 2", "franceinfo", "2026-11-20", 156]],
@@ -2148,12 +2158,12 @@ function parBlock(c) { return withSrc(() => parBlockRaw(c)); }
 function vidList(arr) {
   return `<ul class="vids">${arr.map(([id, t, ch, d, min]) => `<li>
         <button type="button" class="vid" data-vid="${id}" aria-label="Lire la vidéo : ${esc(t)}">
-          <span class="vid-play" aria-hidden="true"></span><span class="vid-min">${min} min</span>
+          <img class="vid-img" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="vid-play" aria-hidden="true"></span><span class="vid-min">${min} min</span>
         </button>
         <p class="vid-t">${esc(t)}${srcChips("vd_" + id)}</p>
         <p class="vid-m"><time datetime="${d}">${esc(parDate(d))}</time> · ${esc(ch)}</p></li>`).join("")}</ul>`;
 }
-const PAR_NOTE = `Les deux vidéos les plus récentes retrouvées où le candidat s'exprime lui-même (entretien, grand oral, discours), sans commentaire de la rédaction, sur les chaînes de médias publics ou, à défaut, d'un autre média ou de la chaîne du candidat. La vidéo ne se charge qu'au clic : aucune connexion à YouTube avant.`;
+const PAR_NOTE = `Les deux vidéos les plus récentes retrouvées où le candidat s'exprime lui-même (entretien, grand oral, discours), sans commentaire de la rédaction, sur les chaînes de médias publics ou, à défaut, d'un autre média ou de la chaîne du candidat. Les aperçus sont des images fournies par YouTube, chargées à l'affichage ; la vidéo elle-même ne se charge qu'au clic (lecteur sans cookie).`;
 /* Page « Les candidats s'expriment » (#paroles, demande de Lara, 13 déc. 2026) : mêmes vidéos que les fiches, 15 candidats,
    ordre alphabétique, même présentation pour tous. */
 function parolesView() { return `
@@ -4967,9 +4977,9 @@ function homeView() {
     </section>
     <section class="hub par-home" aria-labelledby="h-par">
       <h3 id="h-par">Les candidats s'expriment</h3>
-      <p>Au-delà des programmes, écouter chaque candidat dans ses propres mots : ses deux dernières prises de parole en vidéo, présentées de la même façon pour les ${C.length} candidats.</p>
-      <div class="tiles cands">${C.map((c) => `<button class="tile" data-go="paroles-${c.id}" data-key="e-par-${c.id}" aria-label="${esc(c.name)} : prises de parole en vidéo">${av(c, 40)}<span class="tx"><b>${esc(c.name)}</b><small>${(VID[c.id] || []).length} vidéo${(VID[c.id] || []).length > 1 ? "s" : ""}</small></span></button>`).join("")}</div>
-      <p class="mxlink"><button class="btn" type="button" data-go="paroles" data-key="e-par-all">Écouter tous les candidats</button></p>
+      <p>Au-delà des programmes, écouter chaque candidat dans ses propres mots : ses deux dernières prises de parole en vidéo.</p>
+      <div class="pcards">${C.map((c) => { const v = (VID[c.id] || [])[0]; return `<article class="pcard" style="--pc:${col(c)}"><button type="button" class="pc-h" data-go="paroles-${c.id}" data-key="e-par-${c.id}" aria-label="${esc(c.name)} : prises de parole en vidéo">${av(c, 52)}<span class="tx"><b>${esc(c.name)}</b><small>${esc(pshort(c))}</small></span></button>${v ? `<button type="button" class="vid" data-vid="${v[0]}" aria-label="Lire la vidéo : ${esc(v[1])}"><img class="vid-img" src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="vid-play" aria-hidden="true"></span><span class="vid-min">${v[4]} min</span></button><p class="pc-t">${esc(v[1])}</p>` : `<p class="pc-t">Aucune vidéo récente retrouvée.</p>`}</article>`; }).join("")}</div>
+      <p class="mxlink"><button class="btn" type="button" data-go="paroles" data-key="e-par-all">Voir les deux vidéos de chaque candidat</button></p>
     </section>
     <section class="hub" aria-labelledby="h-th">
       <h3 id="h-th">Explorer par thème</h3>
