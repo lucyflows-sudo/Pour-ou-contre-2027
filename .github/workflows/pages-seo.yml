@@ -4,7 +4,7 @@ name: Pages de référencement
 on:
   push:
     branches: [main]
-    paths: ["index.html", "seo.css", "favicon-*.png", "tools/seo/**", ".github/workflows/pages-seo.yml"]
+    paths: ["index.html", "seo.css", "favicon-*.png", "logo/**", "tools/seo/**", ".github/workflows/pages-seo.yml"]
   workflow_dispatch:
 permissions:
   contents: write

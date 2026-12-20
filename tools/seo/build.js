@@ -10,6 +10,8 @@ const { chromium } = require("playwright");
 const ROOT = path.resolve(__dirname, "../..");
 const SITE = "https://monbarometre2027.fr";
 const NAME = "Mon baromètre 2027";
+/* Icônes Instagram et TikTok : même code que l'en-tête de index.html. */
+const FOLLOW = fs.readFileSync(path.join(__dirname, "follow.html"), "utf8").trim();
 const GEN = ["candidats", "mesures", "themes", "premier-vote", "paroles", "plan-du-site"];
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -28,7 +30,7 @@ let SHORT = {};
 try { SHORT = JSON.parse(fs.readFileSync(path.join(__dirname, "titres.json"), "utf8")); } catch (e) {}
 
 async function loadData() {
-  const b = await chromium.launch();
+  const b = await chromium.launch(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {});
   const p = await b.newPage();
   await p.route(/^https?:/, (r) => r.abort());
   await p.goto("file://" + path.join(ROOT, "index.html"));
@@ -95,7 +97,7 @@ function render(d) {
 ${lds}
 </head>
 <body>
-<header class="bar"><a class="logo" href="/">${NAME}</a><a class="cta sm" href="/#p">Faire le baromètre</a></header>
+<header class="bar"><a class="brand" href="/" aria-label="${NAME} : accueil"><img class="lg-l" src="/logo/embleme.webp" alt="" width="61" height="40"><img class="lg-d" src="/logo/embleme-sombre.webp" alt="" width="61" height="40"><span class="lg-t">Mon baromètre <span class="yr">2027</span></span></a>${FOLLOW}<a class="cta sm home" href="/">Accueil du site</a></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Fil d'Ariane">${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${u}">${esc(n)}</a>`).join(" › ")}</nav>
 ${body}
