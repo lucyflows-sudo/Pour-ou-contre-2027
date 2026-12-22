@@ -15,14 +15,14 @@ Application web d'une seule page (un seul fichier `index.html`, ~190 Ko, sans bu
 - Deux types de source : `"p"` = presse ou officiel (pastille pleine), `"c"` = comparateur ou think-tank (pastille en pointillés).
 - **Dire les lacunes** : « non chiffré ici », « dépend du projet », données anciennes signalées (ARS 2011, centres de santé 2021, règles de vote UE non sourcées).
 - Un « calcul indicatif » est une opération simple sur des chiffres cités, et doit être étiqueté ainsi.
-- Pas de photo de personnalité publique téléchargée sur le web : seule l'éditrice fournit les photos. `PH` contient depuis le 11 décembre 2026 les 15 photos qu'elle a fournies (data URI JPEG 136 px, recadrage carré identique centré sur le visage). Chaque photo est créditée dans « Crédits photo » (`#credits-photo`, rubrique À propos). Si un candidat n'a pas de photo, revenir aux initiales pour tous.
+- Pas de photo de personnalité publique téléchargée sur le web : seule l'éditrice fournit les photos. `PH` contient depuis le 11 décembre 2026 les photos qu'elle a fournies (14 candidats depuis le 22 décembre 2026) (data URI JPEG 136 px, recadrage carré identique centré sur le visage). Chaque photo est créditée dans « Crédits photo » (`#credits-photo`, rubrique À propos). Si un candidat n'a pas de photo, revenir aux initiales pour tous.
 - Texte en français, phrases courtes, pas de jargon sans définition. Pas de « tu » ni « vous » dans les fiches ; formulation impersonnelle. Ailleurs (baromètre, résultat, pied de page) : vouvoiement (choix de Lara, 12 déc. 2026). Les appels au partage (story, « Partager le site », og/twitter description, `SITE_TXT`, aperçu de lien) vouvoient aussi depuis le 12 déc. 2026 (Lara : « pas de tutoiement dans le partage »).
 
 ## Structure de `index.html`
 Repères par nom (les numéros de ligne bougent) :
 - `THEMES`, `TS` : 9 thèmes et leurs noms courts. Le 9e, `patrimoine` « Épargne & héritage » (nom court « Héritage »), a été ajouté le 12 déc. 2026 (demande de Lara après un retour d'utilisateur), entre Économie et Écologie.
 - `S` : sources `S[id] = [libellé, url, "p"|"c"]`. `srcChips("id1,id2")` affiche les pastilles.
-- `C` : 15 candidats (attal, batho, becht, glucksmann, lepen, lisnard, melenchon, philippe, polony, retailleau, riner, roussel, tondelier, villepin, zemmour), ordre alphabétique par nom (de Villepin rangé à V). Champ optionnel `maj` : date de recoupement affichée dans la fiche (défaut « 8 novembre 2026 »). `PC` : couleur et nom court du parti. `PH` : photos (data URI, voir règles éditoriales).
+- `C` : 14 candidats (attal, batho, becht, glucksmann, lepen, lisnard, melenchon, philippe, polony, retailleau, riner, roussel, villepin, zemmour), ordre alphabétique par nom (de Villepin rangé à V). Champ optionnel `maj` : date de recoupement affichée dans la fiche (défaut « 8 novembre 2026 »). `PC` : couleur et nom court du parti. `PH` : photos (data URI, voir règles éditoriales).
 - Les textes qui comptent les candidats utilisent `C.length` (accueil, baromètre).
 - `P` : 48 mesures au baromètre, ajoutées par `prop(id, theme, texte, positions)`. Répartition validée par Lara le 12 décembre 2026 : 6 questions pour retraites, santé, éducation, sécurité, immigration et économie, 4 pour écologie, institutions et épargne-héritage (`pat-succ` baisser les droits de succession, `pat-gros` taxer les très gros héritages, `pat-don` relever les plafonds de donation, `pat-cap` taxer davantage l'épargne et le capital ; recensement : /mnt/project-files/patrimoine/recensement.md). Huit mesures sont sorties du baromètre (`OUT`, gardées dans `PX`) : leur explication reste visible sous « Pour aller plus loin, hors baromètre » (`outCard()`), dans la liste de l'accueil et dans la recherche.
 - Réponses : `state.ans[id]` vaut 1, -1 ou 0 (« Sans avis »). `answered()` ne compte que ±1 (calcul) ; `responded()` compte aussi les « sans avis » (progression).
@@ -103,7 +103,8 @@ Si la page est republiée comme artefact : un seul fichier HTML, polices Google 
 - Ajoutés : Delphine Batho, Olivier Becht, Natacha Polony, Teddy Riner, Dominique de Villepin. Becht et Riner n'ont aucune position comparable au baromètre (pas de programme publié).
 - Non ajoutés : Xavier Bertrand (« Je serai candidat » le 27 août 2026, pas encore classé officiel par Toute l'Europe) ; Bernard Cazeneuve (retrait le 2 décembre signalé par Votons 2027 seulement, non confirmé par la presse).
 - 12 décembre 2026 : fiches et baromètre complétés pour Batho, Becht et Polony (France-Vote, Repère 2027, Sud Radio). Positions au baromètre : Batho 11, Villepin 8, Becht 5, Polony 2, Riner 0.
-- Marine Tondelier : vote des adhérents écologistes du 10 au 13 décembre 2026 sur l'accord avec LFI, qui prévoit son retrait au profit de Mélenchon. À revérifier.
+- Marine Tondelier retirée le 13 décembre 2026 (adhérents écologistes : 67 % pour l'accord avec LFI, soutien à Mélenchon ; LCP, Orange/AFP) : supprimée des fiches et du baromètre le 22 décembre 2026 (mise à jour demandée par Lara), citée dans « À savoir » avec Ruffin et Bouamrane.
+- Dates du scrutin : 18 avril et 2 mai 2027 tant que le Gouvernement n'a pas tranché (consultations rouvertes le 9 décembre 2026, option 11 et 25 avril). Ne changer qu'après annonce officielle ; alors corriger `KEYDATES`, la date limite d'inscription (12 mars) et la page Premier vote.
 
 ## Lacunes connues
 - ARS : pas d'effectifs actuels (dernier bilan trouvé : 2011). Centres et maisons de santé : chiffres 2021. Police de proximité : repères 2010-2011.
@@ -112,7 +113,7 @@ Si la page est republiée comme artefact : un seul fichier HTML, polices Google 
 - Plusieurs sources sont des think-tanks ou des juristes (taxe Zucman, blocage des prix, proportionnelle) : pastilles en pointillés.
 - Positions de certains candidats datent du programme de 2022 : c'est indiqué dans le détail.
 - Épargne & héritage (12 déc. 2026) : aucune position trouvée pour Batho, Becht, Polony, Riner et Roussel ; flat tax de Tondelier et de Le Pen relevée par un comparateur (Komune) ; assurance-vie : statu quo promis par les sept camps présents aux Assises de l'Afer (29 sept. 2026).
-- Seuls 15 candidats sont couverts. La fiche Batho repose encore surtout sur des comparateurs (France-Vote, Votons 2027, Poligraph) : son site ne détaille pas encore de programme.
+- Seuls 14 candidats sont couverts. La fiche Batho repose encore surtout sur des comparateurs (France-Vote, Votons 2027, Poligraph) : son site ne détaille pas encore de programme.
 - 12 décembre 2026 (demande de Lara) : sources secondaires remplacées par des sources de première main quand elles existent (sites de campagne, discours d'Orléans de Marine Le Pen, scrutins de l'Assemblée nationale, presse). Une position n'a été remplacée que si la source primaire dit la même chose ; sinon la formulation est corrigée. Restent en pointillés 75 positions du baromètre sur 197 et 52 faits de fiche sur 214. Teddy Riner reste sans position.
 
 ## Pistes non réalisées
